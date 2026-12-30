@@ -1,36 +1,44 @@
 # Limitations
 
-## Data limitations
+## Data
 
-- **Crime data is reported and police-recorded, not a census of all actual crime.** Underreporting and enforcement patterns are not observable from this dataset and are not corrected for.
-- **Classifications and records can change over time** as cases are investigated, reclassified, or closed. A record pulled today may not exactly match the same incident pulled at a later date.
-- **Location is generalized to block level**, not exact coordinates — a deliberate privacy protection in the source data. No claim in this project relies on exact-coordinate precision.
-- **Weather is approximated citywide from a single station** (NOAA GHCN-Daily, O'Hare, `USW00094846`). No community area's weather is measured directly; every area on a given day is assigned the same reading. This is a real, stated approximation, not treated as spatially exact.
-- **The crime-category composition figures are internally inconsistent** between an earlier exploratory pass (notebook 04: violent 40.7% / property 34.8% / drug 14.9% / fraud 9.5%) and a later full-dataset computation (notebook 06: violent 31.2% / property 47.2% / drug 2.4% / other 19.1%). The notebook 06 figures are treated as the working numbers because they sum to the full cleaned dataset, but this has not been formally reconciled. See `findings.md`, Section 1.
+- **Reported crime is not all crime.** The data shows what people report and what police record. Where police patrol more, more is recorded. The model learns that pattern too.
+- **Records change.** The city reclassifies and corrects old cases. The results belong to the frozen snapshot in `data/snapshot.json`.
+- **Dates are sometimes uncertain.** Reports pile up on the 1st of the month and at midnight. Both are probably recording habits. Outlier days were kept, because they are real records.
+- **One weather station stands for the whole city.** Every area gets the O'Hare reading.
+- **Counts are not rates.** There is no population or visitor data, so areas should not be compared as safer or more dangerous.
 
-## Target and modeling construct
+## Target
 
-- **`high_crime_day` is an analytical construct built for this project**, not an official city classification of any kind. It is defined relative to each community area's own historical 75th percentile, computed from the training period only.
-- **Crime patterns drift over time.** The target's positive rate moves from 15.7% (2021) to a peak of 32.4% (2023) down to 24.5% (2025) — a real risk to model stability. The chronological train/validation/test split is designed to expose this drift, not eliminate it.
-- **The weather-crime relationship reported throughout is an observational association, not a causal claim.** No causal design (e.g., a natural experiment, instrumental variable, or randomized intervention) is used anywhere in this project. Findings are worded as "associated with," never "causes."
-- **Feature importance is not a causal ranking.** Random Forest's impurity-based importance describes what the model uses to split nodes on the training data; it does not describe what causes crime, and — per the weather-ablation robustness check — it does not necessarily describe what carries the strongest out-of-fold predictive signal either (see below).
+- **`high_crime_day` was built for this project.** It is not a city classification. It means busy for that area, compared with its own 2021 and 2022 days.
+- **The threshold period is unusual.** 2021 and 2022 were pandemic and recovery years. This is one reason why the share of high-crime days moves between 16% and 32% per year.
+- **Ties matter in quiet areas.** With a threshold of 3 crimes, one single record decides whether a day is high.
 
-## Model limitations
+## Evaluation
 
-- **The project's own F1-based model-selection rule chose the wrong model to deploy.** It selected Logistic Regression (validation F1 0.492) over tuned Random Forest (validation F1 0.473), even though Random Forest had the better ROC-AUC and PR-AUC. On test, Logistic Regression degenerated to a near-constant positive classifier (recall 0.999, negative-class recall 0.00) — worse than the majority-class baseline on accuracy. Random Forest, not the model the stated selection rule chose, is the model this project treats as primary. Any reuse of this project's selection logic should account for this failure mode rather than trust F1 alone.
-- **Random Forest's own predictions are not reliable at the level of a single date.** Its errors follow a seasonal cycle — false negatives dominate January-April, false positives dominate May-December, repeating across both test years — rather than being evenly distributed. A prediction made in isolation, without knowing which half of this cycle the date falls in, should be treated with corresponding caution.
-- **Random Forest's predictions rely more on calendar position than on any area's own recent crime history**: `week_of_year`, `year`, and `month` account for roughly 46% of total feature importance combined. This is a real pattern in what the model learned, and it is the likely mechanical source of the seasonal error cycle above.
-- **Whether weather's contribution survives without calendar features is now measured, and nuances the importance ranking above.** Weather alone reaches ROC-AUC statistically indistinguishable from the full feature set, while calendar alone trails meaningfully — the opposite emphasis from the impurity-importance ranking. Both results are real; they measure different things (what the model uses to fit training data vs. what generalizes across held-out folds), and neither should be read as contradicting the other.
-- **The weather-ablation significance test has limited statistical power.** With only 5 cross-validation folds, a paired Wilcoxon signed-rank test cannot reach conventional significance (p < 0.05) at all, and its smallest possible p-value is 0.0625. Results are reported as directional evidence, not confirmatory hypothesis tests.
-- **Ten community areas show meaningfully higher error rates than the rest** (56%-60% vs. 48% overall test error) and have not been individually investigated for a cause.
+- **The test years are not fully untouched.** The original project had already reported results on 2024 and 2025. The new features were designed on 2023 data, and the model was chosen before the test years were scored. Truly new data would be a stronger test.
+- **The models are nearly tied.** The six best differ by less than 0.004 PR-AUC on the test years. Another data snapshot could change the order.
+- **The recall rule decided close calls.** At 8 days, logistic regression had a validation PR-AUC 0.0005 above the served model, but its worst class recall was 0.297, just under the 0.30 limit fixed in advance.
+- **Validation F1, MCC, precision and recall are slightly optimistic.** The cutoff was chosen on the same out-of-fold rows. Test values are not affected.
+- **Part of the score comes from telling areas apart.** Within one area the average ROC-AUC is 0.60, not 0.68.
 
-## Engineering / reproducibility gaps
+## Model
 
-- **`src/modeling/` does not exist.** Chronological-fold construction and metrics computation are currently duplicated inline in notebooks 08 and 09 rather than shared from a single module. Flagged, not yet fixed.
-- **This project's own data has never been directly inspected by the assistant that built it.** Every notebook was authored fail-fast against real file paths and verified privately against a synthetic, schema-matched fixture before delivery, then filled in with real findings only after being executed locally and re-uploaded. This process is designed to prevent fabricated results, but it does mean no finding in this project was independently spot-checked against the raw source data by a second party.
+- **Not reliable for single days.** 63% of flagged days turn out normal.
+- **One cutoff for all areas.** Some areas are flagged almost always, others almost never. The probability is more useful than the flag.
+- **It lags when crime levels shift.** It overestimated 2025, when crime fell. It has not been retrained since December 2023, and there is no automatic retraining or monitoring.
+- **Weather is assumed to be known.** Training and testing use the recorded weather of the predicted day. A real forecast would be less accurate. Without any weather, validation PR-AUC falls by 0.004.
+- **Associations, not causes.** SHAP values, the ablation and the what-if page describe how the model reacts. They do not show what would happen in the city.
 
-## Scope not covered
+## Engineering
 
-- Individual-incident-level analysis (this project works at community area x date, not incident grain).
-- Time-of-day or night/day breakdown — not present in the confirmed daily-aggregate schema; blueprint interaction terms that assumed this granularity (`snow x night`, `precip x time-of-day`) were dropped rather than approximated with a fabricated stand-in column.
-- A full spatial-temporal treatment of how crime patterns shift across all 77 community areas over time (`findings.md`, Section 4, covers only the top 5 areas).
+- **The app is not live.** It shows precomputed results of the frozen snapshot.
+- **The model file is a joblib file.** Loading one can run code. Load only the file from this repository.
+- **Tuning is small:** up to 30 trials per model, at the 8-day horizon only. The 1-day models reuse those settings.
+- **A training run can stall on Windows.** One run froze inside PyTorch's threading during GRU training. The GRU now uses one thread, which avoids that code. An earlier test run stalled during tuning. Its cause was not found, and it did not happen again. If a stage uses no CPU for minutes, stop it and rerun that stage with `--stage`.
+
+## Not covered
+
+- Single incidents, streets or times of day as a prediction target.
+- Rates per resident, demographic data and fairness between groups. The data has no such fields.
+- Data after 2025.
