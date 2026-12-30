@@ -1,0 +1,24 @@
+# Raw and derived data -- reproducible from code, kept out of version control
+data/raw/
+data/interim/
+data/processed/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*.egg-info/
+
+# Secrets / environment
+.env
+*.token
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
