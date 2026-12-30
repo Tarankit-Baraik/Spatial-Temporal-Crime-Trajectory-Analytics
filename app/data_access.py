@@ -57,6 +57,14 @@ def page(title: str, intro: str) -> dict:
     return meta
 
 
+def shap_note(unit: str) -> str:
+    note = "Red pushes the prediction up, blue pushes it down. The axis does not start at zero."
+    if unit == "log expected count":
+        note += (" The model predicts a number of crimes, and these values explain that number. The chance of a high-crime day "
+                 "also depends on the area's own limit, so a busy area can have a high expected count and an ordinary chance.")
+    return note
+
+
 def pick_horizon() -> int:
     options = [h for h in HORIZON_LABELS if h in CFG["horizons"]]
     return st.radio("Forecast horizon", options, format_func=HORIZON_LABELS.get, horizontal=True)

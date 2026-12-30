@@ -28,7 +28,8 @@ def threshold_counts(preds: pd.DataFrame) -> pd.DataFrame:
 
 def volume_tier(preds: pd.DataFrame) -> pd.Series:
     """Terciles of the area threshold: quiet, medium and busy areas."""
-    return pd.qcut(preds["threshold"].rank(method="first"), 3, labels=["low", "medium", "high"]).astype(str)
+    area = preds.groupby("community_area")["threshold"].first().rank(method="first")
+    return preds["community_area"].map(pd.qcut(area, 3, labels=["low", "medium", "high"]).astype(str))
 
 
 def segments(preds: pd.DataFrame, thresholds: dict[str, float | None]) -> pd.DataFrame:

@@ -134,7 +134,7 @@ def score_test(data: Data, x: pd.DataFrame, horizon: int, params: dict, choice: 
 
 
 def gate(preds: pd.DataFrame, choice: dict) -> dict:
-    """Success gate, plus the comparison with the no-ML formula and a noise-ceiling estimate."""
+    """Success gate, plus the comparison with the no-ML formula and a noise reference."""
     p = {m: g.reset_index(drop=True) for m, g in preds.groupby("model")}
     y, dates = p["legacy_rf"]["high_crime_day"], p["legacy_rf"]["date"]
     out = {}
@@ -144,12 +144,13 @@ def gate(preds: pd.DataFrame, choice: dict) -> dict:
         gain = versus["legacy_rf"]["pr_auc"]
         out[role] = {"model": new, "versus": versus,
                      "passed": gain["delta"] >= G["min_test_pr_auc_gain"] and gain["ci_low"] > 0}
-    return out | {"ceiling": ceiling(p["lightgbm_count"])}
+    return out | {"noise_reference": noise_reference(p["lightgbm_count"])}
 
 
-def ceiling(g: pd.DataFrame, draws: int = 20) -> dict:
-    """Scores a forecaster would get if the count model's distribution were the exact
-    truth: only the randomness of daily counts is left. An estimate, not a bound."""
+def noise_reference(g: pd.DataFrame, draws: int = 20) -> dict:
+    """Scores the count model would get on days drawn from its own predicted distribution.
+    Real scores near these mean that random daily variation explains most of the error.
+    Not an upper bound: a model with better rates can score higher."""
     rng = np.random.default_rng(CFG["seed"])
     r = 1 / np.maximum(g["alpha"].to_numpy(), 1e-6)
     lam = rng.gamma(r, g["mu"].to_numpy() / r, (draws, len(g)))

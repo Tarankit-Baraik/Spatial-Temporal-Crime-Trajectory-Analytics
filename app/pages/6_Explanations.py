@@ -17,8 +17,11 @@ right.subheader("Loss when shuffled")
 right.plotly_chart(charts.importance(overall.nlargest(top, "permutation_pr_auc_drop"), "permutation_pr_auc_drop", "Drop in test PR-AUC"))
 st.write("The left chart shows what the model uses. The right chart shows what its accuracy depends on. Related features "
          "share credit, so a small bar can still belong to an important group. The ablation on the benchmark page tests whole groups.")
+if unit == "log expected count":
+    st.caption("`threshold` ranks high on the right because it is used twice: as an input, and as the limit that turns a count into a chance.")
 st.subheader("Direction and spread")
 st.plotly_chart(charts.beeswarm(sample, ranked[:top]))
+st.caption("One dot is one area and day. Red dots are high feature values, blue dots are low ones.")
 groups = overall.groupby("group", as_index=False)["mean_abs_shap"].sum().sort_values("mean_abs_shap", ascending=False)
 st.plotly_chart(charts.bar(groups, "group", "mean_abs_shap", "Feature group", f"Summed mean |SHAP| ({unit})"))
 
@@ -44,4 +47,4 @@ c[0].metric("Calibrated probability", f"{r['probability']:.1%}")
 c[1].metric("Actual result", "High" if r["actual"] else "Normal")
 c[2].metric("Crimes that day", int(r["crime_count"]))
 st.plotly_chart(charts.contribution_waterfall(sample[sample["row"] == row], r["base"], unit))
-st.caption("Red pushes the prediction up, blue pushes it down. The axis does not start at zero.")
+st.caption(da.shap_note(unit))

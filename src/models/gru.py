@@ -56,7 +56,9 @@ class GRUModel:
     def fit(self, train: pd.DataFrame, counts: pd.DataFrame, threshold: pd.Series) -> "GRUModel":
         """`counts` is the date x area matrix. Only days <= target date - horizon are read."""
         torch.manual_seed(CFG["seed"])
-        torch.set_num_threads(CFG["n_jobs"])
+        # One thread on purpose. LightGBM, XGBoost and scikit-learn load a second OpenMP runtime into this
+        # process, and on Windows torch's thread team once deadlocked in backward() next to it.
+        torch.set_num_threads(1)
         self.dates, self.areas = counts.index, counts.columns
         level = np.log1p(counts.loc[:train["date"].max()].mean())
         dow = 2 * np.pi * counts.index.dayofweek.to_numpy()[:, None] / 7 * np.ones((1, counts.shape[1]))

@@ -122,10 +122,11 @@ def explore() -> None:
     x["split"] = np.select([x["date"] <= state.threshold_end, x["date"] <= state.train_end], ["train", "validation"], "test")
     x["season"] = x["date"].dt.month.map(SEASON_BY_MONTH)
     audit = json.loads((DATA_PROCESSED / "audit.json").read_text(encoding="utf8"))
+    high = data.daily["crime_count"] > data.daily["community_area"].map(state.threshold)
     save("data_quality.json", {
         "cleaning_audit": {k: audit[k] for k in ("crime", "weather", "zero_crime_area_days", "area_days")},
         "raw_profile": audit["raw_profile"], "clean_profile": audit["clean_profile"], "outliers": quality.outlier_limits(data.daily),
-        "target_rate_by_year": x.groupby(x["date"].dt.year)["high_crime_day"].mean().to_dict()})
+        "target_rate_by_year": high.groupby(data.daily["date"].dt.year).mean().to_dict()})
     save("drift.parquet", quality.drift_table(fit_rows, test_rows))
     save("split_summary.parquet", quality.split_summary(x))
 
@@ -147,7 +148,9 @@ def explore() -> None:
     change = 100 * (yearly.iloc[:, -1] / yearly.iloc[:, 0] - 1)
     growth = spatial.moran(change.to_numpy(), weights)
     geo, polys = _boundaries(), area_polygons(_boundaries())
-    names = {int(float(f["properties"]["area_num_1"])): f["properties"]["community"].title() for f in geo["features"]}
+    spelling = {"Mckinley Park": "McKinley Park", "Ohare": "O'Hare"}      # str.title() gets these two wrong
+    names = {int(float(f["properties"]["area_num_1"])): spelling.get(n := f["properties"]["community"].title(), n)
+             for f in geo["features"]}
     save("areas.parquet", pd.DataFrame({
         "community_area": yearly.index, "name": yearly.index.map(names), "total": yearly.sum(axis=1).to_numpy(),
         "last_year": yearly.iloc[:, -1].to_numpy(), "change_pct": change.to_numpy(), "cluster": cluster.loc[yearly.index].to_numpy(),

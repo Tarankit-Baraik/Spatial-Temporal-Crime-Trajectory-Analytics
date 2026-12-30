@@ -58,6 +58,6 @@ if len(actual):
 
 st.subheader("What drives this prediction")
 st.plotly_chart(charts.contribution_waterfall(result["contributions"], result["base"], meta["serving"]["shap_unit"]))
-st.caption("Red pushes the prediction up, blue pushes it down. The axis does not start at zero.")
+st.caption(da.shap_note(meta["serving"]["shap_unit"]))
 st.dataframe(result["contributions"].round(4), hide_index=True)
 st.caption("The model learned associations, not causes. Changing an input shows how the model reacts, not what would happen in the city.")

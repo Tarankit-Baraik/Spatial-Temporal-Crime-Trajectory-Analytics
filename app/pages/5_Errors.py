@@ -50,7 +50,9 @@ if segment in VALUES:
     d = d.sort_values("value").assign(value=lambda x: x["value"].map(VALUES[segment]))
 if segment == "community_area":
     d = d.sort_values(metric, ascending=False)
-    st.write("The 20 highest values. The table below has every area.")
+    st.write(f"The 20 highest values. The table below has every area. Within one area, the average ROC-AUC is "
+             f"{d['roc_auc'].mean():.2f}. The score over all areas is higher because it also rewards telling areas apart. "
+             "One cutoff for all areas flags most days in some areas and almost none in others.")
 st.plotly_chart(charts.bar(d.head(20), "value", metric, "", METRICS[metric]))
 st.dataframe(d.drop(columns=["horizon", "model", "segment"]).round(3), hide_index=True)
 

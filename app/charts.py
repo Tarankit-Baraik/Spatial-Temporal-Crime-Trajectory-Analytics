@@ -249,7 +249,7 @@ def beeswarm(sample: pd.DataFrame, features: list[str]) -> go.Figure:
         hovertemplate="%{customdata[0]} = %{customdata[1]:.3g}<br>SHAP %{x:.3f}<extra></extra>"))
     fig.update_yaxes(tickvals=list(pos.values()), ticktext=list(pos))
     _reference(fig, x=0)
-    return _layout(fig, "SHAP value (right = higher predicted risk)", "", height=120 + 30 * len(features))
+    return _layout(fig, "SHAP value (right = higher prediction)", "", height=120 + 30 * len(features))
 
 
 def importance(overall: pd.DataFrame, col: str, label: str) -> go.Figure:

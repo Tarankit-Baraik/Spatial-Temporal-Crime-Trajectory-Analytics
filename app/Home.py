@@ -29,8 +29,8 @@ rows = [{"Compared with": charts.MODEL_LABELS[ref], "PR-AUC difference": v["pr_a
 st.dataframe(pd.DataFrame(rows).round(4), hide_index=True)
 st.write(f"Success rule, fixed before training: PR-AUC at least 0.02 above the original model, with the whole interval above zero. "
          f"Result: **{'passed' if g['served']['passed'] else 'not passed'}**. "
-         f"Daily counts are noisy, so even a forecaster that knew the true rates would reach a ROC-AUC of only about "
-         f"{g['ceiling']['roc_auc']:.2f} (simulated estimate).")
+         "Daily counts are noisy. If the count model's own predicted variation were exactly right, it would reach a ROC-AUC "
+         f"of {g['noise_reference']['roc_auc']:.2f} (simulated). The measured score of the served model is {served['roc_auc']:.2f}.")
 
 st.header("Reported crime over time")
 left, right = st.columns(2)

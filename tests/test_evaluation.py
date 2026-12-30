@@ -8,7 +8,7 @@ from src.data.quality import psi
 from src.evaluation import metrics
 from src.evaluation.bootstrap import paired_delta, weighted_scores
 from src.evaluation.calibration import Platt, pick_threshold
-from src.evaluation.errors import conformal
+from src.evaluation.errors import conformal, volume_tier
 from src.evaluation.spatial import moran
 from src.models import train
 from src.models.zoo import dispersion, nb_exceeds
@@ -72,9 +72,16 @@ def test_conformal_interval_covers_the_target():
     def sample(n):
         mu = RNG.uniform(1, 20, n)
         return pd.DataFrame({"mu": mu, "alpha": 0.0, "crime_count": RNG.poisson(mu), "threshold": mu,
-                             "date": pd.Timestamp("2024-01-01")})
+                             "community_area": np.arange(n) % 9, "date": pd.Timestamp("2024-01-01")})
     result = conformal(sample(6000), sample(6000))
     assert result["coverage"]["all"] == pytest.approx(0.80, abs=0.03)
+
+
+def test_volume_tier_never_splits_an_area():
+    preds = pd.DataFrame({"community_area": np.tile(np.arange(9), 50), "threshold": np.tile([3, 3, 3, 3, 8, 8, 8, 20, 20], 50)})
+    tiers = volume_tier(preds).groupby(preds["community_area"])
+    assert (tiers.nunique() == 1).all()
+    assert tiers.first().value_counts().to_dict() == {"low": 3, "medium": 3, "high": 3}
 
 
 def test_psi():
