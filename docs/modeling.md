@@ -50,8 +50,8 @@ python -m src.cli run --stage benchmark         # one stage, repeatable
 | `explore` | Data quality, drift, SQL figures, spatial analysis | 62 s |
 | `tune` | Optuna search for four models | 735 s |
 | `benchmark` | Cross-validation, selection, test scores, served model | 1,718 s |
-| `ablation` | Adds and removes feature groups | 105 s |
-| `diagnose` | Error analysis and SHAP values | 16 s |
+| `ablation` | Adds and removes feature groups | 323 s |
+| `diagnose` | Error analysis and SHAP values | 13 s |
 | `finalize` | Version information and checks of all result files | under 1 s |
 
 Times are from an 8-core laptop that was busy with other work. The benchmark took 303 s when the machine was less busy and the GRU used four threads. `clean` and `baseline` were not timed.
