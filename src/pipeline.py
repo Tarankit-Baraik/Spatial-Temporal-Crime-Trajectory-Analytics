@@ -116,7 +116,7 @@ def explore() -> None:
                        for q in sorted((ROOT / "sql").glob("*.sql"))})
     con.close()
 
-    w = test_window()
+    w = test_window(SERVING)
     state, fit_rows, test_rows = data.window(data.table(SERVING), w)
     x = pd.concat([fit_rows, test_rows], ignore_index=True)
     x["split"] = np.select([x["date"] <= state.threshold_end, x["date"] <= state.train_end], ["train", "validation"], "test")
@@ -165,15 +165,16 @@ def explore() -> None:
 
 def tuning() -> None:
     data = load_data()
-    x = data.table(CFG["tuning"]["horizon"])
-    frames = [data.window(x, w)[1:] for w in folds()]
+    horizon = CFG["tuning"]["horizon"]
+    x = data.table(horizon)
+    frames = [data.window(x, w)[1:] for w in folds(horizon)]
     params, history, importance = {}, [], {}
     for name in zoo.TUNED:
         t = time.time()
         params[name], trials, importance[name] = tune(name, frames)
         history.append(trials)
         print(f"  {name}: {len(trials)} trials, best CV PR-AUC {trials['value'].max():.4f}, {time.time() - t:.0f}s", flush=True)
-    save("tuning.json", {"horizon": CFG["tuning"]["horizon"], "best_params": params, "importance": importance})
+    save("tuning.json", {"horizon": horizon, "best_params": params, "importance": importance})
     save("tuning_trials.parquet", pd.concat(history, ignore_index=True))
 
 
@@ -236,7 +237,7 @@ def diagnose() -> None:
 
     data, b = load_data(), load_bundle()
     x = data.table(b.horizon)
-    test = b.state.apply(x[x["date"] > b.state.train_end])
+    test = b.state.apply(x[x["date"] >= test_window(b.horizon).val_start])
     overall, sample, rows = explain(b.classifier, b.calibrator, test)
     save("shap_global.parquet", overall)
     save("shap_sample.parquet", sample)

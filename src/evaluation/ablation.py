@@ -14,7 +14,7 @@ MODEL = "lightgbm"
 
 def run_ablation(data, x: pd.DataFrame, horizon: int, params: dict) -> pd.DataFrame:
     """kind = cumulative (delta to the step before), leave_one_out or candidate (delta to all features)."""
-    windows = [data.window(x, w)[1:] for w in folds()]
+    windows = [data.window(x, w)[1:] for w in folds(horizon)]
     base = pd.concat([v[["date", "high_crime_day"]] for _, v in windows])
     y, dates = base["high_crime_day"].to_numpy(), base["date"].to_numpy()
 

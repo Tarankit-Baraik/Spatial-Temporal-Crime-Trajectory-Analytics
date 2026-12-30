@@ -64,18 +64,22 @@ def test_threshold_window_stops_at_configured_date(data):
     np.testing.assert_allclose(late.threshold, expected)
 
 
-def test_windows_are_chronological_and_do_not_touch_test_years():
-    test = test_window()
+@pytest.mark.parametrize("horizon", [1, 8])
+def test_windows_are_chronological_and_do_not_touch_test_years(horizon):
+    test = test_window(horizon)
+    assert (test.val_start - test.train_end).days == horizon
     previous_end = None
-    for w in folds():
-        assert w.train_end < w.val_start <= w.val_end < test.val_start
+    for w in folds(horizon):
+        # Labels newer than this are not published yet on the first validation day.
+        assert (w.val_start - w.train_end).days == horizon
+        assert w.val_start <= w.val_end < test.val_start
         assert previous_end is None or w.val_start > previous_end
         previous_end = w.val_end
 
 
 def test_split_keeps_order(data):
     x = data.table(1)
-    for w in folds():
+    for w in folds(1):
         train, val = w.split(x)
         assert train["date"].max() < val["date"].min()
 

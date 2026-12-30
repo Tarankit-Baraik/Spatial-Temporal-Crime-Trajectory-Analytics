@@ -56,7 +56,7 @@ def _predictions(name: str, f: zoo.Fitted, val: pd.DataFrame, fold: str) -> pd.D
 
 def cross_validate(data: Data, x: pd.DataFrame, horizon: int, params: dict) -> pd.DataFrame:
     out = []
-    for w in folds():
+    for w in folds(horizon):
         state, train, val = data.window(x, w)
         for name in zoo.MODELS:
             f, seconds = _fit(name, params, train, horizon, data, state)
@@ -114,7 +114,7 @@ def _latency_ms(f: zoo.Fitted, val: pd.DataFrame) -> float:
 def score_test(data: Data, x: pd.DataFrame, horizon: int, params: dict, choice: dict
                ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict, FoldState]:
     """Returns predictions, classification metrics, count metrics, fitted models, fold state."""
-    w = test_window()
+    w = test_window(horizon)
     state, train, val = data.window(x, w)
     preds, cls, cnt, fitted = [], [], [], {}
     for name in zoo.MODELS:
