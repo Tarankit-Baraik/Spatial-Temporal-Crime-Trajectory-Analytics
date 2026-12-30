@@ -1,0 +1,37 @@
+{
+ "generated_at": "2026-12-30T10:23:34+00:00",
+ "snapshot_id": "46dbcc3b943f",
+ "snapshot": {
+  "crime": {
+   "path": "raw/crime/crime_raw_2021_2025.parquet",
+   "bytes": 55933459,
+   "sha256": "b72d751f704e7bc44159fdc27faafb9940593dac94be97604e13ede481d7ff2f",
+   "retrieved": "2026-08-14"
+  },
+  "weather": {
+   "path": "raw/weather/weather_raw_2021_2025.parquet",
+   "bytes": 22160,
+   "sha256": "3fbd7eec47392a2c3182d3a0a61492b402200a3c463abee4615386fe427b251d",
+   "retrieved": "2026-08-14"
+  },
+  "boundaries": {
+   "path": "raw/geo/community_areas.geojson",
+   "bytes": 2178685,
+   "sha256": "e784190b1f7f04559b73568f6fa28caa37dbaf74c8c00047ba7632e703a63a9b",
+   "retrieved": "2026-08-18"
+  }
+ },
+ "data_through": "2025-12-31",
+ "git_commit": "77dd324",
+ "uncommitted_code": false,
+ "model_version": "lightgbm_count-h8-46dbcc3b943f",
+ "synthetic": false,
+ "serving": {
+  "model": "lightgbm_count",
+  "horizon": 8,
+  "threshold": 0.2926202088327325,
+  "trained_through": "2023-12-24",
+  "threshold_window_end": "2022-12-31",
+  "shap_unit": "log expected count"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "expected": {
+  "rows": 138446,
+  "test_roc_auc": 0.5886,
+  "test_f1": 0.4251
+ },
+ "reproduced": {
+  "rows": 138446,
+  "test_roc_auc": 0.588553201978213,
+  "test_f1": 0.4251436696486759
+ },
+ "passed": true,
+ "features": [
+  "year",
+  "month",
+  "day_of_week",
+  "week_of_year",
+  "quarter",
+  "is_weekend",
+  "avg_temp",
+  "temp_range",
+  "PRCP",
+  "SNOW",
+  "AWND",
+  "is_rain",
+  "is_snow",
+  "is_heavy_rain",
+  "is_heavy_snow",
+  "is_extreme_heat",
+  "is_extreme_cold",
+  "crime_count_lag_1",
+  "crime_count_lag_3",
+  "crime_count_lag_7",
+  "crime_count_lag_14",
+  "crime_count_lag_28",
+  "crime_rolling_7",
+  "crime_rolling_14",
+  "crime_rolling_28",
+  "recent_7d_avg",
+  "previous_7d_avg",
+  "season_Spring",
+  "season_Summer",
+  "season_Winter"
+ ]
+}

@@ -41,8 +41,8 @@ At the chosen cutoff: precision 0.37, recall 0.70, and 45% of normal days are fl
 | Group | ROC-AUC | False alarm rate | Miss rate |
 |---|---|---|---|
 | Quiet areas | 0.62 | 0.35 | 0.47 |
-| Medium areas | 0.64 | 0.60 | 0.21 |
-| Busy areas | 0.73 | 0.43 | 0.25 |
+| Medium areas | 0.64 | 0.61 | 0.21 |
+| Busy areas | 0.73 | 0.42 | 0.25 |
 | Summer | 0.66 | 0.64 | 0.17 |
 | Winter | 0.67 | 0.27 | 0.51 |
 | 2024 | 0.67 | 0.53 | 0.24 |
