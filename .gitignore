@@ -22,3 +22,6 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# Scratch output of `python -m src.cli run --fast`
+build/

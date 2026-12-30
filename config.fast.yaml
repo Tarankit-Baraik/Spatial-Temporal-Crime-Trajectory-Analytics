@@ -1,0 +1,16 @@
+# Overlay for `python -m src.cli run --fast` and the tests: synthetic data, tiny budgets,
+# and every output under build/ so real artifacts are never touched.
+paths: {data: build/fast/data, artifacts: build/fast/artifacts, models: build/fast/models}
+n_jobs: 2
+models:
+  gru: {epochs: 1}
+tuning: {n_trials: 2}
+gates:
+  baseline_expected: null            # published numbers belong to the real data
+  min_class_recall: 0.0              # random synthetic noise; the rule itself has its own unit test
+evaluation:
+  bootstrap: {n_resamples: 50}
+spatial:
+  lisa_permutations: 99
+  cluster_k: [2, 3]
+export: {sample_rows: 1500, scatter_rows: 300, tsne_rows: 300, shap_rows: 100}

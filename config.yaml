@@ -1,0 +1,125 @@
+# Single source of truth for paths, dates, features, models and gates.
+# src/config.py loads this file. Override it with an overlay (see config.fast.yaml).
+
+paths:
+  data: data
+  artifacts: artifacts
+  models: models
+
+scope:
+  start_date: "2021-01-01"
+  end_date: "2025-12-31"
+
+sources:
+  crime_dataset_id: ijzp-q8t2        # Crimes 2001-Present, Socrata
+  socrata_domain: data.cityofchicago.org
+  noaa_station_id: USW00094846       # Chicago O'Hare Intl Airport
+
+seed: 42
+n_jobs: 4                            # 4 threads took 1.24 s where 8 took 1.14 s; leaves room for other work
+
+target:
+  percentile: 0.75                   # per area, exceeded = high_crime_day
+  threshold_end: "2022-12-31"        # thresholds never use data after this date
+
+# Days between the newest crime record available and the predicted day.
+# 1 = comparable with the original project. 8 = deployable, because the city
+# publishes the feed "minus the most recent seven days".
+horizons: [1, 8]
+serving_horizon: 8
+
+splits:
+  # Expanding window: train on everything before val_start, validate on the window.
+  folds:
+    - {name: 2022H1, val_start: "2022-01-01", val_end: "2022-06-30"}
+    - {name: 2022H2, val_start: "2022-07-01", val_end: "2022-12-31"}
+    - {name: 2023H1, val_start: "2023-01-01", val_end: "2023-06-30"}
+    - {name: 2023H2, val_start: "2023-07-01", val_end: "2023-12-31"}
+  test: {name: test, val_start: "2024-01-01", val_end: "2025-12-31"}
+
+features:
+  rolling_windows: [7, 28, 90]
+  std_window: 28
+  mix_window: 28
+  ewm_halflife: 30
+  same_weekday_weeks: 4
+  anomaly: {window: 90, z: 4.0, count_window: 28}
+  groups:
+    history: [lag_first, lag_weekday, roll_7, roll_28, roll_90, std_28, ewm, weekday_mean, trend_7_28, trend_28_90]
+    relative: [threshold, rel_roll_7, rel_roll_28, rel_roll_90, rel_ewm, rel_weekday_mean, pois_28, pois_90]
+    calendar: [dow, dow_sin, dow_cos, doy_sin, doy_cos, is_weekend, day_of_month, is_month_start, is_month_end, is_holiday, near_holiday]
+    weather: [avg_temp, temp_range, temp_anomaly, PRCP, SNOW, AWND, is_heavy_rain, is_heavy_snow, is_extreme_heat, is_extreme_cold]
+    spatial: [neighbor_roll_7, neighbor_roll_28, neighbor_trend, city_trend_7_90, city_trend_28_90]
+    mix: [violent_share, property_share, drug_share]
+    encoding: [area_rate, area_mean, area_dispersion]
+  # Tested by ablation only. Add to `groups` if it earns its place.
+  candidate_groups:
+    anomaly: [anomaly_days, anomaly_peak]
+
+models:
+  # Fixed reference: the tuned Random Forest of the original project, on its original 30 features.
+  legacy_rf:
+    {n_estimators: 100, max_depth: 5, min_samples_split: 2, min_samples_leaf: 4,
+     max_features: log2, class_weight: balanced_subsample}
+  poisson_window: roll_28
+  logistic: {C: 0.1, max_iter: 2000}
+  gru: {seq_len: 28, hidden: 48, area_dim: 8, dropout: 0.1, epochs: 8, batch_size: 1024, lr: 0.002, weight_decay: 0.0001}
+
+tuning:
+  horizon: 8                         # tuned once at the serving horizon, reused at horizon 1
+  n_trials: 30
+  max_minutes_per_model: 12
+  spaces:                            # [low, high, scale]; scale is int, log_int, float or log
+    lightgbm: &gbm
+      n_estimators: [100, 600, int]
+      learning_rate: [0.01, 0.1, log]
+      num_leaves: [4, 48, int]
+      min_child_samples: [50, 1000, log_int]
+      subsample: [0.5, 1.0, float]
+      colsample_bytree: [0.3, 1.0, float]
+      reg_lambda: [0.1, 50, log]
+    lightgbm_count: *gbm
+    xgboost:
+      n_estimators: [100, 600, int]
+      learning_rate: [0.01, 0.1, log]
+      max_depth: [2, 7, int]
+      min_child_weight: [5, 200, log]
+      subsample: [0.5, 1.0, float]
+      colsample_bytree: [0.3, 1.0, float]
+      reg_lambda: [0.1, 50, log]
+    catboost:
+      iterations: [100, 600, int]
+      learning_rate: [0.02, 0.15, log]
+      depth: [3, 7, int]
+      l2_leaf_reg: [1, 50, log]
+      rsm: [0.3, 1.0, float]
+
+gates:                               # fixed before any model was trained
+  min_class_recall: 0.30             # both classes, every fold
+  selection_metric: pr_auc
+  min_test_pr_auc_gain: 0.02         # over legacy_rf, paired 95% CI above zero
+  serving_models: [lightgbm, xgboost, catboost, lightgbm_count]   # exact SHAP needed for explanations
+  baseline_tolerance: 0.005
+  baseline_expected: {rows: 138446, test_roc_auc: 0.5886, test_f1: 0.4251}
+
+evaluation:
+  bootstrap: {n_resamples: 1000, block_days: 7, alpha: 0.05}
+  calibration_bins: 10
+  interval_coverage: 0.80
+  psi_bins: 10
+  outlier_iqr: 1.5
+
+spatial:
+  adjacency_buffer_deg: 0.0003       # about 30 m; closes slivers between neighboring polygons
+  lisa_permutations: 999
+  lisa_alpha: 0.05
+  cluster_k: [2, 3, 4, 5, 6]
+  simplify_deg: 0.0002
+
+export:
+  sample_rows: 12000
+  scatter_rows: 4000
+  tsne_rows: 3000
+  shap_rows: 2000
+  curve_points: 200
+  max_total_mb: 25
