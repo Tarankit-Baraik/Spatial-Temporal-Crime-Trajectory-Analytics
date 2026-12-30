@@ -16,7 +16,7 @@ yearly = pd.DataFrame(kpis["yearly_totals"])
 
 st.header("Results on the 2024 and 2025 test years")
 c = st.columns(4)
-c[0].metric("Reported crimes", f"{yearly['incidents'].sum():,}")
+c[0].metric("Crimes, 2021 to 2025", f"{yearly['incidents'].sum():,}")
 c[1].metric("ROC-AUC", f"{served['roc_auc']:.3f}", f"{served['roc_auc'] - old['roc_auc']:+.3f} vs original")
 c[2].metric("PR-AUC", f"{served['pr_auc']:.3f}", f"{served['pr_auc'] - old['pr_auc']:+.3f} vs original")
 c[3].metric("PR-AUC, no-ML formula", f"{formula['pr_auc']:.3f}")
