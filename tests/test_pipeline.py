@@ -97,3 +97,39 @@ def test_app_page_renders(built, page):
     at = AppTest.from_file(str(ROOT / page), default_timeout=60).run()
     assert not at.exception, at.exception[0].message
     assert at.title
+
+
+def _run(page):
+    from streamlit.testing.v1 import AppTest
+    return AppTest.from_file(str(ROOT / "app" / "pages" / page), default_timeout=60).run()
+
+
+def test_threshold_that_flags_nothing(built):
+    at = _run("5_Errors.py")
+    at.slider[0].set_value(0.98).run()
+    assert not at.exception
+    assert next(m for m in at.metric if m.label == "Days flagged").value in ("0.0%", "0.1%")
+
+
+def test_every_model_opens_on_the_error_page(built):
+    from src.models.zoo import MODELS
+    at = _run("5_Errors.py")
+    at.radio[0].set_value(1).run()
+    assert not at.exception
+    for model in MODELS:
+        at.selectbox[0].select(model).run()
+        assert not at.exception, (model, at.exception[0].message)
+
+
+def test_what_if_reacts_and_rejects_impossible_weather(built):
+    at = _run("7_What_if.py")
+
+    def expected():
+        return float(next(m for m in at.metric if m.label == "Expected crimes").value)
+    before = expected()
+    at.slider[0].set_value(200)
+    at.button[0].click().run()
+    assert not at.exception and expected() > before
+    next(n for n in at.number_input if n.label.startswith("Low")).set_value(90.0)
+    at.button[0].click().run()
+    assert not at.exception and "daily low" in at.error[0].value

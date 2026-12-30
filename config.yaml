@@ -68,7 +68,7 @@ models:
 tuning:
   horizon: 8                         # tuned once at the serving horizon, reused at horizon 1
   n_trials: 30
-  max_minutes_per_model: 12
+  max_minutes_per_model: 20          # a safety stop; 30 trials should finish well before it
   spaces:                            # [low, high, scale]; scale is int, log_int, float or log
     lightgbm: &gbm
       n_estimators: [100, 600, int]

@@ -16,10 +16,12 @@ yearly = pd.DataFrame(kpis["yearly_totals"])
 
 st.header("Results on the 2024 and 2025 test years")
 c = st.columns(4)
-c[0].metric("Reported crimes, 2021 to 2025", f"{yearly['incidents'].sum():,}")
-c[1].metric(f"{charts.MODEL_LABELS[serving['model']]}, ROC-AUC", f"{served['roc_auc']:.3f}", f"{served['roc_auc'] - old['roc_auc']:+.3f} vs original model")
-c[2].metric("PR-AUC", f"{served['pr_auc']:.3f}", f"{served['pr_auc'] - old['pr_auc']:+.3f} vs original model")
-c[3].metric("PR-AUC gain over a formula without ML", f"{served['pr_auc'] - formula['pr_auc']:+.3f}")
+c[0].metric("Reported crimes", f"{yearly['incidents'].sum():,}")
+c[1].metric("ROC-AUC", f"{served['roc_auc']:.3f}", f"{served['roc_auc'] - old['roc_auc']:+.3f} vs original")
+c[2].metric("PR-AUC", f"{served['pr_auc']:.3f}", f"{served['pr_auc'] - old['pr_auc']:+.3f} vs original")
+c[3].metric("PR-AUC, no-ML formula", f"{formula['pr_auc']:.3f}")
+st.write(f"Served model: **{charts.MODEL_LABELS[serving['model']]}**, predicting {horizon} days ahead. "
+         "The formula uses only each area's 28-day average, so it shows what machine learning adds.")
 
 g = gate[str(horizon)]
 rows = [{"Compared with": charts.MODEL_LABELS[ref], "PR-AUC difference": v["pr_auc"]["delta"], "95% CI low": v["pr_auc"]["ci_low"],

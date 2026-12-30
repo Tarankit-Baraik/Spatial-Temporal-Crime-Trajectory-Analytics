@@ -18,6 +18,8 @@ SEQUENTIAL = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
 DIVERGING = [[0, "#1757ac"], [0.5, "#efefef"], [1, "#c23a12"]]
 LISA_COLORS = {"high-high": "#ec4647", "low-low": "#257de0", "high-low": "#f2a600", "low-high": "#6a4ce2",
                "not significant": "#d5d5d5"}
+# One fixed color per feature group, in every chart.
+GROUP_COLORS = dict(zip(["history", "relative", "calendar", "weather", "spatial", "mix", "encoding"], CATEGORY))
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -41,7 +43,8 @@ def line(df: pd.DataFrame, x: str, y: str | list[str], xlabel: str, ylabel: str,
 
 
 def bar(df: pd.DataFrame, x: str, y: str, xlabel: str, ylabel: str, color: str | None = None, height: int = 420, **kw) -> go.Figure:
-    fig = px.bar(df, x=x, y=y, color=color, color_discrete_sequence=CATEGORY, **kw)
+    fig = px.bar(df, x=x, y=y, color=color, color_discrete_sequence=CATEGORY,
+                 color_discrete_map=GROUP_COLORS if color == "group" else None, **kw)
     return _layout(fig, xlabel, ylabel, height)
 
 
@@ -105,7 +108,7 @@ def choropleth(areas: pd.DataFrame, geojson: dict, col: str, label: str, colors:
     else:
         kw = dict(color_continuous_scale=SEQUENTIAL)
     fig = px.choropleth(df, geojson=geojson, locations="community_area", color=col, hover_name="name", labels={col: label}, **kw)
-    fig.update_geos(fitbounds="locations", visible=False)
+    fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator", bgcolor="rgba(0,0,0,0)")
     fig.update_traces(marker_line_color="white", marker_line_width=0.7)
     return _layout(fig, height=650)
 
@@ -141,15 +144,20 @@ def fold_scores(df: pd.DataFrame, metric: str, label: str) -> go.Figure:
     return _layout(fig, "Validation window", label)
 
 
+def _cut(values: list[float]) -> list[float]:
+    """Axis range around the running total. The steps are small next to the first bar, so zero is left out."""
+    running = np.cumsum(values[:-1])
+    span = max(running.max() - running.min(), 1e-3)
+    return [float(running.min() - 0.3 * span), float(running.max() + 0.3 * span)]
+
+
 def waterfall(names: list[str], values: list[float], measure: list[str], ylabel: str) -> go.Figure:
-    """Vertical build-up. The axis is cut near the first bar, because steps are small next to the total."""
+    """Vertical build-up."""
     fig = go.Figure(go.Waterfall(
         x=names, y=values, measure=measure, textposition="outside",
         text=[f"{v:+.4f}" if k == "relative" else "" for v, k in zip(values, measure)],
         increasing_marker_color="#257de0", decreasing_marker_color="#f47230", totals_marker_color=GRAY))
-    running = np.cumsum(values[:-1])
-    span = max(running.max() - running.min(), 1e-3)
-    fig.update_yaxes(range=[max(0, running.min() - span), running.max() + 0.4 * span])
+    fig.update_yaxes(range=_cut(values))
     return _layout(fig, "", ylabel, height=460)
 
 
@@ -264,9 +272,11 @@ def contribution_waterfall(parts: pd.DataFrame, base: float, unit: str, top: int
     head, rest = p.head(top), p.iloc[top:]
     names = ["Average prediction", *(f"{f} = {v:.3g}" for f, v in zip(head["feature"], head["value"])),
              f"{len(rest)} other features", "This prediction"]
+    values = [base, *head["shap"], rest["shap"].sum(), 0]
     fig = go.Figure(go.Waterfall(
-        orientation="h", y=names, x=[base, *head["shap"], rest["shap"].sum(), 0],
+        orientation="h", y=names, x=values,
         measure=["absolute", *["relative"] * (len(head) + 1), "total"],
         increasing_marker_color="#ec4647", decreasing_marker_color="#257de0", totals_marker_color=GRAY))
     fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(range=_cut(values))
     return _layout(fig, f"Model output ({unit})", "", height=130 + 28 * len(names))
