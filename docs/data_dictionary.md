@@ -119,6 +119,7 @@ The app reads only these files and `models/served_model.joblib`. The required co
 | `tuning.json`, `tuning_trials.parquet`, `ablation.parquet` | Search history, parameter importance, ablation |
 | `threshold_counts`, `segments`, `month_weekday`, `residual_*`, `daily_forecast`, `intervals.json` | Error analysis |
 | `shap_global`, `shap_sample`, `shap_rows` | Explanations of the served model |
+| `weather_check.json` | Test scores with recorded weather and with the seasonal average |
 | `kpis.json`, `data_quality.json`, `drift`, `split_summary`, `feature_sample`, `correlation`, `projection`, `pca.json` | Exploration |
 | `areas`, `area_monthly`, `spatial.json`, `community_areas.geojson` | Spatial analysis |
 | `history`, `weather`, `adjacency.json` | Inputs for the what-if page |

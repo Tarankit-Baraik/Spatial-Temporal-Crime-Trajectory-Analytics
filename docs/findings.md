@@ -7,7 +7,7 @@ Model results are for the 8-day horizon and the test years 2024 and 2025, unless
 1. The new model ranks high-crime days better than the original one: PR-AUC 0.455 against 0.377, ROC-AUC 0.676 against 0.605.
 2. More than half of that gain needs no machine learning. A one-line Poisson formula reaches PR-AUC 0.424. Machine learning adds 0.031 on top.
 3. The main fix was to show the model each area's own threshold. The original model never saw it.
-4. The original claim that weather, not the calendar, drives prediction does not hold. Weather helps a little. The calendar helps about three times as much.
+4. The original claim that weather, not the calendar, drives prediction does not hold. Weather helps a little. The calendar helps about three times as much in PR-AUC and about the same in ROC-AUC.
 5. The model is not reliable enough to act on single days. At its operating point, 63% of flagged days turn out normal.
 
 ## 1. Can high-crime days be predicted?
@@ -82,9 +82,18 @@ SHAP values of the served model describe the expected count. The exponentially w
 
 ## 5. Does weather improve predictions?
 
-Slightly. Without weather, validation PR-AUC falls by 0.004 and ROC-AUC by 0.006. This assumes a perfect weather forecast, so the real benefit would be smaller.
+Slightly. Without weather features, validation PR-AUC falls by 0.004 and ROC-AUC by 0.006.
 
-The original project concluded that weather does the work and the calendar adds almost nothing. That comparison used a model without threshold-relative features, and calendar features without the 1st of the month. With both in place, removing the calendar costs about three times as much as removing the weather.
+All scores use the recorded weather of the predicted day, which nobody knows 8 days ahead. The second row shows the served model on the test years with only the seasonal average of the training years:
+
+| Weather input | PR-AUC | ROC-AUC |
+|---|---|---|
+| Recorded on the day | 0.455 | 0.676 |
+| Seasonal average | 0.447 | 0.668 |
+
+The difference is -0.008 PR-AUC (95% interval -0.010 to -0.005). A real forecast should fall between the two rows. Even without any knowledge of the day's weather, the model stays above the Poisson formula (0.424).
+
+The original project concluded that weather does the work and the calendar adds almost nothing. That comparison used a model without threshold-relative features, and calendar features without the 1st of the month. With both in place, removing the calendar costs 0.013 PR-AUC and 0.006 ROC-AUC. Removing the weather costs 0.004 and 0.006.
 
 ## 6. Where does the model fail?
 

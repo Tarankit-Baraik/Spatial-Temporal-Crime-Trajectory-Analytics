@@ -58,7 +58,7 @@ Published crime counts of the area and its neighbors, the calendar, weather of t
 
 - It overestimates when crime falls, as in 2025.
 - One cutoff for all areas flags some areas almost every day and others almost never.
-- It needs the weather of the predicted day.
+- It uses the weather of the predicted day. With only the seasonal average, PR-AUC falls from 0.455 to 0.447.
 
 More: [`limitations.md`](limitations.md).
 

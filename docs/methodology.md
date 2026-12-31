@@ -29,7 +29,7 @@ The city publishes crime data "minus the most recent seven days". A model that u
 | 8 days | 8 days before the predicted day | Deployable. This is the served model. |
 | 1 day | The day before | Comparison with the original project only |
 
-Same-day weather is an input at both horizons. For a real forecast it would have to come from a weather forecast, so the results assume a perfect one. The ablation reports the score without weather.
+Same-day weather is an input at both horizons. For a real forecast it would have to come from a weather forecast, so the results assume a perfect one. Two checks show what that is worth: the ablation removes the weather features, and `weather_check.json` scores the served model with the seasonal average in place of the recorded weather.
 
 ## Features
 

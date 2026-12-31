@@ -23,7 +23,7 @@ Predictions 8 days ahead, tested on 2024 and 2025:
 
 - **The gain over the original model is +0.078 PR-AUC** (95% interval 0.069 to 0.086). More than half of it comes from one insight, not from a bigger model: the original model never saw the threshold it was asked to predict.
 - **The forecast could run in practice.** The city publishes data about a week late, so the model uses nothing newer than 8 days.
-- **Weather helps only a little.** An earlier version of this README said that weather does the work and the calendar does not. With better features, removing the calendar costs about three times as much as removing the weather. Temperature and citywide crime still correlate at Spearman 0.552.
+- **Weather helps only a little.** An earlier version of this README said that weather does the work and the calendar does not. With better features, the calendar matters at least as much: removing it costs about three times as much PR-AUC as removing the weather, and about the same ROC-AUC. Knowing only the seasonal average instead of the day's weather lowers the test PR-AUC from 0.455 to 0.447. Temperature and citywide crime still correlate at Spearman 0.552.
 - **Crime peaked in 2023** (263,409 reports) and fell to 237,629 in 2025. Fraud reports are 141% higher on the 1st of the month, which is probably a recording habit.
 - **It is not reliable for single days.** 63% of flagged days turn out normal, and within one area the average ROC-AUC is only 0.60.
 
@@ -43,7 +43,7 @@ Predictions 8 days ahead, tested on 2024 and 2025:
 
 ## Run the app 🚀
 
-Needs Python 3.12 or newer. The results and the model are in the repository, so no download or training is needed.
+Tested with Python 3.12 on Windows and Linux. The results and the model are in the repository, so no download or training is needed.
 
 ```bash
 git clone https://github.com/Tarankit-Baraik/Spatial-Temporal-Crime-Trajectory-Analytics.git
@@ -70,7 +70,7 @@ streamlit run app/Home.py
 ```bash
 pip install -r requirements-train.txt
 python -m src.cli download        # crime, weather and boundaries, no account needed
-python -m src.cli run             # all stages; allow about an hour on a busy laptop
+python -m src.cli run             # all stages; 21 minutes on an 8-core laptop, longer when it is busy
 pytest                            # tests on synthetic data, no download needed
 ```
 

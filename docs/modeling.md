@@ -45,18 +45,18 @@ python -m src.cli run --stage benchmark         # one stage, repeatable
 
 | Stage | Does | Measured time |
 |---|---|---|
-| `clean` | Cleans the raw files, builds daily counts | |
-| `baseline` | Rebuilds the original model and compares it with the published result | |
-| `explore` | Data quality, drift, SQL figures, spatial analysis | 62 s |
-| `tune` | Optuna search for four models | 735 s |
-| `benchmark` | Cross-validation, selection, test scores, served model | 1,718 s |
-| `ablation` | Adds and removes feature groups | 323 s |
-| `diagnose` | Error analysis and SHAP values | 13 s |
+| `clean` | Cleans the raw files, builds daily counts | 26 s |
+| `baseline` | Rebuilds the original model and compares it with the published result | 3 s |
+| `explore` | Data quality, drift, SQL figures, spatial analysis | 35 s |
+| `tune` | Optuna search for four models | 641 s |
+| `benchmark` | Cross-validation, selection, test scores, served model | 375 s |
+| `ablation` | Adds and removes feature groups | 128 s |
+| `diagnose` | Error analysis, SHAP values, weather check | 23 s |
 | `finalize` | Version information and checks of all result files | under 1 s |
 
-Times are from an 8-core laptop that was busy with other work. The benchmark took 303 s when the machine was less busy and the GRU used four threads. `clean` and `baseline` were not timed.
+Times are from one full run on an 8-core laptop. They grow when the machine is busy: one benchmark run took 1,718 s.
 
-Settings are in `config.yaml`: dates, features, search spaces, gates, seeds. Two benchmark runs with the same data and seed gave identical scores.
+Settings are in `config.yaml`: dates, features, search spaces, gates, seeds. Two full runs with the same data and seed gave identical results and the same model file.
 
 ## Tuned settings
 

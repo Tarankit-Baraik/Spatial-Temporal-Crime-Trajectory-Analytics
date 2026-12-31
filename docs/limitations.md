@@ -20,6 +20,7 @@
 - **The models are nearly tied.** The six best differ by less than 0.004 PR-AUC on the test years. Another data snapshot could change the order.
 - **The recall rule decided close calls.** At 8 days, logistic regression had a validation PR-AUC 0.0005 above the served model, but its worst class recall was 0.297, just under the 0.30 limit fixed in advance.
 - **Validation F1, MCC, precision and recall are slightly optimistic.** The cutoff was chosen on the same out-of-fold rows. Test values are not affected.
+- **Validation scores favor the tuned models slightly.** The boosted models were tuned on the same four windows that rank all models. The test years were not used for tuning.
 - **Part of the score comes from telling areas apart.** Within one area the average ROC-AUC is 0.60, not 0.68.
 
 ## Model
@@ -27,7 +28,7 @@
 - **Not reliable for single days.** 63% of flagged days turn out normal.
 - **One cutoff for all areas.** Some areas are flagged almost always, others almost never. The probability is more useful than the flag.
 - **It lags when crime levels shift.** It overestimated 2025, when crime fell. It has not been retrained since December 2023, and there is no automatic retraining or monitoring.
-- **Weather is assumed to be known.** Training and testing use the recorded weather of the predicted day. A real forecast would be less accurate. Without any weather, validation PR-AUC falls by 0.004.
+- **Weather is assumed to be known.** Training and testing use the recorded weather of the predicted day. A real forecast would be less accurate. With only the seasonal average, the test PR-AUC is 0.447 instead of 0.455, so the loss should stay below 0.01.
 - **Associations, not causes.** SHAP values, the ablation and the what-if page describe how the model reacts. They do not show what would happen in the city.
 
 ## Engineering
@@ -35,7 +36,7 @@
 - **The app is not live.** It shows precomputed results of the frozen snapshot.
 - **The model file is a joblib file.** Loading one can run code. Load only the file from this repository.
 - **Tuning is small:** up to 30 trials per model, at the 8-day horizon only. The 1-day models reuse those settings.
-- **A training run can stall on Windows.** One run froze inside PyTorch's threading during GRU training. The GRU now uses one thread, which avoids that code. An earlier test run stalled during tuning. Its cause was not found, and it did not happen again. If a stage uses no CPU for minutes, stop it and rerun that stage with `--stage`.
+- **A training run can stall on Windows.** One run froze inside PyTorch's threading during GRU training. The GRU now uses one thread, which avoids that code. An earlier test run stalled during tuning. Its cause was not found. It did not come back in 12 repeated test runs and two full runs on the real data. If a stage uses no CPU for minutes, stop it and rerun that stage with `--stage`.
 
 ## Not covered
 
