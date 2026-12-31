@@ -61,6 +61,15 @@ def test_app_prediction_equals_pipeline_prediction(serving):
         assert out["base"] + out["contributions"]["shap"].sum() == pytest.approx(expected, abs=1e-3)
 
 
+def test_weather_check_starts_from_the_benchmark_score(serving):
+    from src.artifacts import load
+    b, w, bench = serving[0], load("weather_check.json"), load("benchmark.parquet")
+    row = bench[(bench["horizon"] == b.horizon) & (bench["split"] == "test") & (bench["model"] == b.classifier.name)].iloc[0]
+    assert w["recorded"]["pr_auc"] == pytest.approx(row["pr_auc"], abs=1e-5)
+    assert w["recorded"]["brier"] == pytest.approx(row["brier"], abs=1e-5)
+    assert w["seasonal_average"] != w["recorded"]
+
+
 def test_inference_rejects_bad_input(serving):
     from src.models.predict import feature_row
     ok = {"TMAX": 50, "TMIN": 40, "PRCP": 0, "SNOW": 0, "AWND": 8}

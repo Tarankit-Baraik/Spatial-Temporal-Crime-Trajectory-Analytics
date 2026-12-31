@@ -104,7 +104,7 @@ def _latency_ms(f: zoo.Fitted, val: pd.DataFrame) -> float:
     """Median time to score all areas for one day."""
     day = val[val["date"] == val["date"].min()]
     times = []
-    for _ in range(15):
+    for _ in range(CFG["evaluation"]["latency_repeats"]):
         t = time.perf_counter()
         f.predict(day)
         times.append(time.perf_counter() - t)
@@ -147,13 +147,13 @@ def gate(preds: pd.DataFrame, choice: dict) -> dict:
     return out | {"noise_reference": noise_reference(p["lightgbm_count"])}
 
 
-def noise_reference(g: pd.DataFrame, draws: int = 20) -> dict:
+def noise_reference(g: pd.DataFrame) -> dict:
     """Scores the count model would get on days drawn from its own predicted distribution.
     Real scores near these mean that random daily variation explains most of the error.
     Not an upper bound: a model with better rates can score higher."""
     rng = np.random.default_rng(CFG["seed"])
     r = 1 / np.maximum(g["alpha"].to_numpy(), 1e-6)
-    lam = rng.gamma(r, g["mu"].to_numpy() / r, (draws, len(g)))
+    lam = rng.gamma(r, g["mu"].to_numpy() / r, (CFG["evaluation"]["noise_draws"], len(g)))
     y = rng.poisson(lam) > g["threshold"].to_numpy()
     s = [metrics.classification(v, g["p_raw"], None) for v in y]
     return {k: float(np.mean([v[k] for v in s])) for k in ("roc_auc", "pr_auc")}

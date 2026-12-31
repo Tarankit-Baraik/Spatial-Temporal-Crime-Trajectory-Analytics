@@ -38,11 +38,12 @@ splits:
   test: {name: test, val_start: "2024-01-01", val_end: "2025-12-31"}
 
 features:
-  rolling_windows: [7, 28, 90]
+  rolling_windows: [7, 28, 90]       # the feature names below contain these numbers
   std_window: 28
   mix_window: 28
   ewm_halflife: 30
   same_weekday_weeks: 4
+  encoding_prior_days: 50            # pulls an area's high-crime rate toward the city average
   anomaly: {window: 90, z: 4.0, count_window: 28}
   groups:
     history: [lag_first, lag_weekday, roll_7, roll_28, roll_90, std_28, ewm, weekday_mean, trend_7_28, trend_28_90]
@@ -55,6 +56,13 @@ features:
   # Tested by ablation only. Add to `groups` if it earns its place.
   candidate_groups:
     anomaly: [anomaly_days, anomaly_peak]
+  # Inputs of the original Random Forest, in their original order. Do not edit.
+  legacy:
+    calendar: [year, month, day_of_week, week_of_year, quarter, is_weekend]
+    weather: [avg_temp, temp_range, PRCP, SNOW, AWND, is_rain, is_snow, is_heavy_rain, is_heavy_snow, is_extreme_heat, is_extreme_cold]
+    history: [crime_count_lag_1, crime_count_lag_3, crime_count_lag_7, crime_count_lag_14, crime_count_lag_28,
+              crime_rolling_7, crime_rolling_14, crime_rolling_28, recent_7d_avg, previous_7d_avg]
+    seasons: [Spring, Summer, Winter]   # Fall is the dropped reference level
 
 models:
   # Fixed reference: the tuned Random Forest of the original project, on its original 30 features.
@@ -63,11 +71,14 @@ models:
      max_features: log2, class_weight: balanced_subsample}
   poisson_window: roll_28
   logistic: {C: 0.1, max_iter: 2000}
-  gru: {seq_len: 28, hidden: 48, area_dim: 8, dropout: 0.1, epochs: 8, batch_size: 1024, lr: 0.002, weight_decay: 0.0001}
+  gru:
+    {seq_len: 28, hidden: 48, area_dim: 8, dropout: 0.1, epochs: 8, batch_size: 1024, max_lr: 0.004, weight_decay: 0.0001,
+     grad_clip: 1.0, context: [rel_roll_7, rel_roll_28, rel_roll_90, trend_7_28, trend_28_90, city_trend_7_90]}   # plus calendar and weather
 
 tuning:
   horizon: 8                         # tuned once at the serving horizon, reused at horizon 1
   n_trials: 30
+  pruner_startup_trials: 8           # trials that always finish before weak ones are stopped early
   max_minutes_per_model: 20          # a safety stop; 30 trials should finish well before it
   spaces:                            # [low, high, scale]; scale is int, log_int, float or log
     lightgbm: &gbm
@@ -108,18 +119,28 @@ evaluation:
   interval_coverage: 0.80
   psi_bins: 10
   outlier_iqr: 1.5
+  threshold_step: 0.02               # grid of the app's threshold slider
+  noise_draws: 20
+  latency_repeats: 15
 
 spatial:
   adjacency_buffer_deg: 0.0003       # about 30 m; closes slivers between neighboring polygons
   lisa_permutations: 999
   lisa_alpha: 0.05
   cluster_k: [2, 3, 4, 5, 6]
+  kmeans_inits: 20
   simplify_deg: 0.0002
 
 export:
   sample_rows: 12000
   scatter_rows: 4000
   tsne_rows: 3000
+  tsne_perplexity: 30
   shap_rows: 2000
   curve_points: 200
   max_total_mb: 25
+
+what_if:
+  recent_days: 28                    # the crime slider changes this many published days
+  usual_weather_days: 7              # seasonal average = same time of year, plus or minus this many days
+  weather_range: {TMAX: [-30, 115], TMIN: [-40, 95], PRCP: [0, 12], SNOW: [0, 30], AWND: [0, 60]}

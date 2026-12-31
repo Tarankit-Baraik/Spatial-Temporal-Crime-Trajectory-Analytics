@@ -18,7 +18,7 @@ from src.data.snapshot import RAW_FILES, snapshot_id, verify_snapshot
 from src.evaluation import errors, spatial
 from src.evaluation.ablation import run_ablation
 from src.evaluation.calibration import Platt
-from src.evaluation.explain import explain
+from src.evaluation.explain import explain, weather_dependence
 from src.evaluation.metrics import curves
 from src.features.legacy import LEGACY_FEATURES, legacy_table
 from src.features.spatial_features import CRIME_CATEGORY_MAP, add_crime_category, aggregate_daily_crime
@@ -239,6 +239,7 @@ def diagnose() -> None:
         save(f"{name}.parquet", _tagged(frames))
 
     data, b = load_data(), load_bundle()
+    save("weather_check.json", weather_dependence(b, data, test_window(b.horizon).val_start))
     x = data.table(b.horizon)
     test = b.state.apply(x[x["date"] >= test_window(b.horizon).val_start])
     overall, sample, rows = explain(b.classifier, b.calibrator, test)

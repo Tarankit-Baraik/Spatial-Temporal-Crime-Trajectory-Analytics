@@ -27,7 +27,7 @@ g = gate[str(horizon)]
 rows = [{"Compared with": charts.MODEL_LABELS[ref], "PR-AUC difference": v["pr_auc"]["delta"], "95% CI low": v["pr_auc"]["ci_low"],
          "95% CI high": v["pr_auc"]["ci_high"]} for ref, v in g["served"]["versus"].items()]
 st.dataframe(pd.DataFrame(rows).round(4), hide_index=True)
-st.write(f"Success rule, fixed before training: PR-AUC at least 0.02 above the original model, with the whole interval above zero. "
+st.write(f"Success rule, fixed before training: PR-AUC at least {da.CFG['gates']['min_test_pr_auc_gain']} above the original model, with the whole interval above zero. "
          f"Result: **{'passed' if g['served']['passed'] else 'not passed'}**. "
          "Daily counts are noisy. If the count model's own predicted variation were exactly right, it would reach a ROC-AUC "
          f"of {g['noise_reference']['roc_auc']:.2f} (simulated). The measured score of the served model is {served['roc_auc']:.2f}.")

@@ -12,8 +12,7 @@ from torch import nn
 from src.config import CFG, FEATURE_GROUPS
 
 P = CFG["models"]["gru"]
-CONTEXT = FEATURE_GROUPS["calendar"] + FEATURE_GROUPS["weather"] + ["rel_roll_7", "rel_roll_28", "rel_roll_90",
-                                                                    "trend_7_28", "trend_28_90", "city_trend_7_90"]
+CONTEXT = FEATURE_GROUPS["calendar"] + FEATURE_GROUPS["weather"] + P["context"]
 
 
 class Net(nn.Module):
@@ -68,16 +67,16 @@ class GRUModel:
         self.std = np.where(std > 0, std, 1.0)
         inputs, y = self._inputs(train), torch.tensor(train["crime_count"].to_numpy(copy=True), dtype=torch.float32)
         self.net = Net(len(self.areas), len(CONTEXT))
-        opt = torch.optim.AdamW(self.net.parameters(), lr=P["lr"], weight_decay=P["weight_decay"])
+        opt = torch.optim.AdamW(self.net.parameters(), lr=P["max_lr"], weight_decay=P["weight_decay"])
         n_batches = -(-len(y) // P["batch_size"])
-        schedule = torch.optim.lr_scheduler.OneCycleLR(opt, P["lr"] * 2, total_steps=P["epochs"] * n_batches)
+        schedule = torch.optim.lr_scheduler.OneCycleLR(opt, P["max_lr"], total_steps=P["epochs"] * n_batches)
         self.net.train()
         for _ in range(P["epochs"]):
             for i in torch.randperm(len(y)).split(P["batch_size"]):
                 loss = _nb_nll(y[i], *self.net(*(v[i] for v in inputs)))
                 opt.zero_grad()
                 loss.backward()
-                nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)
+                nn.utils.clip_grad_norm_(self.net.parameters(), P["grad_clip"])
                 opt.step()
                 schedule.step()
         if not torch.isfinite(loss):

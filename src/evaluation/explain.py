@@ -1,10 +1,14 @@
-"""Explanations of the served model on test rows: exact TreeSHAP and permutation importance."""
+"""The served model on test rows: exact TreeSHAP, permutation importance and dependence on known weather."""
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 
 from src.config import CFG, FEATURE_GROUPS, FEATURES
+from src.evaluation.bootstrap import paired_delta
+from src.evaluation.metrics import classification
+from src.features.build import build_features
 from src.models import zoo
+from src.models.predict import usual_weather
 
 
 def explain(f: zoo.Fitted, calibrate, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -30,3 +34,17 @@ def explain(f: zoo.Fitted, calibrate, test: pd.DataFrame) -> tuple[pd.DataFrame,
     rows = s[["date", "community_area", "crime_count"]].assign(
         row=np.arange(len(s)), probability=calibrate(f.predict(s)["p"]), actual=s["high_crime_day"].astype(int), base=base)
     return overall, sample, rows
+
+
+def weather_dependence(b, data, start) -> dict:
+    """Test scores with the recorded weather, and with the seasonal average of the training years that
+    the app uses for days without a forecast. A real forecast should fall between the two."""
+    known, days = data.weather[data.weather["date"] <= b.state.train_end], pd.date_range(start, data.daily["date"].max())
+    usual = pd.DataFrame([{"date": d, **usual_weather(known, d)} for d in days])
+    p = {}
+    for name, weather in (("recorded", data.weather), ("seasonal_average", usual)):
+        x = b.state.apply(build_features(data.daily, weather, data.adjacency, b.horizon, dates=days))
+        p[name] = b.calibrator(b.classifier.predict(x)["p"])
+    y, keep = x["high_crime_day"], ("pr_auc", "roc_auc", "brier", "f1", "precision", "recall_pos", "recall_neg")
+    scores = {name: {k: v for k, v in classification(y, q, b.threshold).items() if k in keep} for name, q in p.items()}
+    return scores | {"change": paired_delta(y, p["seasonal_average"], p["recorded"], x["date"])}

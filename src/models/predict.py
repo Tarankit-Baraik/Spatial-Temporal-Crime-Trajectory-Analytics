@@ -14,9 +14,9 @@ from src.models import zoo
 
 BUNDLE = MODELS_DIR / "served_model.joblib"
 COUNT_COLS = ["crime_count", "violent_crime_count", "property_crime_count", "drug_crime_count"]
-WEATHER_INPUTS = ["TMAX", "TMIN", "PRCP", "SNOW", "AWND"]
-WEATHER_RANGE = {"TMAX": (-30, 115), "TMIN": (-40, 95), "PRCP": (0, 12), "SNOW": (0, 30), "AWND": (0, 60)}
-RECENT_DAYS = 28
+W = CFG["what_if"]
+WEATHER_RANGE = W["weather_range"]
+WEATHER_INPUTS = list(WEATHER_RANGE)
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def usual_weather(weather: pd.DataFrame, date: pd.Timestamp) -> dict[str, float]
     seen = weather[weather["date"] == date]
     if seen.empty:
         gap = (weather["date"].dt.dayofyear - date.dayofyear).abs()
-        seen = weather[np.minimum(gap, 365 - gap) <= 7]
+        seen = weather[np.minimum(gap, 365 - gap) <= W["usual_weather_days"]]
     return {c: float(seen[c].mean()) for c in WEATHER_INPUTS}
 
 
@@ -72,7 +72,7 @@ def feature_row(b: Bundle, history: pd.DataFrame, weather: pd.DataFrame, adjacen
     if known.empty or known["date"].max() < date - pd.Timedelta(days=b.horizon):
         raise ValueError(f"{date.date()} is too far from the recorded data (ends {history['date'].max().date()}).")
     if recent_change:
-        recent = (known["community_area"] == area) & (known["date"] > known["date"].max() - pd.Timedelta(days=RECENT_DAYS))
+        recent = (known["community_area"] == area) & (known["date"] > known["date"].max() - pd.Timedelta(days=W["recent_days"]))
         known[COUNT_COLS] = known[COUNT_COLS].astype(float)
         known.loc[recent, COUNT_COLS] *= 1 + recent_change
     day_weather = day_weather or usual_weather(weather, date)

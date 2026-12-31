@@ -146,10 +146,10 @@ class FoldState:
         threshold_end = min(train_end, pd.Timestamp(CFG["target"]["threshold_end"]))
         c = panel(daily).loc[:train_end]
         threshold = c.loc[:threshold_end].quantile(CFG["target"]["percentile"])
-        hits, n, prior = (c > threshold).sum(), len(c), float((c > threshold).to_numpy().mean())
+        hits, n, prior, k = (c > threshold).sum(), len(c), float((c > threshold).to_numpy().mean()), F["encoding_prior_days"]
         wx = weather[weather["date"] <= train_end]
         temp = (wx["TMAX"] + wx["TMIN"]).to_numpy(float) / 2
-        return cls(threshold=threshold, area_rate=(hits + 50 * prior) / (n + 50), area_mean=c.mean(),
+        return cls(threshold=threshold, area_rate=(hits + k * prior) / (n + k), area_mean=c.mean(),
                    area_dispersion=c.var() / c.mean(), train_end=train_end, threshold_end=threshold_end,
                    climatology=np.linalg.lstsq(_harmonics(wx["date"]), temp, rcond=None)[0])
 

@@ -41,6 +41,7 @@ CONTRACT: dict[str, list[str]] = {
     "residual_qq.parquet": ["horizon", "model", "theoretical", "observed"],
     "residual_sample.parquet": ["horizon", "model", "predicted", "residual", "volume"],
     "intervals.json": ["target", "quantile", "coverage"],
+    "weather_check.json": ["recorded", "seasonal_average", "change"],
     "shap_global.parquet": ["feature", "group", "mean_abs_shap", "permutation_pr_auc_drop"],
     "shap_sample.parquet": ["row", "feature", "value", "shap"],
     "shap_rows.parquet": ["row", "date", "community_area", "probability", "actual", "base"],

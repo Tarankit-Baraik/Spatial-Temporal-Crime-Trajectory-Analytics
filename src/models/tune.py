@@ -35,7 +35,7 @@ def tune(name: str, fold_frames: list[tuple[pd.DataFrame, pd.DataFrame]]) -> tup
 
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=CFG["seed"]),
-                                pruner=optuna.pruners.MedianPruner(n_startup_trials=8))
+                                pruner=optuna.pruners.MedianPruner(n_startup_trials=T["pruner_startup_trials"]))
     study.optimize(objective, n_trials=T["n_trials"], timeout=T["max_minutes_per_model"] * 60)
 
     rows = [{"model": name, "trial": t.number, "state": t.state.name,

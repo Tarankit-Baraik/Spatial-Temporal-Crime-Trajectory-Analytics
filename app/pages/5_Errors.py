@@ -19,9 +19,11 @@ def rows(name: str) -> pd.DataFrame:
 st.header("Decision threshold")
 grid = rows("threshold_counts.parquet")
 default = choice["models"][model]["threshold"]
+step = da.CFG["evaluation"]["threshold_step"]
 c = st.columns(3)
 year = c[0].selectbox("Period", ["all"] + sorted(set(grid["year"]) - {"all"}))
-threshold = c[1].slider("Flag a day when the probability is at least", 0.02, 0.98, round(round((default or 0.5) / 0.02) * 0.02, 2), 0.02)
+threshold = c[1].slider("Flag a day when the probability is at least", step, 1 - step,
+                        round(round((default or 0.5) / step) * step, 2), step)
 normalized = c[2].radio("Matrix shows", ["Counts", "Share of row"], horizontal=True) == "Share of row"
 grid = grid[grid["year"] == year].sort_values("threshold")
 now = grid.iloc[(grid["threshold"] - threshold).abs().argmin()]

@@ -60,6 +60,14 @@ drop = ab[ab["kind"] != "cumulative"].assign(name=lambda d: d["kind"].map({"leav
 st.plotly_chart(charts.intervals(drop, "name", "Change in pooled validation PR-AUC against all features, with 95% interval"))
 st.dataframe(ab.drop(columns="horizon").round(4), hide_index=True)
 
+if horizon == da.CFG["serving_horizon"]:
+    w = da.load("weather_check.json")
+    known, usual, change = w["recorded"]["pr_auc"], w["seasonal_average"]["pr_auc"], w["change"]["pr_auc"]
+    st.subheader("When the day's weather is not known")
+    st.write(f"All scores use the recorded weather of the predicted day. With only the seasonal average, test PR-AUC of the served "
+             f"model is {usual:.3f} instead of {known:.3f} (change {change['delta']:+.4f}, 95% interval {change['ci_low']:+.4f} to "
+             f"{change['ci_high']:+.4f}). A real forecast should fall between the two.")
+
 st.header("Tuning")
 trials, tuning = da.load("tuning_trials.parquet"), da.load("tuning.json")
 name = st.selectbox("Model", list(tuning["best_params"]), format_func=label.get)

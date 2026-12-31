@@ -42,7 +42,7 @@ def trajectories(daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, dict, di
     shape = relative.rolling(3, center=True, min_periods=2).mean().T
     scores, best = {}, None
     for k in S["cluster_k"]:
-        labels = KMeans(k, n_init=20, random_state=SEED).fit_predict(shape)
+        labels = KMeans(k, n_init=S["kmeans_inits"], random_state=SEED).fit_predict(shape)
         scores[k] = float(silhouette_score(shape, labels))
         if scores[k] == max(scores.values()):
             best = labels
@@ -61,7 +61,7 @@ def project(x: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     z = StandardScaler().fit_transform(x[FEATURES])
     pca = PCA(min(10, z.shape[1]), random_state=SEED).fit(z)
     xy = {"PCA": pca.transform(z)[:, :2],
-          "t-SNE": TSNE(perplexity=min(30, len(z) // 4), random_state=SEED, n_jobs=CFG["n_jobs"]).fit_transform(pca.transform(z))}
+          "t-SNE": TSNE(perplexity=min(CFG["export"]["tsne_perplexity"], len(z) // 4), random_state=SEED, n_jobs=CFG["n_jobs"]).fit_transform(pca.transform(z))}
     keep = x[["high_crime_day", "community_area", "season", "crime_count"]]
     out = pd.concat([keep.assign(method=m, x=v[:, 0], y=v[:, 1]) for m, v in xy.items()], ignore_index=True)
     top = {f"PC{i + 1}": dict(sorted(zip(FEATURES, pca.components_[i].tolist()), key=lambda t: -abs(t[1]))[:8]) for i in range(2)}

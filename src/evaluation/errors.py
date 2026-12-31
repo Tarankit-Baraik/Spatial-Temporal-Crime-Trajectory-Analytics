@@ -17,12 +17,12 @@ def _confusion(y: np.ndarray, pred: np.ndarray) -> dict:
 
 def threshold_counts(preds: pd.DataFrame) -> pd.DataFrame:
     """Confusion counts on a grid, so the app's threshold slider needs no computation."""
-    rows = []
+    rows, step = [], CFG["evaluation"]["threshold_step"]
     for name, m in preds.groupby("model"):
         for year, g in [("all", m), *((str(k), v) for k, v in m.groupby(m["date"].dt.year))]:
             y, p = g["high_crime_day"].to_numpy(bool), g["p"].to_numpy()
             rows += [{"model": name, "year": year, "threshold": round(t, 2), **_confusion(y, p >= t)}
-                     for t in np.arange(0.02, 0.99, 0.02)]
+                     for t in np.arange(step, 1 - step / 2, step)]
     return pd.DataFrame(rows)
 
 
