@@ -22,7 +22,7 @@
   }
  },
  "data_through": "2025-12-31",
- "git_commit": "77dd324",
+ "git_commit": "aae5044",
  "uncommitted_code": false,
  "model_version": "lightgbm_count-h8-46dbcc3b943f",
  "synthetic": false,
