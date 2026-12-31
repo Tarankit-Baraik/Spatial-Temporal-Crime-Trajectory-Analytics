@@ -1,94 +1,122 @@
 # Methodology
 
-## Scope
+Every setting named here lives in [`config.yaml`](../config.yaml). Results are in [`findings.md`](findings.md), limits in [`limitations.md`](limitations.md).
 
-Chicago crime and NOAA weather data, 2021-01-01 to 2025-12-31 (post-COVID, five years). Unit of analysis is community area x date — one row per Chicago community area (77 total) per calendar day (1,826 days), not individual incidents. This grain was chosen for the best resolution-to-volume tradeoff among the location fields available in the crime data.
+## Question and unit of analysis
 
-## Data ingestion
+Will a Chicago community area have an unusually busy day?
 
-- **Crime**: Chicago Data Portal, Socrata dataset `ijzp-q8t2` ("Crimes 2001-Present"), queried directly for the 2021-2025 window rather than downloading the full ~8.58M-row dataset. Schema was inspected against the live API rather than assumed from older archived versions of the dataset.
-- **Weather**: NOAA GHCN-Daily, station `USW00094846` (Chicago O'Hare), same window. NOAA sentinel/missing-value codes are handled explicitly and never treated as real readings. The station's extract has no `TAVG` field, so `avg_temp` is computed as `(TMAX + TMIN) / 2` for every row.
+- **Unit:** community area × date. 77 areas × 1,826 days (2021-01-01 to 2025-12-31) = 140,602 rows. Days without crime are kept as zeros.
+- **Target:** `high_crime_day` = 1 when the day's crime count is above the area's own 75th percentile. The percentile uses 2021 and 2022 only, and never data after the training window of the fold being scored.
+- **Second target:** the crime count itself, with an 80% interval.
 
-Raw files are stored locally and are never committed to version control or modified after download.
+## Data
 
-## Cleaning
+| Source | Content |
+|---|---|
+| Chicago Data Portal, `ijzp-q8t2` | 1,210,172 reported crimes, 2021 to 2025 |
+| NOAA GHCN-Daily, station `USW00094846` | Daily weather at O'Hare, used for the whole city |
+| Chicago Data Portal | Community area boundaries |
 
-Crime records were audited before any row was dropped: row count, dtypes, missingness percentage, duplicate IDs and case numbers, invalid or future dates, invalid latitude/longitude, invalid community area codes, and inconsistent category labels. Duplicates were investigated rather than dropped by default. An audit trail (raw -> transformed -> removed/flagged -> final) was kept at each stage.
+The raw files are frozen. `data/snapshot.json` stores their SHA-256 checksums, and the pipeline stops if a file changes. Cleaning drops 113 rows without a community area and nothing else.
 
-## Feature engineering
+## Two forecast horizons
 
-**Temporal**: year, month, day of week, week of year, quarter, season, weekend flag.
+The city publishes crime data "minus the most recent seven days". A model that uses yesterday's count therefore cannot run in practice. Every model is built twice:
 
-**Spatial**: `community_area` is the primary spatial key used to aggregate the data, but it is *not* included as a raw model feature — an area's identity is carried implicitly through its own lag and rolling crime history instead. This was a deliberate choice, not an oversight, made so the model generalizes on time-varying local patterns rather than memorizing 77 area-identity dummy variables.
+| Horizon | Newest crime data used | Purpose |
+|---|---|---|
+| 8 days | 8 days before the predicted day | Deployable. This is the served model. |
+| 1 day | The day before | Comparison with the original project only |
 
-**Crime categories**: broad groups (violent, property, drug, fraud/other) are defined by an explicit, documented mapping — no undocumented category logic.
+Same-day weather is an input at both horizons. For a real forecast it would have to come from a weather forecast, so the results assume a perfect one. Two checks show what that is worth: the ablation removes the weather features, and `weather_check.json` scores the served model with the seasonal average in place of the recorded weather.
 
-**Daily aggregation**: for each community area x date, `crime_count`, `violent_crime_count`, `property_crime_count`, `drug_crime_count`, unique crime types, arrest rate, and domestic rate. Days with zero recorded crime are zero-filled rather than omitted, so every area has a complete 1,826-day grid.
+## Features
 
-**Historical crime features**: for each community area x date, computed strictly from information available before that date — `crime_count_lag_{1,3,7,14,28}`, `crime_rolling_{7,14,28}`, `recent_7d_avg`, `previous_7d_avg`, plus `trend_ratio`, `violent_ratio`, and `property_ratio`. The three ratio columns were later excluded from modeling (see Data Quality below).
+All features come from one function, `build_features()` in [`src/features/build.py`](../src/features/build.py). Training, evaluation and the app's what-if page all call it.
 
-**Weather features**: `avg_temp`, `temp_range`, plus flags for rain, snow, heavy rain, heavy snow, extreme heat, and extreme cold. No composite weather score was built without a documented justification for its construction.
+| Group | Content |
+|---|---|
+| history | Lags, 7/28/90-day means, exponentially weighted mean, same-weekday mean, 28-day deviation, trends |
+| relative | The area's threshold, history relative to the threshold, and `P(Poisson(mean) > threshold)` |
+| calendar | Weekday, cyclical day of week and year, 1st and last day of the month, holidays |
+| weather | Temperature, range, anomaly against the training climatology, rain, snow, wind, extreme flags |
+| spatial | Recent crime in neighboring areas, citywide trend |
+| mix | Recent share of violent, property and drug crime |
+| encoding | The area's mean count, high-crime rate and dispersion in the training window |
 
-## Crime-weather merge
+**How leakage is prevented**
 
-Crime (community area x date) is left-joined to weather (date-only, single citywide station) on `date`. This means every community area on a given day is assigned the same weather reading — a real limitation, stated explicitly rather than implied to be spatially exact (see [`limitations.md`](limitations.md)).
+- History features end at `date - horizon`.
+- Thresholds, area encodings and the climatology sit in `FoldState`, which is fitted on the training window of each fold only. A training row contributes to its own area's encoding, but only as one of several hundred days.
+- Tests replace all unpublished days with absurd values and check that no feature changes. They also check that the last published day does change the features, so the test cannot pass by accident ([`tests/test_leakage.py`](../tests/test_leakage.py)).
+- Arrest-based features are left out. Arrests are recorded after the crime, so past values may not have been known on the prediction day.
 
-## Target definition
+## Models
 
-`high_crime_day` = 1 if a community area's crime count on a given day exceeds that area's own 75th-percentile historical crime count, else 0. The percentile threshold is computed **from the training period only** (2021-2022) and applied unchanged to validation and test — no future information enters the threshold.
+| Model | Role |
+|---|---|
+| Constant rate | Floor |
+| Poisson formula | `P(Poisson(28-day mean) > threshold)`. No training. The baseline that machine learning must beat |
+| Logistic regression | Linear reference |
+| Original Random Forest | The project's previous model with its original 30 features and settings |
+| LightGBM, XGBoost, CatBoost | Boosted trees, tuned |
+| LightGBM count model | Predicts the count, then `P(count > threshold)` under a negative binomial distribution |
+| GRU | Recurrent network over the last 28 published days, with an area embedding |
 
-## Data quality decision: excluded features
+## Validation
 
-Three engineered ratio columns (`trend_ratio`, `violent_ratio`, `property_ratio`) were excluded from the final feature set after a real bug was caught during smoke-testing: the ratio computation replaces a zero denominator with `NaN` before dividing, and zero-crime weeks occur in any year for lower-crime areas, not only during the training warm-up period. Keeping these columns would have dropped validation and test rows non-randomly. The fix was applied at the root — excluding the columns from the feature list — rather than patched with an imputation workaround.
+Splits follow time. Nothing is shuffled. At the 8-day horizon, the last 7 days before each scored window are also left out of training, because their crime records would not be published yet.
 
-`TMAX` and `TMIN` were excluded as collinear with `avg_temp` by construction (r = 0.95-0.99). `crime_count` and its category/arrest/domestic breakdowns were excluded because they are the target's own raw material — including them would be same-day outcome leakage.
+| Window | Trains on | Scores |
+|---|---|---|
+| 2022H1 | 2021 | January to June 2022 |
+| 2022H2 | through June 2022 | July to December 2022 |
+| 2023H1 | through 2022 | January to June 2023 |
+| 2023H2 | through June 2023 | July to December 2023 |
+| Test | through 2023 | 2024 and 2025 |
 
-## Modeling dataset
+1. **Tune.** Optuna runs up to 30 trials per boosted model on the four validation windows at the 8-day horizon.
+2. **Calibrate.** A two-parameter logistic correction is fitted on out-of-fold predictions.
+3. **Select.** A model qualifies when one threshold keeps the recall of both classes at 0.30 or more in every window. Among those, the highest mean PR-AUC wins. The choice is written to `artifacts/selection.json` before any test row is scored.
+4. **Test.** Every model is refitted on 2021 to 2023 and scored on 2024 and 2025.
 
-After excluding the leakage/collinearity columns above and removing 2,156 warm-up rows (rows in 2021 where lag/rolling features are not yet defined), the final modeling dataset has 138,446 rows and 32 columns: 3 identifier/split columns (`community_area`, `date`, `split`), 28 features, and the `high_crime_day` target. See [`data_dictionary.md`](data_dictionary.md) for the full column list.
+The recall rule exists because the original project selected on F1 alone. That picked a logistic regression which then called 99.9% of test days "high".
 
-Season is one-hot encoded with the first category (`Fall`, alphabetically) dropped, producing 30 columns the models are actually trained on.
+**The test years are not fully untouched.** The original project had already reported results on 2024 and 2025. The new features were designed on 2023 data only, but the general behavior of the test years was known.
 
-## Chronological split
+## Success rule
 
-Never a random `train_test_split`. Splits are strictly chronological:
+Fixed before training: test PR-AUC at least 0.02 above the original Random Forest, with a 95% interval above zero. The interval comes from a paired bootstrap that resamples whole weeks, because areas on the same day and days in the same week are not independent. The same comparison with the Poisson formula is always reported.
 
-| Split | Years | Rows | `high_crime_day` rate |
-|---|---|---|---|
-| Train | 2021-2022 | 54,054 | 20.7% |
-| Validation | 2023 | 28,105 | 32.4% |
-| Test | 2024-2025 | 56,287 | 27.8% |
+## Metrics
 
-A leakage audit confirmed no date overlap between splits and no feature computed using information from a later split.
+- **Ranking:** PR-AUC (main), ROC-AUC, lift in the top 10%
+- **Decisions:** F1, MCC, precision, recall of both classes
+- **Probabilities:** Brier score, log loss, expected calibration error
+- **Counts:** MAE, RMSE, R², Poisson deviance, WAPE. MAPE is undefined on the 4.4% of area-days with zero crimes
+- **Cost:** training time, and time to score all areas for one day
 
-## Modeling
+Daily counts are random even when the true rate is known. `gate.json` therefore includes a simulated noise reference: the score of the count model on days drawn from its own predicted distribution. It is not an upper bound. The measured test ROC-AUC (0.676) is slightly above it (0.664).
 
-`DummyClassifier(strategy="most_frequent")` baseline, then Logistic Regression (interpretable linear baseline), Decision Tree (nonlinear baseline), and Random Forest (default, then tuned). `class_weight="balanced"` (or `balanced_subsample` for Random Forest) was used to address class imbalance (20.7%-32.4% positive rate across splits); SMOTE was not used — the imbalance was judged moderate, not severe, and the project's stated rule is not to add complexity without evidence it helps.
+## Explanation, errors and spatial analysis
 
-Random Forest was tuned with `RandomizedSearchCV` over `n_estimators`, `max_depth`, `min_samples_split`, `min_samples_leaf`, `max_features`, and `class_weight`, evaluated within 5-fold chronological cross-validation (`TimeSeriesSplit` on unique training dates, mapped back to rows — not a random k-fold). The tuned configuration: `n_estimators=100, max_depth=5, min_samples_split=2, min_samples_leaf=4, max_features="log2", class_weight="balanced_subsample"`.
+- **SHAP:** exact TreeSHAP values computed by the model libraries themselves, plus permutation importance on the test years.
+- **Ablation:** feature groups added one at a time and removed one at a time, with one fixed LightGBM configuration.
+- **Errors:** by area, month, weekday, season, volume, year and 1st of the month.
+- **Count intervals:** split-conformal. The width comes from out-of-fold errors, and coverage is checked on the test years.
+- **Space:** Moran's I and LISA with permutation tests on shared borders, and k-means on the shape of each area's monthly series.
 
-**A methodological finding surfaced during training, not before it**: single-split validation ranked default Random Forest at F1 0.419, but 5-fold chronological cross-validation showed it collapsing to F1 0.104 +/- 0.107 — the single split was not representative. This is why cross-validation, not a single validation split, is the standard used throughout model comparison and the ablation study.
+## Reproducing the original result
 
-## Evaluation
+The `baseline` stage rebuilds the original Random Forest from the raw files and compares it with the published numbers. It stops the pipeline when they differ by more than 0.005.
 
-Accuracy, precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix, ROC curve, and PR curve are all reported — accuracy alone is treated as insufficient given class imbalance. No target accuracy number was set in advance; the project reports the actual leakage-safe result, including a negative one (see [`findings.md`](findings.md) on the F1-selection-rule pitfall).
+| | Published | Rebuilt |
+|---|---|---|
+| Rows | 138,446 | 138,446 |
+| Test ROC-AUC | 0.589 | 0.589 |
+| Test F1 | 0.425 | 0.425 |
 
-## Model selection and its consequence
+## Weather analysis
 
-The project's model-selection rule was F1 on the validation split. This rule selected Logistic Regression (F1 0.492) over tuned Random Forest (F1 0.473), even though Random Forest had the best ROC-AUC (0.587) and PR-AUC (0.402) of all five candidates. On test, the selected Logistic Regression degenerated to a near-constant positive classifier (recall 0.999, negative-class recall 0.00) — worse than the majority-class baseline on accuracy. This is documented as a methodological lesson, not hidden: **Random Forest, saved regardless of the selection outcome, was carried forward as the primary model for interpretation and the final analysis**, while Logistic Regression's test-set failure is reported as a cautionary result.
-
-## Interpretation and ablation
-
-Random Forest's `feature_importances_` (impurity-based) is reported as what the model relies on to split nodes, not as a causal ranking. Error analysis covers false positives/negatives by community area and by month across the test period.
-
-The weather ablation compares feature sets under one fixed model configuration (Random Forest's tuned hyperparameters), so any score difference is attributable to feature content, not to hyperparameters differing between runs. Three nested sets were tested (calendar + historical crime; + weather; + weather interaction terms), followed by a fourth, non-nested robustness check isolating weather from calendar entirely (crime + weather, no calendar features), with a paired Wilcoxon signed-rank test across the 5 CV folds. At n = 5 folds, the test cannot reach conventional significance (p < 0.05) and its smallest possible p-value is 0.0625 — results are reported as directional evidence, not confirmatory hypothesis tests.
-
-Interaction terms tested: `avg_temp x is_weekend`, `avg_temp x season`, `is_rain x is_weekend`, `is_snow x is_weekend`. The blueprint's original candidates, `snow x night` and `precip x time-of-day`, could not be built — this daily community-area x date dataset has no night or time-of-day breakdown in its confirmed schema, and a placeholder column was not fabricated to stand in for one.
-
-## Statistical language
-
-Association, not causation, throughout: correlations and group comparisons are described as "associated with," never "causes," in the absence of a causal study design. Statistical tests are chosen by distribution — Pearson/Spearman for correlation, t-test/Mann-Whitney U or ANOVA/Kruskal-Wallis for group comparisons, depending on normality.
-
-## Reproducibility
-
-Every notebook is delivered fail-fast against real file paths — a missing upstream file raises an error naming which earlier notebook produces it, rather than continuing silently. All random processes are seeded (`RANDOM_STATE = 42`). Reusable logic lives in `src/`; notebooks orchestrate and explain. One analytical responsibility per notebook (see the notebook table in [`README.md`](../README.md)).
+Notebooks 05 and 06 test the association between weather and crime. They describe association, not cause. The daily weather comes from one station, so all areas share the same reading.

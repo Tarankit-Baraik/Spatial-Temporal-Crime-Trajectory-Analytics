@@ -1,81 +1,149 @@
 # Findings
 
-Full statistical detail backing this document lives in `outputs/tables/`. Methodology is in [`methodology.md`](methodology.md); limitations affecting how far to trust these results are in [`limitations.md`](limitations.md).
+Model results are for the 8-day horizon and the test years 2024 and 2025, unless stated otherwise. They come from the files in `artifacts/`. Methods are in [`methodology.md`](methodology.md), limits in [`limitations.md`](limitations.md).
 
-## 1. What crime types dominate?
+## Summary
 
-**Open, unresolved discrepancy.** An earlier exploratory pass (notebook 04) reported violent 40.7%, property 34.8%, drug 14.9%, fraud 9.5%, on an implied base of roughly 18,000 incidents. A later computation on the full cleaned dataset (notebook 06, 1,210,059 incidents) gives violent 31.2%, property 47.2%, drug 2.4%, other 19.1%. The notebook 06 figures are almost certainly authoritative - they sum to the full cleaned dataset exactly, while notebook 04's implied base is a small fraction of it - but this has not been formally reconciled against notebook 04's original computation. **This document cites 31.2% / 47.2% / 2.4% / 19.1% as the working figure** and flags the discrepancy as open work.
+1. The new model ranks high-crime days better than the original one: PR-AUC 0.455 against 0.377, ROC-AUC 0.676 against 0.605.
+2. More than half of that gain needs no machine learning. A one-line Poisson formula reaches PR-AUC 0.424. Machine learning adds 0.031 on top.
+3. The main fix was to show the model each area's own threshold. The original model never saw it.
+4. The original claim that weather, not the calendar, drives prediction does not hold. Weather helps a little. The calendar helps about three times as much in PR-AUC and about the same in ROC-AUC.
+5. The model is not reliable enough to act on single days. At its operating point, 63% of flagged days turn out normal.
 
-## 2. When does crime peak or decline?
+## 1. Can high-crime days be predicted?
 
-Citywide crime rose from 209,688 incidents in 2021 to a peak of 263,409 in 2023, then declined for two consecutive years: 259,223 (2024), 237,629 (2025). This turning point is confirmed independently by the `high_crime_day` target rate, which also peaks in 2023 (32.4%, against 15.7% in 2021 and 24.5% in 2025) - two separately computed signals agreeing on the same year.
+Partly. Every trained model beats the original one, and the best six are nearly tied.
 
-## 3. Where is crime concentrated?
+| Model | PR-AUC | ROC-AUC | Brier score |
+|---|---|---|---|
+| CatBoost | 0.458 | 0.680 | 0.187 |
+| XGBoost | 0.458 | 0.680 | 0.187 |
+| Logistic regression | 0.456 | 0.680 | 0.186 |
+| GRU | 0.455 | 0.680 | 0.187 |
+| **LightGBM count model (served)** | **0.455** | **0.676** | **0.186** |
+| LightGBM | 0.455 | 0.677 | 0.189 |
+| Poisson formula, no training | 0.424 | 0.650 | 0.189 |
+| Original Random Forest | 0.377 | 0.605 | 0.200 |
+| Constant rate | 0.278 | 0.500 | 0.202 |
 
-Community area 25 has the highest total crime volume over 2021-2025 (61,512 incidents), followed by areas 8 (52,854), 28 (48,228), 43 (41,258), and 32 (40,397). This top-5 ranking is stable across all five years - no reordering among the leading areas.
+The served model was chosen on 2022 and 2023, before the test years were scored. CatBoost scores 0.003 higher on the test years. Switching now would mean choosing on test data, so the choice stands.
 
-## 4. How do spatial patterns change over time?
+| Served model compared with | PR-AUC difference | 95% interval |
+|---|---|---|
+| Original Random Forest | +0.078 | 0.069 to 0.086 |
+| Poisson formula | +0.031 | 0.026 to 0.037 |
 
-Among the top 5 areas, four (8, 25, 28, 32) peak in 2024 - one year after the citywide 2023 peak - before declining in 2025. Area 43 is the exception, peaking in 2023 alongside the citywide trend and declining for two years after. A full spatial-temporal breakdown across all 77 areas was out of scope for this consolidation and remains notebook 04's responsibility.
+The success rule, fixed before training, asked for at least +0.02 over the original model with the interval above zero. It passed.
 
-## 5. Which weather conditions associate with crime?
+**The Random Forest here is a stronger version than the published one.** It has the original features and settings, but trains through 2023 like every other model. The published model trained through 2022 only and scored ROC-AUC 0.589 and PR-AUC 0.368.
 
-- Citywide, temperature and crime associate at Spearman r = 0.552, but the relationship is season-dependent: Winter r = 0.548, Summer r = 0.083 (not statistically significant).
-- Extreme cold is the single strongest weather effect (rank-biserial -0.686); extreme heat is next, and positive (+0.420).
-- Violent crime is the most temperature-sensitive category (r = 0.640).
-- An OLS model adjusting for season and weekend still finds `avg_temp`, `PRCP`, and `SNOW` significant (R-squared = 0.368) - weather adds information beyond a calendar proxy.
-- Area-level heterogeneity is real: per-area Spearman r ranges from 0.013 to 0.371 (mean 0.168), well below the citywide-pooled 0.552. This is an expected artifact of aggregating 77 areas (noise cancels in the pooled figure), not an error - but it means the citywide number does not describe a typical single area.
-- All of the above describe **association, not causation**.
+**What the scores mean in practice.** With the chosen cutoff, the model finds 70% of high-crime days, and 37% of the days it flags are high-crime days. The base rate is 28%. The top 10% of scores contain twice as many high-crime days as average.
 
-## 6. Does weather improve predictive performance?
+## 2. How much of the score comes from telling areas apart?
 
-**Yes, modestly, and it is weather doing the work - not calendar position.**
+A good part. Some areas have far more high-crime days than others, and the overall score rewards knowing that.
 
-Adding weather to calendar and historical crime features (under the tuned Random Forest configuration, evaluated with 5-fold chronological cross-validation) raises ROC-AUC from 0.548 +/- 0.020 to 0.563 +/- 0.014 and PR-AUC from 0.261 +/- 0.087 to 0.270 +/- 0.086 - a small but consistent gain given the tight fold-to-fold variance. F1 does not move (0.329 to 0.316, within noise). Adding the tested interaction terms (`avg_temp x is_weekend`, `avg_temp x season`, `is_rain x is_weekend`, `is_snow x is_weekend`) provides no further gain on any metric.
+| Model | Average ROC-AUC within one area |
+|---|---|
+| Logistic regression, the best here | 0.616 |
+| LightGBM count model (served) | 0.604 |
+| Original Random Forest | 0.586 |
+| Poisson formula | 0.570 |
 
-A follow-up robustness check isolated weather from calendar entirely. **Weather alone** (crime history + weather, no calendar features) reaches ROC-AUC 0.562 +/- 0.015 - statistically indistinguishable from the full feature set's 0.563 +/- 0.014 (3 of 5 folds favor the full set, p = 0.4375). **Calendar alone** trails at 0.548 +/- 0.020. The paired Wilcoxon test shows weather consistently beating calendar-only in all 5 folds, whether weather is added to calendar (p = 0.0625) or compared to calendar directly with no other change (p = 0.0625) - the strongest signal obtainable at this sample size. Adding calendar on top of weather adds almost nothing (3 of 5 folds, p = 0.4375).
+The served model does best in Near North Side (0.79). In Montclare, Hegewisch, North Park and Beverly it does no better than chance.
 
-This nuances, rather than contradicts, the feature-importance result in Section 8 below: calendar features dominate what the model uses to fit the training data, but weather alone carries nearly all of the out-of-fold ranking-quality signal. Impurity-based importance and cross-validated discrimination measure different things, and both results here are real.
+## 3. Does the publishing delay hurt?
 
-## 7. Can high-crime community-days be classified reliably?
+Little. The city publishes data about a week late, so a real forecast must look 8 days ahead. The LightGBM count model has PR-AUC 0.462 at 1 day and 0.455 at 8 days.
 
-**Not reliably in an absolute sense, but genuinely better than chance - and better than the alternative candidate.** Tuned Random Forest reaches test F1 0.425 and ROC-AUC 0.589, retaining real discrimination on both classes (negative-class recall 0.40, positive-class recall 0.69).
+At 1 day, the selection rule picks logistic regression (PR-AUC 0.464).
 
-Logistic Regression, the model actually selected by the project's F1-based selection rule (validation F1 0.492, the best of five candidates), fails this test outright: on test it predicts positive on 99.9% of rows (recall 0.999, negative-class recall 0.00), producing an F1 (0.436) that looks competitive only because the metric doesn't penalize this failure mode as harshly as accuracy does (accuracy 0.281 - worse than the majority-class baseline). This gap between what the selection rule chose and what actually generalizes is itself a finding, documented in [`methodology.md`](methodology.md).
+## 4. Which features matter?
 
-## 8. Which features matter most?
+Validation PR-AUC of LightGBM with fixed settings, groups added in this order:
 
-By Random Forest's impurity-based importance: calendar position dominates. `week_of_year` (0.184), `year` (0.154), and `month` (0.124) combined account for roughly 46% of total importance. `avg_temp` (0.099) is the leading weather feature; `is_extreme_cold` (0.053) is the only weather flag in the top six. Historical crime features rank lower - `crime_rolling_14` (0.029) is the highest of that group.
+| Features | PR-AUC | Change when the group is removed from the full set (95% interval) |
+|---|---|---|
+| history | 0.372 | 0.000 (-0.001 to 0.002) |
+| + relative to the area's threshold | 0.416 | -0.004 (-0.009 to 0.001) |
+| + calendar | 0.430 | **-0.013** (-0.019 to -0.008) |
+| + weather | 0.440 | **-0.004** (-0.007 to -0.001) |
+| + spatial | 0.440 | **-0.003** (-0.004 to -0.001) |
+| + crime mix | 0.441 | **-0.003** (-0.005 to -0.002) |
+| + area encoding | 0.446 | **-0.003** (-0.004 to -0.001) |
 
-This is a pattern in what the model relies on to split nodes, not evidence that calendar position causes crime, and - per Section 6 above - not the same thing as which features carry the most out-of-fold predictive signal.
+The PR-AUC column averages four validation windows. The last column pools them, so the two do not add up exactly. Bold marks intervals that exclude zero.
 
-## 9. Where does the model err?
+- **Threshold-relative features are the largest gain when added**, +0.044. Removing them later costs less, because other features then carry part of the same information. ROC-AUC still falls by 0.014, the largest drop of any group.
+- **Raw history is replaceable** once the relative features are present.
+- **An anomaly flag did not help** (-0.001, interval -0.002 to 0.000), so it is not in the model.
 
-**Unevenly across community areas.** The 10 weakest areas (26, 44, 1, 49, 2, 4, 10, 67, 66, 77) show error rates of 56%-60%, against 48% overall test error.
+SHAP values of the served model describe the expected count. The exponentially weighted mean, the 28-day and 90-day means and the area's average dominate. Temperature is the strongest weather input.
 
-**On a seasonal cycle, not gradual drift.** January-April in both test years (2024, 2025) shows 17%-30% error, composed entirely of false negatives (false-positive rate exactly 0.000 in every one of those months). May-December shows 53%-78% error, composed almost entirely of false positives. The pattern repeats across both years rather than trending monotonically worse - pointing to a seasonal effect tied to the model's calendar-heavy reliance, not staleness as the test period progresses.
+## 5. Does weather improve predictions?
 
-This lines up with the weather-linked error check: error rate is lower on extreme-cold days (30.3% vs. 54.3%) and snow days (32.3% vs. 53.1%) - both winter conditions, coinciding with the low-error months - and higher on extreme-heat days (63.9% vs. 50.8%), a summer condition coinciding with the high-error months.
+Slightly. Without weather features, validation PR-AUC falls by 0.004 and ROC-AUC by 0.006.
 
-## 10. Major limitations
+All scores use the recorded weather of the predicted day, which nobody knows 8 days ahead. The second row shows the served model on the test years with only the seasonal average of the training years:
 
-See [`limitations.md`](limitations.md) for the full list.
+| Weather input | PR-AUC | ROC-AUC |
+|---|---|---|
+| Recorded on the day | 0.455 | 0.676 |
+| Seasonal average | 0.447 | 0.668 |
 
-## Model comparison summary
+The difference is -0.008 PR-AUC (95% interval -0.010 to -0.005). A real forecast should fall between the two rows. Even without any knowledge of the day's weather, the model stays above the Poisson formula (0.424).
 
-| Model | Split | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC |
-|---|---|---|---|---|---|---|---|
-| Baseline (Dummy) | validation | 0.676 | 0.000 | 0.000 | 0.000 | 0.500 | 0.324 |
-| Decision Tree | validation | 0.498 | 0.356 | 0.680 | 0.468 | 0.564 | 0.376 |
-| Logistic Regression | validation | 0.347 | 0.329 | 0.973 | 0.492 | 0.582 | 0.397 |
-| Random Forest (default) | validation | 0.573 | 0.375 | 0.474 | 0.419 | 0.571 | 0.391 |
-| **Random Forest (tuned)** | validation | 0.491 | 0.356 | 0.705 | 0.473 | 0.587 | 0.402 |
-| Logistic Regression | test | 0.281 | 0.279 | 0.999 | 0.436 | 0.548 | 0.315 |
-| **Random Forest (tuned)** | test | 0.483 | 0.308 | 0.687 | 0.425 | 0.589 | 0.368 |
+The original project concluded that weather does the work and the calendar adds almost nothing. That comparison used a model without threshold-relative features, and calendar features without the 1st of the month. With both in place, removing the calendar costs 0.013 PR-AUC and 0.006 ROC-AUC. Removing the weather costs 0.004 and 0.006.
 
-Random Forest (tuned) is the model this project treats as primary, for the reasons in Section 7 above and in `methodology.md`.
+## 6. Where does the model fail?
 
-## Open items
+- **One cutoff does not fit all areas.** It flags more than 80% of normal days in 17 areas, and misses more than 80% of high-crime days in 13 others. Read the probability, not the yes or no.
+- **It follows the season.** The false alarm rate is 64% in summer and 27% in winter. The miss rate is 17% in summer and 51% in winter.
+- **It overestimates 2025.** The average predicted probability is 29%, and 24% of days were high-crime days. Reported crime fell that year. In 2024 it was 35% against 31%.
+- **Busy areas are easier.** ROC-AUC is 0.73 in the busiest third of areas and 0.62 in the quietest third.
+- **The 1st of the month is flagged too often.** The false alarm rate is 83% there and 44% on other days.
 
-1. Crime-category composition discrepancy between notebooks 04 and 06 (Section 1) - not formally reconciled.
-2. `src/modeling/` (chronological-fold construction, metrics computation) does not yet exist; this logic is currently duplicated inline in notebooks 08 and 09.
+## 7. How good is the count forecast?
+
+The served model misses by 2.44 crimes per area and day on average, where the mean is 8.8. That is 2.8% better than the 28-day average (2.51). R² is 0.82, but most of that comes from differences between areas: the 28-day average alone reaches 0.80.
+
+The 80% intervals contain 81.8% of the actual counts, and between 80.6% and 83.6% in quiet, medium and busy areas.
+
+## 8. When does crime peak?
+
+| Year | Reported crimes | Change | High-crime days |
+|---|---|---|---|
+| 2021 | 209,688 | | 15.7% |
+| 2022 | 240,110 | +14.5% | 25.2% |
+| 2023 | 263,409 | +9.7% | 32.4% |
+| 2024 | 259,223 | -1.6% | 31.1% |
+| 2025 | 237,629 | -8.3% | 24.5% |
+
+**The 1st of the month stands out.** Fraud reports are 141% higher than on other days, other crimes 48%, violent crime 12% and property crime 9%. Drug crime is 4% lower. A likely reason is that unknown dates are entered as the 1st. The data cannot confirm it. The model uses the pattern, but it should not be read as more crime on that day.
+
+## 9. What crime types dominate?
+
+Property 47.2%, violent 31.2%, other 12.2%, fraud 7.0%, drug 2.4% of 1,210,059 crimes.
+
+An earlier version of this document listed 40.7% violent and 34.8% property from notebook 04. Those numbers appear in no notebook output. Notebook 04 itself shows the shares above, so the open question is closed.
+
+## 10. Where is crime concentrated, and how is it moving?
+
+- **Largest totals:** Austin (61,512), Near North Side (52,854), Near West Side (48,228), South Shore (41,258), Loop (40,397). Ten of 77 areas hold 34% of all reported crime. Austin and Near North Side rank first and second every year. The Loop rose from outside the top five in 2021 to fourth since 2023.
+- **Neighbors resemble each other.** Moran's I is 0.30 for the crime level and 0.36 for the change since 2021 (both p = 0.001).
+- **Growth sits downtown and along the near south lakefront:** Kenwood +54%, Loop +53%, Hyde Park +48%, Near West Side +48% from 2021 to 2025. Archer Heights grew most (+62%), from a small base.
+- **Many west and far south areas grew least or fell.** West Garfield Park and Burnside both dropped 24%.
+- **Two trajectory groups:** 37 areas roughly flat (+1%) and 40 areas that grew (+24%). The split is weak (silhouette 0.20), so treat it as a gradient and not as two types of area.
+
+These are raw counts, not rates per resident. Downtown areas have many visitors, and 2021 was still affected by the pandemic.
+
+## 11. How does weather relate to crime?
+
+From notebook 06. All of this is association, not cause.
+
+- Temperature and citywide crime correlate at Spearman 0.552. In winter the value is 0.548, in summer 0.083 and not significant.
+- Extreme cold has the strongest effect (rank-biserial -0.686), then extreme heat (+0.420).
+- Violent crime is the most temperature-sensitive category (0.640).
+- Within single areas the correlation averages 0.168. The citywide number does not describe a typical area.
+
+A clear citywide association is compatible with the small gain in section 5. Recent crime and the time of year already carry most of what temperature says.

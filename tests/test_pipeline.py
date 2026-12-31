@@ -1,0 +1,144 @@
+"""End to end on synthetic data: pipeline, artifact contract, inference parity, every app page."""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def built():
+    """Runs the fast pipeline once. Delete build/ to force a rebuild."""
+    from src import cli
+    from src.config import ARTIFACTS_DIR
+    assert "build" in ARTIFACTS_DIR.parts, "tests must never write real artifacts"
+    if not (ARTIFACTS_DIR / "meta.json").exists():
+        cli.main(["run", "--fast"])
+    return ARTIFACTS_DIR
+
+
+@pytest.fixture(scope="module")
+def serving(built):
+    from src.artifacts import load
+    from src.models.predict import load_bundle
+    adj = load("adjacency.json")
+    return (load_bundle(), load("history.parquet"), load("weather.parquet"),
+            pd.DataFrame(adj["matrix"], index=adj["areas"], columns=adj["areas"]))
+
+
+def test_every_artifact_meets_the_contract(built):
+    from src.artifacts import validate_all
+    assert validate_all() > 0
+
+
+def test_malformed_artifact_fails(built, monkeypatch, tmp_path):
+    from src import artifacts
+    monkeypatch.setattr(artifacts, "ARTIFACTS_DIR", tmp_path)
+    with pytest.raises(ValueError, match="missing"):
+        artifacts.save("gate.json", {"wrong": 1})
+    bad = pd.DataFrame({c: [0.5] for c in artifacts.CONTRACT["benchmark.parquet"]}).assign(roc_auc=1.7)
+    with pytest.raises(ValueError, match="outside"):
+        artifacts.save("benchmark.parquet", bad)
+
+
+def test_app_prediction_equals_pipeline_prediction(serving):
+    """The what-if path and the benchmark must give the same probability for the same day."""
+    from src.config import DATA_PROCESSED
+    from src.models.predict import feature_row, predict_row
+    b = serving[0]
+    preds = pd.read_parquet(DATA_PROCESSED / f"test_h{b.horizon}.parquet")
+    preds = preds[preds["model"] == b.classifier.name]
+    for _, r in preds.sample(5, random_state=0).iterrows():
+        row = feature_row(*serving, r["community_area"], r["date"])
+        out = predict_row(b, row)
+        assert out["probability"] == pytest.approx(r["p"], abs=1e-4)
+        assert out["interval"][0] <= out["expected_count"] <= out["interval"][1]
+        # Contributions add up to the model's raw output.
+        raw = b.classifier.predict(row).iloc[0]
+        expected = np.log(raw["mu"]) if b.classifier.name == "lightgbm_count" else np.log(raw["p"] / (1 - raw["p"]))
+        assert out["base"] + out["contributions"]["shap"].sum() == pytest.approx(expected, abs=1e-3)
+
+
+def test_weather_check_starts_from_the_benchmark_score(serving):
+    from src.artifacts import load
+    b, w, bench = serving[0], load("weather_check.json"), load("benchmark.parquet")
+    row = bench[(bench["horizon"] == b.horizon) & (bench["split"] == "test") & (bench["model"] == b.classifier.name)].iloc[0]
+    assert w["recorded"]["pr_auc"] == pytest.approx(row["pr_auc"], abs=1e-5)
+    assert w["recorded"]["brier"] == pytest.approx(row["brier"], abs=1e-5)
+    assert w["seasonal_average"] != w["recorded"]
+
+
+def test_inference_rejects_bad_input(serving):
+    from src.models.predict import feature_row
+    ok = {"TMAX": 50, "TMIN": 40, "PRCP": 0, "SNOW": 0, "AWND": 8}
+    with pytest.raises(ValueError, match="Unknown community area"):
+        feature_row(*serving, 999, "2025-06-01")
+    with pytest.raises(ValueError, match="too far"):
+        feature_row(*serving, 1, "2026-06-01")
+    with pytest.raises(ValueError, match="daily low"):
+        feature_row(*serving, 1, "2025-06-01", day_weather=ok | {"TMIN": 60})
+    with pytest.raises(ValueError, match="plausible"):
+        feature_row(*serving, 1, "2025-06-01", day_weather=ok | {"PRCP": -1})
+    assert len(feature_row(*serving, 1, "2026-01-08", day_weather=ok)) == 1     # a real forecast, 8 days past the data
+
+
+def test_changed_raw_file_is_detected(monkeypatch, tmp_path):
+    from src.data import snapshot
+    f = tmp_path / "raw.bin"
+    f.write_bytes(b"first")
+    monkeypatch.setattr(snapshot, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(snapshot, "MANIFEST", tmp_path / "snapshot.json")
+    monkeypatch.setattr(snapshot, "RAW_FILES", {"crime": f})
+    snapshot.verify_snapshot()
+    f.write_bytes(b"second")
+    with pytest.raises(ValueError, match="differ"):
+        snapshot.verify_snapshot()
+
+
+PAGES = sorted(p.relative_to(ROOT).as_posix() for p in [ROOT / "app" / "Home.py", *(ROOT / "app" / "pages").glob("*.py")])
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_app_page_renders(built, page):
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / page), default_timeout=60).run()
+    assert not at.exception, at.exception[0].message
+    assert at.title
+
+
+def _run(page):
+    from streamlit.testing.v1 import AppTest
+    return AppTest.from_file(str(ROOT / "app" / "pages" / page), default_timeout=60).run()
+
+
+def test_threshold_that_flags_nothing(built):
+    at = _run("5_Errors.py")
+    at.slider[0].set_value(0.98).run()
+    assert not at.exception
+    assert next(m for m in at.metric if m.label == "Days flagged").value in ("0.0%", "0.1%")
+
+
+def test_every_model_opens_on_the_error_page(built):
+    from src.models.zoo import MODELS
+    at = _run("5_Errors.py")
+    at.radio[0].set_value(1).run()
+    assert not at.exception
+    for model in MODELS:
+        at.selectbox[0].select(model).run()
+        assert not at.exception, (model, at.exception[0].message)
+
+
+def test_what_if_reacts_and_rejects_impossible_weather(built):
+    at = _run("7_What_if.py")
+
+    def expected():
+        return float(next(m for m in at.metric if m.label == "Expected crimes").value)
+    before = expected()
+    at.slider[0].set_value(200)
+    at.button[0].click().run()
+    assert not at.exception and expected() > before
+    next(n for n in at.number_input if n.label.startswith("Low")).set_value(90.0)
+    at.button[0].click().run()
+    assert not at.exception and "daily low" in at.error[0].value

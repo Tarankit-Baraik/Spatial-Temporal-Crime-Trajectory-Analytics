@@ -1,0 +1,1719 @@
+{
+ "category_by_year": [
+  {
+   "year": 2021,
+   "crime_category": "PROPERTY",
+   "incidents": 87112,
+   "share_pct": 41.543626721605435
+  },
+  {
+   "year": 2021,
+   "crime_category": "VIOLENT",
+   "incidents": 71175,
+   "share_pct": 33.943287169508984
+  },
+  {
+   "year": 2021,
+   "crime_category": "OTHER",
+   "incidents": 27996,
+   "share_pct": 13.351264736179466
+  },
+  {
+   "year": 2021,
+   "crime_category": "FRAUD",
+   "incidents": 17984,
+   "share_pct": 8.57655182938461
+  },
+  {
+   "year": 2021,
+   "crime_category": "DRUG",
+   "incidents": 5421,
+   "share_pct": 2.5852695433215063
+  },
+  {
+   "year": 2022,
+   "crime_category": "PROPERTY",
+   "incidents": 115854,
+   "share_pct": 48.25038524009829
+  },
+  {
+   "year": 2022,
+   "crime_category": "VIOLENT",
+   "incidents": 73216,
+   "share_pct": 30.49269085002707
+  },
+  {
+   "year": 2022,
+   "crime_category": "OTHER",
+   "incidents": 29053,
+   "share_pct": 12.099870892507601
+  },
+  {
+   "year": 2022,
+   "crime_category": "FRAUD",
+   "incidents": 17223,
+   "share_pct": 7.172962392236891
+  },
+  {
+   "year": 2022,
+   "crime_category": "DRUG",
+   "incidents": 4764,
+   "share_pct": 1.9840906251301487
+  },
+  {
+   "year": 2023,
+   "crime_category": "PROPERTY",
+   "incidents": 129588,
+   "share_pct": 49.19649670284615
+  },
+  {
+   "year": 2023,
+   "crime_category": "VIOLENT",
+   "incidents": 80402,
+   "share_pct": 30.523634348105038
+  },
+  {
+   "year": 2023,
+   "crime_category": "OTHER",
+   "incidents": 30369,
+   "share_pct": 11.529218819402526
+  },
+  {
+   "year": 2023,
+   "crime_category": "FRAUD",
+   "incidents": 17593,
+   "share_pct": 6.678966929755627
+  },
+  {
+   "year": 2023,
+   "crime_category": "DRUG",
+   "incidents": 5457,
+   "share_pct": 2.071683199890664
+  },
+  {
+   "year": 2024,
+   "crime_category": "PROPERTY",
+   "incidents": 124682,
+   "share_pct": 48.09835547000073
+  },
+  {
+   "year": 2024,
+   "crime_category": "VIOLENT",
+   "incidents": 81066,
+   "share_pct": 31.27268799450666
+  },
+  {
+   "year": 2024,
+   "crime_category": "OTHER",
+   "incidents": 31093,
+   "share_pct": 11.994691829042948
+  },
+  {
+   "year": 2024,
+   "crime_category": "FRAUD",
+   "incidents": 16383,
+   "share_pct": 6.32004104574054
+  },
+  {
+   "year": 2024,
+   "crime_category": "DRUG",
+   "incidents": 5999,
+   "share_pct": 2.314223660709119
+  },
+  {
+   "year": 2025,
+   "crime_category": "PROPERTY",
+   "incidents": 114105,
+   "share_pct": 48.01812910040441
+  },
+  {
+   "year": 2025,
+   "crime_category": "VIOLENT",
+   "incidents": 72221,
+   "share_pct": 30.392334268965488
+  },
+  {
+   "year": 2025,
+   "crime_category": "OTHER",
+   "incidents": 28638,
+   "share_pct": 12.051559363545696
+  },
+  {
+   "year": 2025,
+   "crime_category": "FRAUD",
+   "incidents": 15237,
+   "share_pct": 6.412096166713659
+  },
+  {
+   "year": 2025,
+   "crime_category": "DRUG",
+   "incidents": 7428,
+   "share_pct": 3.125881100370746
+  }
+ ],
+ "hour_by_weekday": [
+  {
+   "weekday": 0,
+   "hour": 0,
+   "incidents_per_day": 51.984674329501914
+  },
+  {
+   "weekday": 0,
+   "hour": 1,
+   "incidents_per_day": 20.490421455938698
+  },
+  {
+   "weekday": 0,
+   "hour": 2,
+   "incidents_per_day": 17.881226053639846
+  },
+  {
+   "weekday": 0,
+   "hour": 3,
+   "incidents_per_day": 14.877394636015326
+  },
+  {
+   "weekday": 0,
+   "hour": 4,
+   "incidents_per_day": 12.704980842911878
+  },
+  {
+   "weekday": 0,
+   "hour": 5,
+   "incidents_per_day": 11.559386973180077
+  },
+  {
+   "weekday": 0,
+   "hour": 6,
+   "incidents_per_day": 12.636015325670497
+  },
+  {
+   "weekday": 0,
+   "hour": 7,
+   "incidents_per_day": 18.134099616858236
+  },
+  {
+   "weekday": 0,
+   "hour": 8,
+   "incidents_per_day": 25.310344827586206
+  },
+  {
+   "weekday": 0,
+   "hour": 9,
+   "incidents_per_day": 29.417624521072796
+  },
+  {
+   "weekday": 0,
+   "hour": 10,
+   "incidents_per_day": 29.704980842911876
+  },
+  {
+   "weekday": 0,
+   "hour": 11,
+   "incidents_per_day": 29.478927203065133
+  },
+  {
+   "weekday": 0,
+   "hour": 12,
+   "incidents_per_day": 39.946360153256705
+  },
+  {
+   "weekday": 0,
+   "hour": 13,
+   "incidents_per_day": 30.295019157088124
+  },
+  {
+   "weekday": 0,
+   "hour": 14,
+   "incidents_per_day": 31.237547892720308
+  },
+  {
+   "weekday": 0,
+   "hour": 15,
+   "incidents_per_day": 36.076628352490424
+  },
+  {
+   "weekday": 0,
+   "hour": 16,
+   "incidents_per_day": 34.77777777777778
+  },
+  {
+   "weekday": 0,
+   "hour": 17,
+   "incidents_per_day": 35.7088122605364
+  },
+  {
+   "weekday": 0,
+   "hour": 18,
+   "incidents_per_day": 34.934865900383144
+  },
+  {
+   "weekday": 0,
+   "hour": 19,
+   "incidents_per_day": 34.08045977011494
+  },
+  {
+   "weekday": 0,
+   "hour": 20,
+   "incidents_per_day": 32.16475095785441
+  },
+  {
+   "weekday": 0,
+   "hour": 21,
+   "incidents_per_day": 29.547892720306514
+  },
+  {
+   "weekday": 0,
+   "hour": 22,
+   "incidents_per_day": 26.624521072796934
+  },
+  {
+   "weekday": 0,
+   "hour": 23,
+   "incidents_per_day": 23.21072796934866
+  },
+  {
+   "weekday": 1,
+   "hour": 0,
+   "incidents_per_day": 45.83524904214559
+  },
+  {
+   "weekday": 1,
+   "hour": 1,
+   "incidents_per_day": 17.21455938697318
+  },
+  {
+   "weekday": 1,
+   "hour": 2,
+   "incidents_per_day": 14.885057471264368
+  },
+  {
+   "weekday": 1,
+   "hour": 3,
+   "incidents_per_day": 12.923371647509578
+  },
+  {
+   "weekday": 1,
+   "hour": 4,
+   "incidents_per_day": 11.440613026819923
+  },
+  {
+   "weekday": 1,
+   "hour": 5,
+   "incidents_per_day": 10.505747126436782
+  },
+  {
+   "weekday": 1,
+   "hour": 6,
+   "incidents_per_day": 12.314176245210728
+  },
+  {
+   "weekday": 1,
+   "hour": 7,
+   "incidents_per_day": 17.547892720306514
+  },
+  {
+   "weekday": 1,
+   "hour": 8,
+   "incidents_per_day": 23.988505747126435
+  },
+  {
+   "weekday": 1,
+   "hour": 9,
+   "incidents_per_day": 29.89272030651341
+  },
+  {
+   "weekday": 1,
+   "hour": 10,
+   "incidents_per_day": 30.17241379310345
+  },
+  {
+   "weekday": 1,
+   "hour": 11,
+   "incidents_per_day": 30.655172413793103
+  },
+  {
+   "weekday": 1,
+   "hour": 12,
+   "incidents_per_day": 40.00383141762452
+  },
+  {
+   "weekday": 1,
+   "hour": 13,
+   "incidents_per_day": 30.796934865900383
+  },
+  {
+   "weekday": 1,
+   "hour": 14,
+   "incidents_per_day": 32.053639846743295
+  },
+  {
+   "weekday": 1,
+   "hour": 15,
+   "incidents_per_day": 36.77394636015325
+  },
+  {
+   "weekday": 1,
+   "hour": 16,
+   "incidents_per_day": 35.69348659003831
+  },
+  {
+   "weekday": 1,
+   "hour": 17,
+   "incidents_per_day": 36.58620689655172
+  },
+  {
+   "weekday": 1,
+   "hour": 18,
+   "incidents_per_day": 35.68199233716475
+  },
+  {
+   "weekday": 1,
+   "hour": 19,
+   "incidents_per_day": 35.088122605363985
+  },
+  {
+   "weekday": 1,
+   "hour": 20,
+   "incidents_per_day": 32.547892720306514
+  },
+  {
+   "weekday": 1,
+   "hour": 21,
+   "incidents_per_day": 29.61685823754789
+  },
+  {
+   "weekday": 1,
+   "hour": 22,
+   "incidents_per_day": 26.808429118773947
+  },
+  {
+   "weekday": 1,
+   "hour": 23,
+   "incidents_per_day": 23.915708812260537
+  },
+  {
+   "weekday": 2,
+   "hour": 0,
+   "incidents_per_day": 46.95019157088122
+  },
+  {
+   "weekday": 2,
+   "hour": 1,
+   "incidents_per_day": 17.674329501915707
+  },
+  {
+   "weekday": 2,
+   "hour": 2,
+   "incidents_per_day": 15.003831417624522
+  },
+  {
+   "weekday": 2,
+   "hour": 3,
+   "incidents_per_day": 12.992337164750959
+  },
+  {
+   "weekday": 2,
+   "hour": 4,
+   "incidents_per_day": 10.908045977011493
+  },
+  {
+   "weekday": 2,
+   "hour": 5,
+   "incidents_per_day": 10.551724137931034
+  },
+  {
+   "weekday": 2,
+   "hour": 6,
+   "incidents_per_day": 13.183908045977011
+  },
+  {
+   "weekday": 2,
+   "hour": 7,
+   "incidents_per_day": 17.406130268199234
+  },
+  {
+   "weekday": 2,
+   "hour": 8,
+   "incidents_per_day": 24.298850574712645
+  },
+  {
+   "weekday": 2,
+   "hour": 9,
+   "incidents_per_day": 30.590038314176244
+  },
+  {
+   "weekday": 2,
+   "hour": 10,
+   "incidents_per_day": 30.084291187739463
+  },
+  {
+   "weekday": 2,
+   "hour": 11,
+   "incidents_per_day": 30.3639846743295
+  },
+  {
+   "weekday": 2,
+   "hour": 12,
+   "incidents_per_day": 40.111111111111114
+  },
+  {
+   "weekday": 2,
+   "hour": 13,
+   "incidents_per_day": 31.865900383141764
+  },
+  {
+   "weekday": 2,
+   "hour": 14,
+   "incidents_per_day": 32.53256704980843
+  },
+  {
+   "weekday": 2,
+   "hour": 15,
+   "incidents_per_day": 37.0727969348659
+  },
+  {
+   "weekday": 2,
+   "hour": 16,
+   "incidents_per_day": 35.64367816091954
+  },
+  {
+   "weekday": 2,
+   "hour": 17,
+   "incidents_per_day": 36.195402298850574
+  },
+  {
+   "weekday": 2,
+   "hour": 18,
+   "incidents_per_day": 35.53639846743295
+  },
+  {
+   "weekday": 2,
+   "hour": 19,
+   "incidents_per_day": 33.97701149425287
+  },
+  {
+   "weekday": 2,
+   "hour": 20,
+   "incidents_per_day": 32.50191570881226
+  },
+  {
+   "weekday": 2,
+   "hour": 21,
+   "incidents_per_day": 29.96551724137931
+  },
+  {
+   "weekday": 2,
+   "hour": 22,
+   "incidents_per_day": 27.63984674329502
+  },
+  {
+   "weekday": 2,
+   "hour": 23,
+   "incidents_per_day": 23.904214559386972
+  },
+  {
+   "weekday": 3,
+   "hour": 0,
+   "incidents_per_day": 45.684615384615384
+  },
+  {
+   "weekday": 3,
+   "hour": 1,
+   "incidents_per_day": 17.715384615384615
+  },
+  {
+   "weekday": 3,
+   "hour": 2,
+   "incidents_per_day": 15.596153846153847
+  },
+  {
+   "weekday": 3,
+   "hour": 3,
+   "incidents_per_day": 13.315384615384616
+  },
+  {
+   "weekday": 3,
+   "hour": 4,
+   "incidents_per_day": 11.28076923076923
+  },
+  {
+   "weekday": 3,
+   "hour": 5,
+   "incidents_per_day": 10.73076923076923
+  },
+  {
+   "weekday": 3,
+   "hour": 6,
+   "incidents_per_day": 12.715384615384615
+  },
+  {
+   "weekday": 3,
+   "hour": 7,
+   "incidents_per_day": 17.70769230769231
+  },
+  {
+   "weekday": 3,
+   "hour": 8,
+   "incidents_per_day": 23.326923076923077
+  },
+  {
+   "weekday": 3,
+   "hour": 9,
+   "incidents_per_day": 29.657692307692308
+  },
+  {
+   "weekday": 3,
+   "hour": 10,
+   "incidents_per_day": 29.803846153846155
+  },
+  {
+   "weekday": 3,
+   "hour": 11,
+   "incidents_per_day": 30.534615384615385
+  },
+  {
+   "weekday": 3,
+   "hour": 12,
+   "incidents_per_day": 39.784615384615385
+  },
+  {
+   "weekday": 3,
+   "hour": 13,
+   "incidents_per_day": 30.45769230769231
+  },
+  {
+   "weekday": 3,
+   "hour": 14,
+   "incidents_per_day": 32.11538461538461
+  },
+  {
+   "weekday": 3,
+   "hour": 15,
+   "incidents_per_day": 37.03846153846154
+  },
+  {
+   "weekday": 3,
+   "hour": 16,
+   "incidents_per_day": 35.38461538461539
+  },
+  {
+   "weekday": 3,
+   "hour": 17,
+   "incidents_per_day": 35.496153846153845
+  },
+  {
+   "weekday": 3,
+   "hour": 18,
+   "incidents_per_day": 34.55
+  },
+  {
+   "weekday": 3,
+   "hour": 19,
+   "incidents_per_day": 33.4
+  },
+  {
+   "weekday": 3,
+   "hour": 20,
+   "incidents_per_day": 33.01923076923077
+  },
+  {
+   "weekday": 3,
+   "hour": 21,
+   "incidents_per_day": 29.553846153846155
+  },
+  {
+   "weekday": 3,
+   "hour": 22,
+   "incidents_per_day": 27.380769230769232
+  },
+  {
+   "weekday": 3,
+   "hour": 23,
+   "incidents_per_day": 24.553846153846155
+  },
+  {
+   "weekday": 4,
+   "hour": 0,
+   "incidents_per_day": 49.34099616858238
+  },
+  {
+   "weekday": 4,
+   "hour": 1,
+   "incidents_per_day": 19.881226053639846
+  },
+  {
+   "weekday": 4,
+   "hour": 2,
+   "incidents_per_day": 17.467432950191572
+  },
+  {
+   "weekday": 4,
+   "hour": 3,
+   "incidents_per_day": 14.919540229885058
+  },
+  {
+   "weekday": 4,
+   "hour": 4,
+   "incidents_per_day": 12.28352490421456
+  },
+  {
+   "weekday": 4,
+   "hour": 5,
+   "incidents_per_day": 11.329501915708812
+  },
+  {
+   "weekday": 4,
+   "hour": 6,
+   "incidents_per_day": 12.191570881226054
+  },
+  {
+   "weekday": 4,
+   "hour": 7,
+   "incidents_per_day": 17.026819923371647
+  },
+  {
+   "weekday": 4,
+   "hour": 8,
+   "incidents_per_day": 23.513409961685824
+  },
+  {
+   "weekday": 4,
+   "hour": 9,
+   "incidents_per_day": 30.306513409961685
+  },
+  {
+   "weekday": 4,
+   "hour": 10,
+   "incidents_per_day": 29.74712643678161
+  },
+  {
+   "weekday": 4,
+   "hour": 11,
+   "incidents_per_day": 30.18007662835249
+  },
+  {
+   "weekday": 4,
+   "hour": 12,
+   "incidents_per_day": 39.490421455938694
+  },
+  {
+   "weekday": 4,
+   "hour": 13,
+   "incidents_per_day": 30.984674329501917
+  },
+  {
+   "weekday": 4,
+   "hour": 14,
+   "incidents_per_day": 32.83524904214559
+  },
+  {
+   "weekday": 4,
+   "hour": 15,
+   "incidents_per_day": 38.157088122605366
+  },
+  {
+   "weekday": 4,
+   "hour": 16,
+   "incidents_per_day": 36.3639846743295
+  },
+  {
+   "weekday": 4,
+   "hour": 17,
+   "incidents_per_day": 37.04980842911878
+  },
+  {
+   "weekday": 4,
+   "hour": 18,
+   "incidents_per_day": 36.11877394636015
+  },
+  {
+   "weekday": 4,
+   "hour": 19,
+   "incidents_per_day": 34.97318007662835
+  },
+  {
+   "weekday": 4,
+   "hour": 20,
+   "incidents_per_day": 33.93103448275862
+  },
+  {
+   "weekday": 4,
+   "hour": 21,
+   "incidents_per_day": 31.74712643678161
+  },
+  {
+   "weekday": 4,
+   "hour": 22,
+   "incidents_per_day": 31.78927203065134
+  },
+  {
+   "weekday": 4,
+   "hour": 23,
+   "incidents_per_day": 30.402298850574713
+  },
+  {
+   "weekday": 5,
+   "hour": 0,
+   "incidents_per_day": 51.383141762452105
+  },
+  {
+   "weekday": 5,
+   "hour": 1,
+   "incidents_per_day": 28.256704980842912
+  },
+  {
+   "weekday": 5,
+   "hour": 2,
+   "incidents_per_day": 25.467432950191572
+  },
+  {
+   "weekday": 5,
+   "hour": 3,
+   "incidents_per_day": 21.25287356321839
+  },
+  {
+   "weekday": 5,
+   "hour": 4,
+   "incidents_per_day": 16.563218390804597
+  },
+  {
+   "weekday": 5,
+   "hour": 5,
+   "incidents_per_day": 12.881226053639846
+  },
+  {
+   "weekday": 5,
+   "hour": 6,
+   "incidents_per_day": 12.555555555555555
+  },
+  {
+   "weekday": 5,
+   "hour": 7,
+   "incidents_per_day": 14.383141762452107
+  },
+  {
+   "weekday": 5,
+   "hour": 8,
+   "incidents_per_day": 19.114942528735632
+  },
+  {
+   "weekday": 5,
+   "hour": 9,
+   "incidents_per_day": 24.693486590038315
+  },
+  {
+   "weekday": 5,
+   "hour": 10,
+   "incidents_per_day": 27.084291187739463
+  },
+  {
+   "weekday": 5,
+   "hour": 11,
+   "incidents_per_day": 27.731800766283524
+  },
+  {
+   "weekday": 5,
+   "hour": 12,
+   "incidents_per_day": 35.984674329501914
+  },
+  {
+   "weekday": 5,
+   "hour": 13,
+   "incidents_per_day": 28.298850574712645
+  },
+  {
+   "weekday": 5,
+   "hour": 14,
+   "incidents_per_day": 30.199233716475096
+  },
+  {
+   "weekday": 5,
+   "hour": 15,
+   "incidents_per_day": 32.69731800766284
+  },
+  {
+   "weekday": 5,
+   "hour": 16,
+   "incidents_per_day": 33.524904214559385
+  },
+  {
+   "weekday": 5,
+   "hour": 17,
+   "incidents_per_day": 33.76628352490422
+  },
+  {
+   "weekday": 5,
+   "hour": 18,
+   "incidents_per_day": 32.934865900383144
+  },
+  {
+   "weekday": 5,
+   "hour": 19,
+   "incidents_per_day": 33.524904214559385
+  },
+  {
+   "weekday": 5,
+   "hour": 20,
+   "incidents_per_day": 33.747126436781606
+  },
+  {
+   "weekday": 5,
+   "hour": 21,
+   "incidents_per_day": 32.06130268199234
+  },
+  {
+   "weekday": 5,
+   "hour": 22,
+   "incidents_per_day": 33.2911877394636
+  },
+  {
+   "weekday": 5,
+   "hour": 23,
+   "incidents_per_day": 32.727969348659
+  },
+  {
+   "weekday": 6,
+   "hour": 0,
+   "incidents_per_day": 54.91954022988506
+  },
+  {
+   "weekday": 6,
+   "hour": 1,
+   "incidents_per_day": 31.8544061302682
+  },
+  {
+   "weekday": 6,
+   "hour": 2,
+   "incidents_per_day": 29.921875
+  },
+  {
+   "weekday": 6,
+   "hour": 3,
+   "incidents_per_day": 25.0727969348659
+  },
+  {
+   "weekday": 6,
+   "hour": 4,
+   "incidents_per_day": 19.042145593869733
+  },
+  {
+   "weekday": 6,
+   "hour": 5,
+   "incidents_per_day": 14.540229885057471
+  },
+  {
+   "weekday": 6,
+   "hour": 6,
+   "incidents_per_day": 12.264367816091953
+  },
+  {
+   "weekday": 6,
+   "hour": 7,
+   "incidents_per_day": 13.81992337164751
+  },
+  {
+   "weekday": 6,
+   "hour": 8,
+   "incidents_per_day": 18.413793103448278
+  },
+  {
+   "weekday": 6,
+   "hour": 9,
+   "incidents_per_day": 23.233716475095786
+  },
+  {
+   "weekday": 6,
+   "hour": 10,
+   "incidents_per_day": 24.82375478927203
+  },
+  {
+   "weekday": 6,
+   "hour": 11,
+   "incidents_per_day": 24.96934865900383
+  },
+  {
+   "weekday": 6,
+   "hour": 12,
+   "incidents_per_day": 33.28735632183908
+  },
+  {
+   "weekday": 6,
+   "hour": 13,
+   "incidents_per_day": 26.865900383141764
+  },
+  {
+   "weekday": 6,
+   "hour": 14,
+   "incidents_per_day": 28.547892720306514
+  },
+  {
+   "weekday": 6,
+   "hour": 15,
+   "incidents_per_day": 30.754789272030653
+  },
+  {
+   "weekday": 6,
+   "hour": 16,
+   "incidents_per_day": 31.50574712643678
+  },
+  {
+   "weekday": 6,
+   "hour": 17,
+   "incidents_per_day": 32.26053639846743
+  },
+  {
+   "weekday": 6,
+   "hour": 18,
+   "incidents_per_day": 32.252873563218394
+  },
+  {
+   "weekday": 6,
+   "hour": 19,
+   "incidents_per_day": 32.13409961685824
+  },
+  {
+   "weekday": 6,
+   "hour": 20,
+   "incidents_per_day": 32.02681992337165
+  },
+  {
+   "weekday": 6,
+   "hour": 21,
+   "incidents_per_day": 30.685823754789272
+  },
+  {
+   "weekday": 6,
+   "hour": 22,
+   "incidents_per_day": 29.92337164750958
+  },
+  {
+   "weekday": 6,
+   "hour": 23,
+   "incidents_per_day": 26.544061302681992
+  }
+ ],
+ "month_start_effect": [
+  {
+   "crime_category": "FRAUD",
+   "first_of_month": 106.55,
+   "other_days": 44.18289920724802,
+   "uplift_pct": 141.15665090289258
+  },
+  {
+   "crime_category": "OTHER",
+   "first_of_month": 117.76666666666667,
+   "other_days": 79.32219705549264,
+   "uplift_pct": 48.46621883692763
+  },
+  {
+   "crime_category": "VIOLENT",
+   "first_of_month": 230.18333333333334,
+   "other_days": 206.2678369195923,
+   "uplift_pct": 11.594389494210787
+  },
+  {
+   "crime_category": "PROPERTY",
+   "first_of_month": 340.1666666666667,
+   "other_days": 311.96545866364664,
+   "uplift_pct": 9.039849515335563
+  },
+  {
+   "crime_category": "DRUG",
+   "first_of_month": 15.35,
+   "other_days": 15.947875354107648,
+   "uplift_pct": -3.748934204916865
+  }
+ ],
+ "monthly_trend": [
+  {
+   "month": "2021-01-01",
+   "incidents_per_day": 526.0967741935484,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-02-01",
+   "incidents_per_day": 469.89285714285717,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-03-01",
+   "incidents_per_day": 523.0,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-04-01",
+   "incidents_per_day": 523.5333333333333,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-05-01",
+   "incidents_per_day": 576.8387096774194,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-06-01",
+   "incidents_per_day": 630.0,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-07-01",
+   "incidents_per_day": 622.6451612903226,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-08-01",
+   "incidents_per_day": 601.0645161290323,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-09-01",
+   "incidents_per_day": 643.1333333333333,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-10-01",
+   "incidents_per_day": 626.4516129032259,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-11-01",
+   "incidents_per_day": 582.9,
+   "trailing_12m": null
+  },
+  {
+   "month": "2021-12-01",
+   "incidents_per_day": 560.8064516129032,
+   "trailing_12m": 573.8635624679979
+  },
+  {
+   "month": "2022-01-01",
+   "incidents_per_day": 508.96774193548384,
+   "trailing_12m": 572.4361431131591
+  },
+  {
+   "month": "2022-02-01",
+   "incidents_per_day": 546.25,
+   "trailing_12m": 578.7992383512544
+  },
+  {
+   "month": "2022-03-01",
+   "incidents_per_day": 595.0645161290323,
+   "trailing_12m": 584.8046146953404
+  },
+  {
+   "month": "2022-04-01",
+   "incidents_per_day": 602.7666666666667,
+   "trailing_12m": 591.4073924731182
+  },
+  {
+   "month": "2022-05-01",
+   "incidents_per_day": 652.6774193548387,
+   "trailing_12m": 597.7272849462365
+  },
+  {
+   "month": "2022-06-01",
+   "incidents_per_day": 695.5666666666667,
+   "trailing_12m": 603.1911738351255
+  },
+  {
+   "month": "2022-07-01",
+   "incidents_per_day": 721.483870967742,
+   "trailing_12m": 611.4277329749103
+  },
+  {
+   "month": "2022-08-01",
+   "incidents_per_day": 722.7096774193549,
+   "trailing_12m": 621.564829749104
+  },
+  {
+   "month": "2022-09-01",
+   "incidents_per_day": 748.1666666666666,
+   "trailing_12m": 630.3176075268817
+  },
+  {
+   "month": "2022-10-01",
+   "incidents_per_day": 751.4193548387096,
+   "trailing_12m": 640.7315860215054
+  },
+  {
+   "month": "2022-11-01",
+   "incidents_per_day": 696.3,
+   "trailing_12m": 650.1815860215055
+  },
+  {
+   "month": "2022-12-01",
+   "incidents_per_day": 645.4516129032259,
+   "trailing_12m": 657.2353494623657
+  },
+  {
+   "month": "2023-01-01",
+   "incidents_per_day": 688.7096774193549,
+   "trailing_12m": 672.2138440860215
+  },
+  {
+   "month": "2023-02-01",
+   "incidents_per_day": 660.4285714285714,
+   "trailing_12m": 681.7287250384024
+  },
+  {
+   "month": "2023-03-01",
+   "incidents_per_day": 671.3870967741935,
+   "trailing_12m": 688.0889400921659
+  },
+  {
+   "month": "2023-04-01",
+   "incidents_per_day": 693.8,
+   "trailing_12m": 695.6750512032769
+  },
+  {
+   "month": "2023-05-01",
+   "incidents_per_day": 719.1290322580645,
+   "trailing_12m": 701.2126856118792
+  },
+  {
+   "month": "2023-06-01",
+   "incidents_per_day": 759.1666666666666,
+   "trailing_12m": 706.5126856118792
+  },
+  {
+   "month": "2023-07-01",
+   "incidents_per_day": 776.4516129032259,
+   "trailing_12m": 711.0933307731694
+  },
+  {
+   "month": "2023-08-01",
+   "incidents_per_day": 782.1612903225806,
+   "trailing_12m": 716.0476318484384
+  },
+  {
+   "month": "2023-09-01",
+   "incidents_per_day": 755.3333333333334,
+   "trailing_12m": 716.6448540706605
+  },
+  {
+   "month": "2023-10-01",
+   "incidents_per_day": 745.6451612903226,
+   "trailing_12m": 716.1636712749615
+  },
+  {
+   "month": "2023-11-01",
+   "incidents_per_day": 714.8,
+   "trailing_12m": 717.7053379416283
+  },
+  {
+   "month": "2023-12-01",
+   "incidents_per_day": 688.258064516129,
+   "trailing_12m": 721.2725422427035
+  },
+  {
+   "month": "2024-01-01",
+   "incidents_per_day": 634.2903225806451,
+   "trailing_12m": 716.7375960061444
+  },
+  {
+   "month": "2024-02-01",
+   "incidents_per_day": 688.0344827586207,
+   "trailing_12m": 719.0380886169818
+  },
+  {
+   "month": "2024-03-01",
+   "incidents_per_day": 674.7741935483871,
+   "trailing_12m": 719.3203466814979
+  },
+  {
+   "month": "2024-04-01",
+   "incidents_per_day": 683.1666666666666,
+   "trailing_12m": 718.4342355703867
+  },
+  {
+   "month": "2024-05-01",
+   "incidents_per_day": 741.8064516129032,
+   "trailing_12m": 720.3240205166234
+  },
+  {
+   "month": "2024-06-01",
+   "incidents_per_day": 773.8,
+   "trailing_12m": 721.5434649610678
+  },
+  {
+   "month": "2024-07-01",
+   "incidents_per_day": 777.8709677419355,
+   "trailing_12m": 721.6617445309603
+  },
+  {
+   "month": "2024-08-01",
+   "incidents_per_day": 742.4193548387096,
+   "trailing_12m": 718.3499165739712
+  },
+  {
+   "month": "2024-09-01",
+   "incidents_per_day": 766.4666666666667,
+   "trailing_12m": 719.2776943517489
+  },
+  {
+   "month": "2024-10-01",
+   "incidents_per_day": 725.8064516129032,
+   "trailing_12m": 717.6244685452972
+  },
+  {
+   "month": "2024-11-01",
+   "incidents_per_day": 658.1,
+   "trailing_12m": 712.8994685452973
+  },
+  {
+   "month": "2024-12-01",
+   "incidents_per_day": 632.8387096774194,
+   "trailing_12m": 708.2811889754048
+  },
+  {
+   "month": "2025-01-01",
+   "incidents_per_day": 597.6129032258065,
+   "trailing_12m": 705.2247373625015
+  },
+  {
+   "month": "2025-02-01",
+   "incidents_per_day": 591.25,
+   "trailing_12m": 697.1593637992831
+  },
+  {
+   "month": "2025-03-01",
+   "incidents_per_day": 638.5483870967741,
+   "trailing_12m": 694.1405465949821
+  },
+  {
+   "month": "2025-04-01",
+   "incidents_per_day": 656.1,
+   "trailing_12m": 691.8849910394266
+  },
+  {
+   "month": "2025-05-01",
+   "incidents_per_day": 662.0645161290323,
+   "trailing_12m": 685.239829749104
+  },
+  {
+   "month": "2025-06-01",
+   "incidents_per_day": 704.8333333333334,
+   "trailing_12m": 679.4926075268817
+  },
+  {
+   "month": "2025-07-01",
+   "incidents_per_day": 731.741935483871,
+   "trailing_12m": 675.6485215053764
+  },
+  {
+   "month": "2025-08-01",
+   "incidents_per_day": 688.6129032258065,
+   "trailing_12m": 671.1646505376344
+  },
+  {
+   "month": "2025-09-01",
+   "incidents_per_day": 679.2,
+   "trailing_12m": 663.8924283154122
+  },
+  {
+   "month": "2025-10-01",
+   "incidents_per_day": 677.7741935483871,
+   "trailing_12m": 659.8897401433692
+  },
+  {
+   "month": "2025-11-01",
+   "incidents_per_day": 614.8666666666667,
+   "trailing_12m": 656.2869623655914
+  },
+  {
+   "month": "2025-12-01",
+   "incidents_per_day": 565.7096774193549,
+   "trailing_12m": 650.6928763440861
+  }
+ ],
+ "top_areas": [
+  {
+   "year": 2021,
+   "community_area": 25,
+   "incidents": 11760,
+   "area_rank": 1,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 8,
+   "incidents": 8406,
+   "area_rank": 2,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 43,
+   "incidents": 7482,
+   "area_rank": 3,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 28,
+   "incidents": 6964,
+   "area_rank": 4,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 29,
+   "incidents": 6696,
+   "area_rank": 5,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 23,
+   "incidents": 6127,
+   "area_rank": 6,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 71,
+   "incidents": 6082,
+   "area_rank": 7,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 24,
+   "incidents": 5669,
+   "area_rank": 8,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 69,
+   "incidents": 5665,
+   "area_rank": 9,
+   "previous_rank": null
+  },
+  {
+   "year": 2021,
+   "community_area": 32,
+   "incidents": 5612,
+   "area_rank": 10,
+   "previous_rank": null
+  },
+  {
+   "year": 2022,
+   "community_area": 25,
+   "incidents": 12297,
+   "area_rank": 1,
+   "previous_rank": 1
+  },
+  {
+   "year": 2022,
+   "community_area": 8,
+   "incidents": 10655,
+   "area_rank": 2,
+   "previous_rank": 2
+  },
+  {
+   "year": 2022,
+   "community_area": 28,
+   "incidents": 9540,
+   "area_rank": 3,
+   "previous_rank": 4
+  },
+  {
+   "year": 2022,
+   "community_area": 43,
+   "incidents": 8340,
+   "area_rank": 4,
+   "previous_rank": 3
+  },
+  {
+   "year": 2022,
+   "community_area": 32,
+   "incidents": 8068,
+   "area_rank": 5,
+   "previous_rank": 10
+  },
+  {
+   "year": 2022,
+   "community_area": 24,
+   "incidents": 7264,
+   "area_rank": 6,
+   "previous_rank": 8
+  },
+  {
+   "year": 2022,
+   "community_area": 29,
+   "incidents": 6777,
+   "area_rank": 7,
+   "previous_rank": 5
+  },
+  {
+   "year": 2022,
+   "community_area": 71,
+   "incidents": 6319,
+   "area_rank": 8,
+   "previous_rank": 7
+  },
+  {
+   "year": 2022,
+   "community_area": 23,
+   "incidents": 6156,
+   "area_rank": 9,
+   "previous_rank": 6
+  },
+  {
+   "year": 2022,
+   "community_area": 44,
+   "incidents": 6092,
+   "area_rank": 10,
+   "previous_rank": 12
+  },
+  {
+   "year": 2023,
+   "community_area": 25,
+   "incidents": 12701,
+   "area_rank": 1,
+   "previous_rank": 1
+  },
+  {
+   "year": 2023,
+   "community_area": 8,
+   "incidents": 11198,
+   "area_rank": 2,
+   "previous_rank": 2
+  },
+  {
+   "year": 2023,
+   "community_area": 28,
+   "incidents": 10424,
+   "area_rank": 3,
+   "previous_rank": 3
+  },
+  {
+   "year": 2023,
+   "community_area": 32,
+   "incidents": 8810,
+   "area_rank": 4,
+   "previous_rank": 5
+  },
+  {
+   "year": 2023,
+   "community_area": 43,
+   "incidents": 8791,
+   "area_rank": 5,
+   "previous_rank": 4
+  },
+  {
+   "year": 2023,
+   "community_area": 24,
+   "incidents": 8024,
+   "area_rank": 6,
+   "previous_rank": 6
+  },
+  {
+   "year": 2023,
+   "community_area": 29,
+   "incidents": 7150,
+   "area_rank": 7,
+   "previous_rank": 7
+  },
+  {
+   "year": 2023,
+   "community_area": 23,
+   "incidents": 6995,
+   "area_rank": 8,
+   "previous_rank": 9
+  },
+  {
+   "year": 2023,
+   "community_area": 71,
+   "incidents": 6892,
+   "area_rank": 9,
+   "previous_rank": 8
+  },
+  {
+   "year": 2023,
+   "community_area": 69,
+   "incidents": 6764,
+   "area_rank": 10,
+   "previous_rank": 11
+  },
+  {
+   "year": 2024,
+   "community_area": 25,
+   "incidents": 12955,
+   "area_rank": 1,
+   "previous_rank": 1
+  },
+  {
+   "year": 2024,
+   "community_area": 8,
+   "incidents": 11436,
+   "area_rank": 2,
+   "previous_rank": 2
+  },
+  {
+   "year": 2024,
+   "community_area": 28,
+   "incidents": 10979,
+   "area_rank": 3,
+   "previous_rank": 3
+  },
+  {
+   "year": 2024,
+   "community_area": 32,
+   "incidents": 9327,
+   "area_rank": 4,
+   "previous_rank": 4
+  },
+  {
+   "year": 2024,
+   "community_area": 43,
+   "incidents": 8523,
+   "area_rank": 5,
+   "previous_rank": 5
+  },
+  {
+   "year": 2024,
+   "community_area": 24,
+   "incidents": 8010,
+   "area_rank": 6,
+   "previous_rank": 6
+  },
+  {
+   "year": 2024,
+   "community_area": 23,
+   "incidents": 7051,
+   "area_rank": 7,
+   "previous_rank": 8
+  },
+  {
+   "year": 2024,
+   "community_area": 6,
+   "incidents": 6832,
+   "area_rank": 8,
+   "previous_rank": 11
+  },
+  {
+   "year": 2024,
+   "community_area": 71,
+   "incidents": 6650,
+   "area_rank": 9,
+   "previous_rank": 9
+  },
+  {
+   "year": 2024,
+   "community_area": 29,
+   "incidents": 6612,
+   "area_rank": 10,
+   "previous_rank": 7
+  },
+  {
+   "year": 2025,
+   "community_area": 25,
+   "incidents": 11799,
+   "area_rank": 1,
+   "previous_rank": 1
+  },
+  {
+   "year": 2025,
+   "community_area": 8,
+   "incidents": 11159,
+   "area_rank": 2,
+   "previous_rank": 2
+  },
+  {
+   "year": 2025,
+   "community_area": 28,
+   "incidents": 10321,
+   "area_rank": 3,
+   "previous_rank": 3
+  },
+  {
+   "year": 2025,
+   "community_area": 32,
+   "incidents": 8580,
+   "area_rank": 4,
+   "previous_rank": 4
+  },
+  {
+   "year": 2025,
+   "community_area": 43,
+   "incidents": 8122,
+   "area_rank": 5,
+   "previous_rank": 5
+  },
+  {
+   "year": 2025,
+   "community_area": 24,
+   "incidents": 6885,
+   "area_rank": 6,
+   "previous_rank": 6
+  },
+  {
+   "year": 2025,
+   "community_area": 29,
+   "incidents": 6418,
+   "area_rank": 7,
+   "previous_rank": 10
+  },
+  {
+   "year": 2025,
+   "community_area": 23,
+   "incidents": 6159,
+   "area_rank": 8,
+   "previous_rank": 7
+  },
+  {
+   "year": 2025,
+   "community_area": 71,
+   "incidents": 6113,
+   "area_rank": 9,
+   "previous_rank": 9
+  },
+  {
+   "year": 2025,
+   "community_area": 69,
+   "incidents": 6109,
+   "area_rank": 10,
+   "previous_rank": 11
+  }
+ ],
+ "yearly_totals": [
+  {
+   "year": 2021,
+   "incidents": 209688,
+   "arrest_rate": 0.12716035252374958,
+   "domestic_rate": 0.22852046850558927,
+   "yoy_pct": null
+  },
+  {
+   "year": 2022,
+   "incidents": 240110,
+   "arrest_rate": 0.1176960559743451,
+   "domestic_rate": 0.1874557494481696,
+   "yoy_pct": 14.508221738964556
+  },
+  {
+   "year": 2023,
+   "incidents": 263409,
+   "arrest_rate": 0.12225094814527977,
+   "domestic_rate": 0.17882076922200835,
+   "yoy_pct": 9.703469243263504
+  },
+  {
+   "year": 2024,
+   "incidents": 259223,
+   "arrest_rate": 0.13839435543913928,
+   "domestic_rate": 0.18372598110507168,
+   "yoy_pct": -1.5891636200737256
+  },
+  {
+   "year": 2025,
+   "incidents": 237629,
+   "arrest_rate": 0.16087682900656064,
+   "domestic_rate": 0.19037238720863195,
+   "yoy_pct": -8.33027933478125
+  }
+ ]
+}

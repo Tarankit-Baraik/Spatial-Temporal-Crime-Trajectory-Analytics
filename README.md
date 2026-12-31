@@ -3,76 +3,122 @@
 
 ## What this project does 🔎
 
-Analyzes Chicago crime (2021-2025) alongside NOAA weather data (O'Hare station) at the community-area x date level, to answer three questions: 
-- how crime varies across space and time ?
-- how it associates with weather ?
-- can history classify unusually high-crime days ?
+Analyzes 1.2 million reported crimes in Chicago (2021-2025) with NOAA weather data, by community area and day. It answers three questions:
+- How does crime vary across space and time?
+- How is it associated with weather?
+- Can history predict an area's unusually busy days (`high_crime_day`: more crimes than the area's own 75th percentile)?
 
-(`high_crime_day`, defined as a community area's daily crime count exceeding its own 75th-percentile historical baseline).
+It contains a tested pipeline, a benchmark of nine models, and a Streamlit app with live what-if predictions.
 
 ### **Key results** 📌
 
-- Weather associates with crime (Spearman r = 0.552 citywide, strongest for extreme cold and extreme heat) - an association, not a causal claim.
-- Weather improves prediction, and it is weather doing the work, not calendar features: weather alone reaches ROC-AUC 0.562, statistically indistinguishable from the full feature set's 0.563, while calendar alone trails at 0.548.
-- Random Forest (tuned) is the model this project carries forward - not the model its own F1-based selection rule chose. That rule picked Logistic Regression (validation F1 0.492), which then degenerated to a near-constant positive classifier on test (recall 0.999, negative-class recall 0.00). Random Forest reached test F1 0.425, ROC-AUC 0.589, with real discrimination on both classes.
-- The model's errors follow a seasonal cycle: false negatives dominate January-April, false positives dominate May-December, repeating across both test years.
-- Citywide crime peaked in 2023 (263,409 incidents) and has declined for two years since (237,629 in 2025), independently confirmed by the `high_crime_day` target rate peaking the same year.
+Predictions 8 days ahead, tested on 2024 and 2025:
 
-📕 Full results: [`docs/findings.md`](docs/findings.md). 
+| Model | PR-AUC | ROC-AUC |
+|---|---|---|
+| **New model** (LightGBM count model) | **0.455** | **0.676** |
+| Poisson formula, no machine learning | 0.424 | 0.650 |
+| This project's original Random Forest | 0.377 | 0.605 |
+| Constant rate | 0.278 | 0.500 |
 
-  Methodology: [`docs/methodology.md`](docs/methodology.md). 
+- **The gain over the original model is +0.078 PR-AUC** (95% interval 0.069 to 0.086). More than half of it comes from one insight, not from a bigger model: the original model never saw the threshold it was asked to predict.
+- **The forecast could run in practice.** The city publishes data about a week late, so the model uses nothing newer than 8 days.
+- **Weather helps only a little.** An earlier version of this README said that weather does the work and the calendar does not. With better features, the calendar matters at least as much: removing it costs about three times as much PR-AUC as removing the weather, and about the same ROC-AUC. Knowing only the seasonal average instead of the day's weather lowers the test PR-AUC from 0.455 to 0.447. Temperature and citywide crime still correlate at Spearman 0.552.
+- **Crime peaked in 2023** (263,409 reports) and fell to 237,629 in 2025. Fraud reports are 141% higher on the 1st of the month, which is probably a recording habit.
+- **It is not reliable for single days.** 63% of flagged days turn out normal, and within one area the average ROC-AUC is only 0.60.
 
-  Model details: [`docs/modeling.md`](docs/modeling.md). 
-  
-  Column definitions: [`docs/data_dictionary.md`](docs/data_dictionary.md). 
-  
+⚠️ The data shows reported crime, which also reflects where police patrol. Do not use the predictions to direct policing or to judge areas or people. See the [model card](docs/model_card.md).
+
+📕 Full results: [`docs/findings.md`](docs/findings.md).
+
+  Methodology: [`docs/methodology.md`](docs/methodology.md).
+
+  Use and retrain the models: [`docs/modeling.md`](docs/modeling.md).
+
+  Intended use: [`docs/model_card.md`](docs/model_card.md).
+
+  Column definitions: [`docs/data_dictionary.md`](docs/data_dictionary.md).
+
   Known limitations: [`docs/limitations.md`](docs/limitations.md).
+
+## Run the app 🚀
+
+Tested with Python 3.12 on Windows and Linux. The results and the model are in the repository, so no download or training is needed.
+
+```bash
+git clone https://github.com/Tarankit-Baraik/Spatial-Temporal-Crime-Trajectory-Analytics.git
+cd Spatial-Temporal-Crime-Trajectory-Analytics
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app/Home.py
+```
+
+| Page | Shows |
+|---|---|
+| Home | Results, yearly trend, crime types, hours and weekdays |
+| Distributions | Every feature by split, season and area, correlations, PCA and t-SNE |
+| Data quality | Raw against cleaned data, missing values, outliers, drift |
+| Space | Maps, hot spots, area trajectories |
+| Benchmark | All models, curves, ablation, tuning history, count forecast |
+| Errors | Decision threshold slider, errors by area and season, residuals |
+| Explanations | SHAP values overall and for single predictions |
+| What if | Live prediction for any area and day, with your own weather and crime level |
+
+## Rebuild everything 🔁
+
+```bash
+pip install -r requirements-train.txt
+python -m src.cli download        # crime, weather and boundaries, no account needed
+python -m src.cli run             # all stages; 21 minutes on an 8-core laptop, longer when it is busy
+pytest                            # tests on synthetic data, no download needed
+```
+
+The city revises old records, so a new download will probably not match the frozen snapshot. [`data/README.md`](data/README.md) explains what to do.
+
+`python -m src.cli run --fast` runs the whole pipeline on synthetic data in about a minute.
+
+## How it works ⚙️
+
+```
+raw data ─► clean ─► features ─► tune ─► benchmark ─► ablation, errors, SHAP ─► artifacts/ ─► app
+```
+
+- **No future data in the features.** One function builds them for training and for the app. Tests replace all unpublished days with absurd values and check that nothing changes.
+- **Validation follows time.** Four expanding windows in 2022 and 2023 choose the model. The test years are scored afterwards.
+- **The rules were fixed first.** A model must keep the recall of both classes at 0.30 or more. This rule exists because the original selection picked a model that called 99.9% of days "high".
+- **The app only reads files.** It does not clean data or train.
 
 ## Repository structure 🗂️
 
 ```
-spatial-temporal-crime-trajectory-analytics/
-├── README.md, LICENSE, .gitignore, requirements.txt, pyproject.toml
-├── data/
-│   ├── raw/{crime,weather}/     # not committed
-│   ├── interim/                 # not committed
-│   └── processed/               # not committed
-├── notebooks/                   # 01-10, run in order
-├── src/                         # ingestion, cleaning, features, modeling code
-├── models/                      # trained model files
-├── outputs/
-│   ├── figures/{temporal,spatial,weather,modeling,final}/
-│   └── tables/
+├── config.yaml          # paths, dates, features, search spaces, rules
+├── src/
+│   ├── data/            # download, checksums, data quality
+│   ├── preprocessing/   # cleaning
+│   ├── features/        # feature table
+│   ├── models/          # splits, models, tuning, training, prediction
+│   ├── evaluation/      # metrics, intervals, ablation, errors, SHAP, spatial
+│   ├── pipeline.py      # the stages
+│   └── cli.py           # commands
+├── sql/                 # DuckDB queries for the summary figures
+├── artifacts/           # results the app reads
+├── models/              # the served model
+├── app/                 # Streamlit app
+├── tests/               # leakage, metrics, pipeline and app tests
+├── notebooks/           # 01-06: data quality, cleaning, exploration, weather statistics
+├── outputs/             # notebook figures and tables
 └── docs/
-    ├── methodology.md, findings.md, modeling.md, data_dictionary.md, limitations.md
 ```
 
-## How to run 🚀
-
-```bash
-git clone <this-repo>
-cd spatial-temporal-crime-trajectory-analytics
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Data is not committed - run the notebooks in `notebooks/` in order, 01 through 10. Each writes the file the next one reads:
-
-| Notebook | Produces |
-|---|---|
-| 01 data ingestion and quality | `data/raw/crime/`, `data/raw/weather/` |
-| 02 crime cleaning | `data/interim/crime_cleaned.parquet` |
-| 03 spatiotemporal feature engineering | `data/interim/crime_daily.parquet` |
-| 04 crime EDA | `outputs/figures/temporal/`, `outputs/figures/spatial/` |
-| 05 weather analysis | `data/interim/weather_cleaned.parquet` |
-| 06 crime-weather analysis | `data/interim/crime_weather_daily.parquet`, weather-crime statistics tables |
-| 07 model dataset creation | `data/processed/modeling_dataset.parquet` |
-| 08 model training and comparison | `models/*.joblib`, model comparison tables |
-| 09 model interpretation | feature importance, error analysis, weather ablation tables |
-| 10 final analysis | `outputs/tables/final_model_comparison.csv`, `outputs/figures/final/` |
+Notebooks 07-10 trained the original models. The pipeline replaces them and reproduces their Random Forest (test ROC-AUC 0.589, F1 0.425).
 
 ## Data source 📚
 
 - **Crime**: [Chicago Data Portal - Crimes 2001-Present](https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2), Socrata dataset `ijzp-q8t2`, queried for 2021-2025 only. No authentication required. Reported/police-recorded incidents, block-level location.
 - **Weather**: NOAA GHCN-Daily, station `USW00094846` (Chicago O'Hare), 2021-2025. No authentication required. TMAX, TMIN, PRCP, SNOW, AWND.
+- **Boundaries**: Chicago Data Portal, community areas.
+
+## License
+
+[MIT](LICENSE) for the code. The data belongs to its publishers.

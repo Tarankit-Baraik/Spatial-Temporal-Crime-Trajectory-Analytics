@@ -1,0 +1,768 @@
+{
+ "cleaning_audit": {
+  "crime": {
+   "raw_rows": 1210172,
+   "full_row_duplicates_dropped": 0,
+   "invalid_community_area_dropped": 113,
+   "duplicate_case_numbers_kept": 155,
+   "missing_coordinates_kept": 17599,
+   "final_rows": 1210059
+  },
+  "weather": {
+   "raw_rows": 1826,
+   "sentinel_values_replaced": {
+    "TMAX": 0,
+    "TMIN": 0,
+    "PRCP": 0,
+    "SNOW": 0,
+    "AWND": 0
+   },
+   "duplicate_rows_dropped": 0,
+   "implausible_temp_rows": 0,
+   "final_rows": 1826
+  },
+  "zero_crime_area_days": 6231,
+  "area_days": 140602
+ },
+ "raw_profile": [
+  {
+   "column": "latitude",
+   "missing_count": 17602,
+   "missing_pct": 0.014545039878628823,
+   "dtype": "str",
+   "unique": 321814
+  },
+  {
+   "column": "y_coordinate",
+   "missing_count": 17602,
+   "missing_pct": 0.014545039878628823,
+   "dtype": "str",
+   "unique": 108063
+  },
+  {
+   "column": "x_coordinate",
+   "missing_count": 17602,
+   "missing_pct": 0.014545039878628823,
+   "dtype": "str",
+   "unique": 66370
+  },
+  {
+   "column": "longitude",
+   "missing_count": 17602,
+   "missing_pct": 0.014545039878628823,
+   "dtype": "str",
+   "unique": 321734
+  },
+  {
+   "column": "location_description",
+   "missing_count": 6297,
+   "missing_pct": 0.005203392575600823,
+   "dtype": "str",
+   "unique": 150
+  },
+  {
+   "column": "community_area",
+   "missing_count": 113,
+   "missing_pct": 9.337515658931127e-05,
+   "dtype": "str",
+   "unique": 77
+  },
+  {
+   "column": "ward",
+   "missing_count": 25,
+   "missing_pct": 2.06582204843609e-05,
+   "dtype": "str",
+   "unique": 50
+  },
+  {
+   "column": "date",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 594329
+  },
+  {
+   "column": "case_number",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 1210017
+  },
+  {
+   "column": "id",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 1210172
+  },
+  {
+   "column": "block",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 36742
+  },
+  {
+   "column": "beat",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 275
+  },
+  {
+   "column": "domestic",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "bool",
+   "unique": 2
+  },
+  {
+   "column": "arrest",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "bool",
+   "unique": 2
+  },
+  {
+   "column": "description",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 343
+  },
+  {
+   "column": "iucr",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 367
+  },
+  {
+   "column": "primary_type",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 31
+  },
+  {
+   "column": "fbi_code",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 26
+  },
+  {
+   "column": "district",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 24
+  }
+ ],
+ "clean_profile": [
+  {
+   "column": "latitude",
+   "missing_count": 17599,
+   "missing_pct": 0.014543918932878479,
+   "dtype": "float64",
+   "unique": 321797
+  },
+  {
+   "column": "y_coordinate",
+   "missing_count": 17599,
+   "missing_pct": 0.014543918932878479,
+   "dtype": "float64",
+   "unique": 108062
+  },
+  {
+   "column": "x_coordinate",
+   "missing_count": 17599,
+   "missing_pct": 0.014543918932878479,
+   "dtype": "float64",
+   "unique": 66365
+  },
+  {
+   "column": "longitude",
+   "missing_count": 17599,
+   "missing_pct": 0.014543918932878479,
+   "dtype": "float64",
+   "unique": 321716
+  },
+  {
+   "column": "location_description",
+   "missing_count": 6297,
+   "missing_pct": 0.005203878488569565,
+   "dtype": "str",
+   "unique": 150
+  },
+  {
+   "column": "ward",
+   "missing_count": 24,
+   "missing_pct": 1.9833743643904967e-05,
+   "dtype": "float64",
+   "unique": 50
+  },
+  {
+   "column": "id",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 1210059
+  },
+  {
+   "column": "date",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "datetime64[us]",
+   "unique": 594301
+  },
+  {
+   "column": "case_number",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 1209904
+  },
+  {
+   "column": "primary_type",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 31
+  },
+  {
+   "column": "block",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 31835
+  },
+  {
+   "column": "beat",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "int64",
+   "unique": 275
+  },
+  {
+   "column": "domestic",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "bool",
+   "unique": 2
+  },
+  {
+   "column": "arrest",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "bool",
+   "unique": 2
+  },
+  {
+   "column": "description",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 343
+  },
+  {
+   "column": "iucr",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 367
+  },
+  {
+   "column": "fbi_code",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "str",
+   "unique": 26
+  },
+  {
+   "column": "district",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "int64",
+   "unique": 23
+  },
+  {
+   "column": "community_area",
+   "missing_count": 0,
+   "missing_pct": 0.0,
+   "dtype": "int64",
+   "unique": 77
+  }
+ ],
+ "outliers": [
+  {
+   "community_area": 1,
+   "upper_fence": 23.0,
+   "days_above": 3,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 2,
+   "upper_fence": 19.5,
+   "days_above": 31,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 3,
+   "upper_fence": 23.0,
+   "days_above": 12,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 4,
+   "upper_fence": 13.0,
+   "days_above": 13,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 5,
+   "upper_fence": 9.5,
+   "days_above": 11,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 6,
+   "upper_fence": 32.0,
+   "days_above": 28,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 7,
+   "upper_fence": 22.0,
+   "days_above": 14,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 8,
+   "upper_fence": 50.5,
+   "days_above": 28,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 9,
+   "upper_fence": 2.5,
+   "days_above": 85,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 10,
+   "upper_fence": 9.5,
+   "days_above": 19,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 11,
+   "upper_fence": 8.5,
+   "days_above": 13,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 12,
+   "upper_fence": 5.0,
+   "days_above": 18,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 13,
+   "upper_fence": 8.5,
+   "days_above": 9,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 14,
+   "upper_fence": 14.0,
+   "days_above": 13,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 15,
+   "upper_fence": 16.0,
+   "days_above": 29,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 16,
+   "upper_fence": 15.0,
+   "days_above": 12,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 17,
+   "upper_fence": 10.5,
+   "days_above": 24,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 18,
+   "upper_fence": 6.0,
+   "days_above": 14,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 19,
+   "upper_fence": 21.5,
+   "days_above": 33,
+   "days_above_on_month_start": 6
+  },
+  {
+   "community_area": 20,
+   "upper_fence": 9.5,
+   "days_above": 23,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 21,
+   "upper_fence": 11.5,
+   "days_above": 63,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 22,
+   "upper_fence": 24.0,
+   "days_above": 19,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 23,
+   "upper_fence": 31.5,
+   "days_above": 11,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 24,
+   "upper_fence": 37.5,
+   "days_above": 8,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 25,
+   "upper_fence": 51.5,
+   "days_above": 35,
+   "days_above_on_month_start": 7
+  },
+  {
+   "community_area": 26,
+   "upper_fence": 20.5,
+   "days_above": 30,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 27,
+   "upper_fence": 20.5,
+   "days_above": 18,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 28,
+   "upper_fence": 48.5,
+   "days_above": 4,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 29,
+   "upper_fence": 32.5,
+   "days_above": 17,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 30,
+   "upper_fence": 20.5,
+   "days_above": 31,
+   "days_above_on_month_start": 8
+  },
+  {
+   "community_area": 31,
+   "upper_fence": 17.5,
+   "days_above": 11,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 32,
+   "upper_fence": 39.5,
+   "days_above": 32,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 33,
+   "upper_fence": 16.5,
+   "days_above": 9,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 34,
+   "upper_fence": 7.0,
+   "days_above": 57,
+   "days_above_on_month_start": 6
+  },
+  {
+   "community_area": 35,
+   "upper_fence": 17.5,
+   "days_above": 18,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 36,
+   "upper_fence": 6.0,
+   "days_above": 34,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 37,
+   "upper_fence": 6.0,
+   "days_above": 11,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 38,
+   "upper_fence": 19.5,
+   "days_above": 17,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 39,
+   "upper_fence": 13.0,
+   "days_above": 16,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 40,
+   "upper_fence": 14.0,
+   "days_above": 21,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 41,
+   "upper_fence": 14.0,
+   "days_above": 7,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 42,
+   "upper_fence": 19.5,
+   "days_above": 12,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 43,
+   "upper_fence": 36.5,
+   "days_above": 21,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 44,
+   "upper_fence": 28.0,
+   "days_above": 21,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 45,
+   "upper_fence": 7.0,
+   "days_above": 36,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 46,
+   "upper_fence": 20.5,
+   "days_above": 28,
+   "days_above_on_month_start": 7
+  },
+  {
+   "community_area": 47,
+   "upper_fence": 2.5,
+   "days_above": 130,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 48,
+   "upper_fence": 9.5,
+   "days_above": 21,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 49,
+   "upper_fence": 29.5,
+   "days_above": 9,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 50,
+   "upper_fence": 7.0,
+   "days_above": 24,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 51,
+   "upper_fence": 10.5,
+   "days_above": 52,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 52,
+   "upper_fence": 9.5,
+   "days_above": 22,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 53,
+   "upper_fence": 19.5,
+   "days_above": 14,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 54,
+   "upper_fence": 7.0,
+   "days_above": 56,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 55,
+   "upper_fence": 6.0,
+   "days_above": 21,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 56,
+   "upper_fence": 11.5,
+   "days_above": 53,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 57,
+   "upper_fence": 8.5,
+   "days_above": 14,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 58,
+   "upper_fence": 11.5,
+   "days_above": 49,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 59,
+   "upper_fence": 8.5,
+   "days_above": 4,
+   "days_above_on_month_start": 1
+  },
+  {
+   "community_area": 60,
+   "upper_fence": 10.5,
+   "days_above": 22,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 61,
+   "upper_fence": 20.5,
+   "days_above": 24,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 62,
+   "upper_fence": 8.5,
+   "days_above": 9,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 63,
+   "upper_fence": 14.0,
+   "days_above": 13,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 64,
+   "upper_fence": 7.0,
+   "days_above": 44,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 65,
+   "upper_fence": 10.5,
+   "days_above": 34,
+   "days_above_on_month_start": 2
+  },
+  {
+   "community_area": 66,
+   "upper_fence": 23.5,
+   "days_above": 26,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 67,
+   "upper_fence": 22.5,
+   "days_above": 38,
+   "days_above_on_month_start": 6
+  },
+  {
+   "community_area": 68,
+   "upper_fence": 23.5,
+   "days_above": 33,
+   "days_above_on_month_start": 7
+  },
+  {
+   "community_area": 69,
+   "upper_fence": 29.0,
+   "days_above": 17,
+   "days_above_on_month_start": 3
+  },
+  {
+   "community_area": 70,
+   "upper_fence": 11.5,
+   "days_above": 56,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 71,
+   "upper_fence": 31.5,
+   "days_above": 14,
+   "days_above_on_month_start": 5
+  },
+  {
+   "community_area": 72,
+   "upper_fence": 8.5,
+   "days_above": 8,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 73,
+   "upper_fence": 16.0,
+   "days_above": 17,
+   "days_above_on_month_start": 4
+  },
+  {
+   "community_area": 74,
+   "upper_fence": 3.5,
+   "days_above": 130,
+   "days_above_on_month_start": 9
+  },
+  {
+   "community_area": 75,
+   "upper_fence": 13.0,
+   "days_above": 6,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 76,
+   "upper_fence": 10.5,
+   "days_above": 33,
+   "days_above_on_month_start": 0
+  },
+  {
+   "community_area": 77,
+   "upper_fence": 16.0,
+   "days_above": 42,
+   "days_above_on_month_start": 1
+  }
+ ],
+ "target_rate_by_year": {
+  "2021": 0.15666251556662517,
+  "2022": 0.2520192136630493,
+  "2023": 0.3244618395303327,
+  "2024": 0.3113334752679015,
+  "2025": 0.2449386230208148
+ }
+}

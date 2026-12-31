@@ -1,0 +1,20 @@
+{
+  "crime": {
+    "path": "raw/crime/crime_raw_2021_2025.parquet",
+    "bytes": 55933459,
+    "sha256": "b72d751f704e7bc44159fdc27faafb9940593dac94be97604e13ede481d7ff2f",
+    "retrieved": "2026-08-14"
+  },
+  "weather": {
+    "path": "raw/weather/weather_raw_2021_2025.parquet",
+    "bytes": 22160,
+    "sha256": "3fbd7eec47392a2c3182d3a0a61492b402200a3c463abee4615386fe427b251d",
+    "retrieved": "2026-08-14"
+  },
+  "boundaries": {
+    "path": "raw/geo/community_areas.geojson",
+    "bytes": 2178685,
+    "sha256": "e784190b1f7f04559b73568f6fa28caa37dbaf74c8c00047ba7632e703a63a9b",
+    "retrieved": "2026-08-18"
+  }
+}

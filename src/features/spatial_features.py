@@ -52,14 +52,16 @@ def aggregate_daily_crime(df: pd.DataFrame, start_date: str = START_DATE, end_da
     """
     work = df.copy()
     work["date_only"] = work["date"].dt.normalize()
+    for category in ("VIOLENT", "PROPERTY", "DRUG"):
+        work[f"_{category.lower()}"] = work["crime_category"] == category
 
     daily = (
         work.groupby(["community_area", "date_only"])
         .agg(
             crime_count=("id", "count"),
-            violent_crime_count=("crime_category", lambda s: (s == "VIOLENT").sum()),
-            property_crime_count=("crime_category", lambda s: (s == "PROPERTY").sum()),
-            drug_crime_count=("crime_category", lambda s: (s == "DRUG").sum()),
+            violent_crime_count=("_violent", "sum"),
+            property_crime_count=("_property", "sum"),
+            drug_crime_count=("_drug", "sum"),
             unique_crime_types=("primary_type", "nunique"),
             arrest_rate=("arrest", "mean"),
             domestic_rate=("domestic", "mean"),
