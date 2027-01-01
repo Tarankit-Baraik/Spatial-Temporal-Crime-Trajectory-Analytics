@@ -19,6 +19,7 @@ from src.evaluation import errors, spatial
 from src.evaluation.ablation import run_ablation
 from src.evaluation.calibration import Platt
 from src.evaluation.explain import explain, weather_dependence
+from src.evaluation.insights import ageing, model_checks, weather_effects
 from src.evaluation.metrics import curves
 from src.features.legacy import LEGACY_FEATURES, legacy_table
 from src.features.spatial_features import CRIME_CATEGORY_MAP, add_crime_category, aggregate_daily_crime
@@ -106,15 +107,6 @@ def explore() -> None:
         {c: "int16" for c in CONTRACT["history.parquet"] if c != "date"}))
     save("weather.parquet", data.weather)
     save("adjacency.json", {"areas": data.adjacency.index.tolist(), "matrix": data.adjacency.to_numpy()})
-
-    con = duckdb.connect()
-    con.register("category", pd.DataFrame([(t, c) for c, ts in CRIME_CATEGORY_MAP.items() for t in ts],
-                                          columns=["primary_type", "crime_category"]))
-    con.execute(f"""CREATE VIEW crime AS SELECT c.*, coalesce(m.crime_category, 'OTHER') AS crime_category
-                    FROM read_parquet('{CRIME_CLEAN.as_posix()}') c LEFT JOIN category m USING (primary_type)""")
-    save("kpis.json", {q.stem: con.execute(q.read_text(encoding="utf8")).df().to_dict("records")
-                       for q in sorted((ROOT / "sql").glob("*.sql"))})
-    con.close()
 
     w = test_window(SERVING)
     state, fit_rows, test_rows = data.window(data.table(SERVING), w)
@@ -248,6 +240,25 @@ def diagnose() -> None:
     save("shap_rows.parquet", rows)
 
 
+def insights() -> None:
+    con = duckdb.connect(config={"threads": 1})      # several threads break ties at random, so two runs would differ
+    con.register("category", pd.DataFrame([(t, c) for c, ts in CRIME_CATEGORY_MAP.items() for t in ts],
+                                          columns=["primary_type", "crime_category"]))
+    con.execute(f"""CREATE VIEW crime AS SELECT c.*, coalesce(m.crime_category, 'OTHER') AS crime_category
+                    FROM read_parquet('{CRIME_CLEAN.as_posix()}') c LEFT JOIN category m USING (primary_type)""")
+    save("kpis.json", {q.stem: con.execute(q.read_text(encoding="utf8")).df().to_dict("records")
+                       for q in sorted((ROOT / "sql").glob("*.sql"))})
+    con.close()
+
+    data = load_data()
+    effects, areas = weather_effects(data.daily, data.weather)
+    save("weather_effects.json", effects)
+    save("weather_areas.parquet", areas)
+    oof, test = (pd.read_parquet(DATA_PROCESSED / f"{k}_h{SERVING}.parquet") for k in ("oof", "test"))
+    save("ageing.parquet", ageing(test))
+    save("model_checks.json", model_checks(oof, test, load("selection.json")["horizons"][str(SERVING)]))
+
+
 def finalize() -> None:
     from src.models.predict import load_bundle
     b = load_bundle()
@@ -267,7 +278,7 @@ def finalize() -> None:
 
 
 STAGES = {"clean": clean, "baseline": baseline, "explore": explore, "tune": tuning, "benchmark": benchmark,
-          "ablation": ablation, "diagnose": diagnose, "finalize": finalize}
+          "ablation": ablation, "diagnose": diagnose, "insights": insights, "finalize": finalize}
 
 
 def run(stages: list[str]) -> None:

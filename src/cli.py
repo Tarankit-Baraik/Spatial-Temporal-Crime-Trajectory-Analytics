@@ -8,7 +8,7 @@
 import argparse
 import os
 
-STAGE_NAMES = ["clean", "baseline", "explore", "tune", "benchmark", "ablation", "diagnose", "finalize"]
+STAGE_NAMES = ["clean", "baseline", "explore", "tune", "benchmark", "ablation", "diagnose", "insights", "finalize"]
 
 
 def main(argv: list[str] | None = None) -> None:

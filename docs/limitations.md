@@ -27,8 +27,10 @@
 
 - **Not reliable for single days.** 63% of flagged days turn out normal.
 - **One cutoff for all areas.** Some areas are flagged almost always, others almost never. The probability is more useful than the flag.
-- **It lags when crime levels shift.** It overestimated 2025, when crime fell. It has not been retrained since December 2023, and there is no automatic retraining or monitoring.
+- **It lags when crime levels shift.** Its probabilities were too high in all eight quarters of the test years, and slightly more in 2025, when crime fell. It has not been retrained since December 2023, and there is no automatic retraining or monitoring.
 - **Weather is assumed to be known.** Training and testing use the recorded weather of the predicted day. A real forecast would be less accurate. With only the seasonal average, the test PR-AUC is 0.447 instead of 0.455, so the loss should stay below 0.01.
+- **The weather effect is an association.** Comparing days of the same month removes the season, the weekday and the 1st of the month. Events, school days and police staffing are not in the data.
+- **Holiday figures rest on five days each.** Read the range, not only the average.
 - **Associations, not causes.** SHAP values, the ablation and the what-if page describe how the model reacts. They do not show what would happen in the city.
 
 ## Engineering

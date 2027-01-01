@@ -123,6 +123,12 @@ evaluation:
   noise_draws: 20
   latency_repeats: 15
 
+insights:
+  temp_step_f: 10                    # effects and curves are per 10 °F
+  min_days: 5                        # conditions and temperature bins with fewer days are left out
+  extreme_days: 12                   # length of the busiest and quietest lists
+  extreme_rate: 0.80                 # an area counts as badly served above this false alarm or miss rate
+
 spatial:
   adjacency_buffer_deg: 0.0003       # about 30 m; closes slivers between neighboring polygons
   lisa_permutations: 999

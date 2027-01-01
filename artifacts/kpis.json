@@ -1,4 +1,776 @@
 {
+ "area_profiles": [
+  {
+   "community_area": 1,
+   "top_offence": "THEFT",
+   "peak_hour": 12,
+   "top_place": "APARTMENT",
+   "violent_pct": 30.564209068881965,
+   "property_pct": 51.38703456460466,
+   "arrest_pct": 14.162092666765563,
+   "domestic_pct": 15.769173713098947
+  },
+  {
+   "community_area": 2,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 28.240305360402722,
+   "property_pct": 50.44531725396914,
+   "arrest_pct": 9.19400342977264,
+   "domestic_pct": 16.05354870830337
+  },
+  {
+   "community_area": 3,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "APARTMENT",
+   "violent_pct": 30.60934359527428,
+   "property_pct": 51.634884062944266,
+   "arrest_pct": 12.05451247610177,
+   "domestic_pct": 12.010392666307173
+  },
+  {
+   "community_area": 4,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 25.65217391304348,
+   "property_pct": 55.379170879676444,
+   "arrest_pct": 10.040444893832154,
+   "domestic_pct": 10.738119312436805
+  },
+  {
+   "community_area": 5,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 19.3213084683583,
+   "property_pct": 59.38550901864873,
+   "arrest_pct": 5.518190155915622,
+   "domestic_pct": 8.804646896973404
+  },
+  {
+   "community_area": 6,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 22.2643391521197,
+   "property_pct": 60.325852036575235,
+   "arrest_pct": 8.648379052369078,
+   "domestic_pct": 6.0581878636741475
+  },
+  {
+   "community_area": 7,
+   "top_offence": "THEFT",
+   "peak_hour": 18,
+   "top_place": "STREET",
+   "violent_pct": 16.678230239632814,
+   "property_pct": 67.63089075092064,
+   "arrest_pct": 5.763996370817099,
+   "domestic_pct": 4.54715269253349
+  },
+  {
+   "community_area": 8,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 24.414424641465168,
+   "property_pct": 55.430052597722025,
+   "arrest_pct": 14.373557346653044,
+   "domestic_pct": 7.00987626291293
+  },
+  {
+   "community_area": 9,
+   "top_offence": "DECEPTIVE PRACTICE",
+   "peak_hour": 21,
+   "top_place": "RESIDENCE",
+   "violent_pct": 22.03269367448472,
+   "property_pct": 43.21250888415067,
+   "arrest_pct": 7.249466950959488,
+   "domestic_pct": 16.56005685856432
+  },
+  {
+   "community_area": 10,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "RESIDENCE",
+   "violent_pct": 23.726062966569295,
+   "property_pct": 46.786757546251216,
+   "arrest_pct": 8.114248620577733,
+   "domestic_pct": 14.800389483933788
+  },
+  {
+   "community_area": 11,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 26.59637955042769,
+   "property_pct": 48.15993634374378,
+   "arrest_pct": 11.338770638551821,
+   "domestic_pct": 16.490948876069226
+  },
+  {
+   "community_area": 12,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "RESIDENCE",
+   "violent_pct": 17.59259259259259,
+   "property_pct": 51.11882716049383,
+   "arrest_pct": 5.979938271604938,
+   "domestic_pct": 12.152777777777777
+  },
+  {
+   "community_area": 13,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 27.694610778443113,
+   "property_pct": 50.91958939264328,
+   "arrest_pct": 9.153122326775023,
+   "domestic_pct": 15.162532078699744
+  },
+  {
+   "community_area": 14,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 30.524573021958872,
+   "property_pct": 48.553502962704776,
+   "arrest_pct": 11.484837922621121,
+   "domestic_pct": 17.6803764377832
+  },
+  {
+   "community_area": 15,
+   "top_offence": "THEFT",
+   "peak_hour": 20,
+   "top_place": "STREET",
+   "violent_pct": 26.924326079896073,
+   "property_pct": 48.63267294576161,
+   "arrest_pct": 14.504709321208184,
+   "domestic_pct": 18.707372523546606
+  },
+  {
+   "community_area": 16,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 27.22488414107297,
+   "property_pct": 50.88366978242086,
+   "arrest_pct": 9.991359673238552,
+   "domestic_pct": 16.377346634199984
+  },
+  {
+   "community_area": 17,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "RESIDENCE",
+   "violent_pct": 26.48260492757212,
+   "property_pct": 44.67005076142132,
+   "arrest_pct": 9.075151665222236,
+   "domestic_pct": 20.775040237712023
+  },
+  {
+   "community_area": 18,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 25.26218383713757,
+   "property_pct": 52.12831585441086,
+   "arrest_pct": 9.16101172115978,
+   "domestic_pct": 20.357803824799507
+  },
+  {
+   "community_area": 19,
+   "top_offence": "THEFT",
+   "peak_hour": 19,
+   "top_place": "STREET",
+   "violent_pct": 31.545284780578896,
+   "property_pct": 43.30999066293184,
+   "arrest_pct": 14.290382819794583,
+   "domestic_pct": 21.57796451914099
+  },
+  {
+   "community_area": 20,
+   "top_offence": "BATTERY",
+   "peak_hour": 20,
+   "top_place": "STREET",
+   "violent_pct": 33.42059336823734,
+   "property_pct": 42.102966841186735,
+   "arrest_pct": 13.88888888888889,
+   "domestic_pct": 22.062245491564862
+  },
+  {
+   "community_area": 21,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 26.55545968747004,
+   "property_pct": 56.17869811139872,
+   "arrest_pct": 10.804333237465249,
+   "domestic_pct": 15.012942191544434
+  },
+  {
+   "community_area": 22,
+   "top_offence": "THEFT",
+   "peak_hour": 19,
+   "top_place": "STREET",
+   "violent_pct": 23.711340206185564,
+   "property_pct": 59.8373134977598,
+   "arrest_pct": 11.453303753969289,
+   "domestic_pct": 11.905694027578408
+  },
+  {
+   "community_area": 23,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 33.39386850529426,
+   "property_pct": 35.29918739226792,
+   "arrest_pct": 25.2739473036198,
+   "domestic_pct": 19.838094065501107
+  },
+  {
+   "community_area": 24,
+   "top_offence": "THEFT",
+   "peak_hour": 18,
+   "top_place": "STREET",
+   "violent_pct": 22.701662389824836,
+   "property_pct": 62.506973111681354,
+   "arrest_pct": 7.843356019190003,
+   "domestic_pct": 8.139015954479527
+  },
+  {
+   "community_area": 25,
+   "top_offence": "BATTERY",
+   "peak_hour": 20,
+   "top_place": "STREET",
+   "violent_pct": 36.92612823514111,
+   "property_pct": 38.87208999869944,
+   "arrest_pct": 17.29256080114449,
+   "domestic_pct": 26.422486669267787
+  },
+  {
+   "community_area": 26,
+   "top_offence": "BATTERY",
+   "peak_hour": 20,
+   "top_place": "STREET",
+   "violent_pct": 36.814822418394584,
+   "property_pct": 30.979265037979882,
+   "arrest_pct": 27.745842742763294,
+   "domestic_pct": 23.942722233627592
+  },
+  {
+   "community_area": 27,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 38.03352874627173,
+   "property_pct": 37.25701943844493,
+   "arrest_pct": 19.289313997737324,
+   "domestic_pct": 25.393397099660596
+  },
+  {
+   "community_area": 28,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 26.716844986315003,
+   "property_pct": 56.201791490420504,
+   "arrest_pct": 9.913328356971055,
+   "domestic_pct": 11.11802272538774
+  },
+  {
+   "community_area": 29,
+   "top_offence": "BATTERY",
+   "peak_hour": 10,
+   "top_place": "APARTMENT",
+   "violent_pct": 37.84803732208124,
+   "property_pct": 33.967254033815706,
+   "arrest_pct": 23.454075416753337,
+   "domestic_pct": 26.128428371913355
+  },
+  {
+   "community_area": 30,
+   "top_offence": "BATTERY",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 39.34843471621278,
+   "property_pct": 37.26648002036141,
+   "arrest_pct": 16.879613133112752,
+   "domestic_pct": 21.023161109697124
+  },
+  {
+   "community_area": 31,
+   "top_offence": "THEFT",
+   "peak_hour": 14,
+   "top_place": "STREET",
+   "violent_pct": 33.24305060584462,
+   "property_pct": 48.38203848895225,
+   "arrest_pct": 11.553813257305773,
+   "domestic_pct": 14.554526015680686
+  },
+  {
+   "community_area": 32,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 22.969527440156448,
+   "property_pct": 57.07602049657152,
+   "arrest_pct": 18.271158749412088,
+   "domestic_pct": 4.450825556353195
+  },
+  {
+   "community_area": 33,
+   "top_offence": "THEFT",
+   "peak_hour": 20,
+   "top_place": "STREET",
+   "violent_pct": 27.668241811960243,
+   "property_pct": 50.29330291673456,
+   "arrest_pct": 13.777089783281735,
+   "domestic_pct": 12.025419586116994
+  },
+  {
+   "community_area": 34,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 33.88535031847134,
+   "property_pct": 49.62693357597816,
+   "arrest_pct": 12.320291173794358,
+   "domestic_pct": 11.137397634212922
+  },
+  {
+   "community_area": 35,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 30.638055989768365,
+   "property_pct": 50.390791530481735,
+   "arrest_pct": 10.572687224669604,
+   "domestic_pct": 17.464828762256644
+  },
+  {
+   "community_area": 36,
+   "top_offence": "BATTERY",
+   "peak_hour": 19,
+   "top_place": "APARTMENT",
+   "violent_pct": 30.952973376461806,
+   "property_pct": 49.21622294103011,
+   "arrest_pct": 7.713361532719581,
+   "domestic_pct": 26.175665588454837
+  },
+  {
+   "community_area": 37,
+   "top_offence": "BATTERY",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 38.42913030394222,
+   "property_pct": 39.301835690640985,
+   "arrest_pct": 17.363827866385794,
+   "domestic_pct": 17.153174842010234
+  },
+  {
+   "community_area": 38,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 31.737148791322912,
+   "property_pct": 48.51439450758669,
+   "arrest_pct": 10.430969826342814,
+   "domestic_pct": 22.950441354641434
+  },
+  {
+   "community_area": 39,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "APARTMENT",
+   "violent_pct": 29.03983765887002,
+   "property_pct": 53.29488411833814,
+   "arrest_pct": 6.31207946171099,
+   "domestic_pct": 21.77720815977785
+  },
+  {
+   "community_area": 40,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "APARTMENT",
+   "violent_pct": 37.713456284153004,
+   "property_pct": 41.63251366120219,
+   "arrest_pct": 11.876707650273225,
+   "domestic_pct": 30.182718579234972
+  },
+  {
+   "community_area": 41,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 23.995752964077155,
+   "property_pct": 60.16634224031145,
+   "arrest_pct": 5.2645549460272525,
+   "domestic_pct": 11.520084940718457
+  },
+  {
+   "community_area": 42,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "APARTMENT",
+   "violent_pct": 34.26908000922296,
+   "property_pct": 45.47498270694028,
+   "arrest_pct": 12.041733917454462,
+   "domestic_pct": 24.34286373068942
+  },
+  {
+   "community_area": 43,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "APARTMENT",
+   "violent_pct": 37.52969121140142,
+   "property_pct": 44.26293082553687,
+   "arrest_pct": 10.543409762955063,
+   "domestic_pct": 28.47205390469727
+  },
+  {
+   "community_area": 44,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 35.52568245891494,
+   "property_pct": 45.94994155263701,
+   "arrest_pct": 12.047032936808085,
+   "domestic_pct": 25.242384652410095
+  },
+  {
+   "community_area": 45,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 32.999648753073416,
+   "property_pct": 45.258166491043205,
+   "arrest_pct": 9.114857744994731,
+   "domestic_pct": 22.585177379697928
+  },
+  {
+   "community_area": 46,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 37.08628988239964,
+   "property_pct": 43.571676673448124,
+   "arrest_pct": 10.727931325360988,
+   "domestic_pct": 27.539324170098745
+  },
+  {
+   "community_area": 47,
+   "top_offence": "BATTERY",
+   "peak_hour": 20,
+   "top_place": "RESIDENCE",
+   "violent_pct": 32.845321451304905,
+   "property_pct": 43.602800763844684,
+   "arrest_pct": 9.16613621896881,
+   "domestic_pct": 27.562062380649266
+  },
+  {
+   "community_area": 48,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 31.29892722528269,
+   "property_pct": 48.579298347347056,
+   "arrest_pct": 8.538706871556972,
+   "domestic_pct": 20.91910698753262
+  },
+  {
+   "community_area": 49,
+   "top_offence": "BATTERY",
+   "peak_hour": 18,
+   "top_place": "RESIDENCE",
+   "violent_pct": 34.43948395261363,
+   "property_pct": 42.587970612015326,
+   "arrest_pct": 14.592048370654197,
+   "domestic_pct": 26.74447217632791
+  },
+  {
+   "community_area": 50,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "RESIDENCE",
+   "violent_pct": 32.101130051714236,
+   "property_pct": 45.31698908255123,
+   "arrest_pct": 17.218923577858646,
+   "domestic_pct": 23.041562918981036
+  },
+  {
+   "community_area": 51,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "RESIDENCE",
+   "violent_pct": 32.08379272326351,
+   "property_pct": 48.026460859977945,
+   "arrest_pct": 10.915104740904079,
+   "domestic_pct": 23.252480705622933
+  },
+  {
+   "community_area": 52,
+   "top_offence": "BATTERY",
+   "peak_hour": 18,
+   "top_place": "STREET",
+   "violent_pct": 33.061352581201945,
+   "property_pct": 45.52016318845128,
+   "arrest_pct": 9.838380668445003,
+   "domestic_pct": 27.538051153302995
+  },
+  {
+   "community_area": 53,
+   "top_offence": "BATTERY",
+   "peak_hour": 18,
+   "top_place": "RESIDENCE",
+   "violent_pct": 32.45123759552869,
+   "property_pct": 43.81772556176571,
+   "arrest_pct": 13.488080301129235,
+   "domestic_pct": 28.00844074369796
+  },
+  {
+   "community_area": 54,
+   "top_offence": "BATTERY",
+   "peak_hour": 18,
+   "top_place": "STREET",
+   "violent_pct": 42.65275206194244,
+   "property_pct": 39.21898670257533,
+   "arrest_pct": 9.644840935869382,
+   "domestic_pct": 34.52280760814678
+  },
+  {
+   "community_area": 55,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "RESIDENCE",
+   "violent_pct": 28.989955357142854,
+   "property_pct": 48.29799107142857,
+   "arrest_pct": 7.6450892857142865,
+   "domestic_pct": 24.748883928571427
+  },
+  {
+   "community_area": 56,
+   "top_offence": "THEFT",
+   "peak_hour": 22,
+   "top_place": "STREET",
+   "violent_pct": 23.279135429851035,
+   "property_pct": 47.87265115373381,
+   "arrest_pct": 13.494304352059197,
+   "domestic_pct": 13.513776652711517
+  },
+  {
+   "community_area": 57,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 27.23404255319149,
+   "property_pct": 50.55724417426545,
+   "arrest_pct": 10.314083080040527,
+   "domestic_pct": 13.738601823708208
+  },
+  {
+   "community_area": 58,
+   "top_offence": "BATTERY",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 37.29250143102462,
+   "property_pct": 41.42339248235069,
+   "arrest_pct": 10.885327227628315,
+   "domestic_pct": 23.249379889334097
+  },
+  {
+   "community_area": 59,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 30.58563535911602,
+   "property_pct": 52.19889502762432,
+   "arrest_pct": 12.353591160220995,
+   "domestic_pct": 16.022099447513813
+  },
+  {
+   "community_area": 60,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 28.30985915492958,
+   "property_pct": 50.72983354673496,
+   "arrest_pct": 10.102432778489117,
+   "domestic_pct": 16.901408450704224
+  },
+  {
+   "community_area": 61,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 39.5165420465021,
+   "property_pct": 38.69200040971013,
+   "arrest_pct": 15.118303800061456,
+   "domestic_pct": 22.892553518385743
+  },
+  {
+   "community_area": 62,
+   "top_offence": "THEFT",
+   "peak_hour": 17,
+   "top_place": "STREET",
+   "violent_pct": 29.455017301038062,
+   "property_pct": 46.25865051903114,
+   "arrest_pct": 10.358996539792388,
+   "domestic_pct": 19.76643598615917
+  },
+  {
+   "community_area": 63,
+   "top_offence": "THEFT",
+   "peak_hour": 19,
+   "top_place": "STREET",
+   "violent_pct": 34.69028189910979,
+   "property_pct": 43.14725519287833,
+   "arrest_pct": 12.425816023738873,
+   "domestic_pct": 21.4669881305638
+  },
+  {
+   "community_area": 64,
+   "top_offence": "THEFT",
+   "peak_hour": 20,
+   "top_place": "RESIDENCE",
+   "violent_pct": 27.621722846441948,
+   "property_pct": 46.08614232209738,
+   "arrest_pct": 7.453183520599251,
+   "domestic_pct": 23.726591760299627
+  },
+  {
+   "community_area": 65,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 26.52122641509434,
+   "property_pct": 52.924528301886795,
+   "arrest_pct": 10.283018867924529,
+   "domestic_pct": 18.431603773584907
+  },
+  {
+   "community_area": 66,
+   "top_offence": "BATTERY",
+   "peak_hour": 19,
+   "top_place": "STREET",
+   "violent_pct": 36.533816425120776,
+   "property_pct": 39.790660225442835,
+   "arrest_pct": 14.464573268921093,
+   "domestic_pct": 25.636070853462158
+  },
+  {
+   "community_area": 67,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 38.0640217946535,
+   "property_pct": 37.34037119019241,
+   "arrest_pct": 16.60565298825132,
+   "domestic_pct": 28.086156989613485
+  },
+  {
+   "community_area": 68,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 40.08051529790661,
+   "property_pct": 36.6183574879227,
+   "arrest_pct": 15.648148148148147,
+   "domestic_pct": 29.033816425120772
+  },
+  {
+   "community_area": 69,
+   "top_offence": "BATTERY",
+   "peak_hour": 16,
+   "top_place": "STREET",
+   "violent_pct": 38.07006800528572,
+   "property_pct": 41.36075031424243,
+   "arrest_pct": 13.433461178973152,
+   "domestic_pct": 27.02162632545847
+  },
+  {
+   "community_area": 70,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "RESIDENCE",
+   "violent_pct": 29.886023916292974,
+   "property_pct": 46.60874439461883,
+   "arrest_pct": 7.100149476831091,
+   "domestic_pct": 22.001121076233186
+  },
+  {
+   "community_area": 71,
+   "top_offence": "BATTERY",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 35.8622410781133,
+   "property_pct": 42.80321936610931,
+   "arrest_pct": 12.437609183928126,
+   "domestic_pct": 29.117793860743696
+  },
+  {
+   "community_area": 72,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "RESIDENCE",
+   "violent_pct": 23.03370786516854,
+   "property_pct": 49.50302506482282,
+   "arrest_pct": 9.593777009507347,
+   "domestic_pct": 17.329299913569578
+  },
+  {
+   "community_area": 73,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "STREET",
+   "violent_pct": 30.150925356825788,
+   "property_pct": 47.81124086594277,
+   "arrest_pct": 12.497439049375128,
+   "domestic_pct": 22.2973434405518
+  },
+  {
+   "community_area": 74,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "RESIDENCE",
+   "violent_pct": 26.46948708348933,
+   "property_pct": 42.11905653313366,
+   "arrest_pct": 9.659303631598652,
+   "domestic_pct": 21.153126169973792
+  },
+  {
+   "community_area": 75,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "RESIDENCE",
+   "violent_pct": 30.072309655465755,
+   "property_pct": 45.54444917056571,
+   "arrest_pct": 12.803062526584434,
+   "domestic_pct": 23.234793704806464
+  },
+  {
+   "community_area": 76,
+   "top_offence": "THEFT",
+   "peak_hour": 15,
+   "top_place": "AIRPORT TERMINAL UPPER LEVEL - SECURE AREA",
+   "violent_pct": 19.915799321716758,
+   "property_pct": 50.485323353993685,
+   "arrest_pct": 23.903637001520288,
+   "domestic_pct": 7.3090866565314
+  },
+  {
+   "community_area": 77,
+   "top_offence": "THEFT",
+   "peak_hour": 16,
+   "top_place": "APARTMENT",
+   "violent_pct": 27.97650130548303,
+   "property_pct": 54.70626631853786,
+   "arrest_pct": 10.150130548302872,
+   "domestic_pct": 12.278067885117494
+  }
+ ],
  "category_by_year": [
   {
    "year": 2021,
@@ -149,6 +921,820 @@
    "crime_category": "DRUG",
    "incidents": 7428,
    "share_pct": 3.125881100370746
+  }
+ ],
+ "center_by_year": [
+  {
+   "year": 2021,
+   "crime_category": "ALL",
+   "latitude": 41.84208198879078,
+   "longitude": -87.66957388622289,
+   "located": 202825
+  },
+  {
+   "year": 2022,
+   "crime_category": "ALL",
+   "latitude": 41.845601391025674,
+   "longitude": -87.66857592629222,
+   "located": 234855
+  },
+  {
+   "year": 2023,
+   "crime_category": "ALL",
+   "latitude": 41.84651115447325,
+   "longitude": -87.66876626046424,
+   "located": 261228
+  },
+  {
+   "year": 2024,
+   "crime_category": "ALL",
+   "latitude": 41.84752865861175,
+   "longitude": -87.6689324457504,
+   "located": 257520
+  },
+  {
+   "year": 2025,
+   "crime_category": "ALL",
+   "latitude": 41.84598271744246,
+   "longitude": -87.66752839773199,
+   "located": 236032
+  },
+  {
+   "year": 2021,
+   "crime_category": "DRUG",
+   "latitude": 41.85478983104355,
+   "longitude": -87.69611988864423,
+   "located": 4093
+  },
+  {
+   "year": 2022,
+   "crime_category": "DRUG",
+   "latitude": 41.86258941176849,
+   "longitude": -87.6963528269297,
+   "located": 4044
+  },
+  {
+   "year": 2023,
+   "crime_category": "DRUG",
+   "latitude": 41.8588764120769,
+   "longitude": -87.69568784521778,
+   "located": 5221
+  },
+  {
+   "year": 2024,
+   "crime_category": "DRUG",
+   "latitude": 41.85697004340479,
+   "longitude": -87.69402266452349,
+   "located": 5962
+  },
+  {
+   "year": 2025,
+   "crime_category": "DRUG",
+   "latitude": 41.855588220736124,
+   "longitude": -87.69320657936055,
+   "located": 7379
+  },
+  {
+   "year": 2021,
+   "crime_category": "FRAUD",
+   "latitude": 41.857720375060076,
+   "longitude": -87.6752624703269,
+   "located": 15645
+  },
+  {
+   "year": 2022,
+   "crime_category": "FRAUD",
+   "latitude": 41.86730401146327,
+   "longitude": -87.67859556019827,
+   "located": 15368
+  },
+  {
+   "year": 2023,
+   "crime_category": "FRAUD",
+   "latitude": 41.866761075525055,
+   "longitude": -87.67493163159293,
+   "located": 16862
+  },
+  {
+   "year": 2024,
+   "crime_category": "FRAUD",
+   "latitude": 41.866344437051495,
+   "longitude": -87.67399423381545,
+   "located": 15899
+  },
+  {
+   "year": 2025,
+   "crime_category": "FRAUD",
+   "latitude": 41.861643975771656,
+   "longitude": -87.67057741579136,
+   "located": 14976
+  },
+  {
+   "year": 2021,
+   "crime_category": "OTHER",
+   "latitude": 41.82815945086111,
+   "longitude": -87.67103195838858,
+   "located": 27256
+  },
+  {
+   "year": 2022,
+   "crime_category": "OTHER",
+   "latitude": 41.83312197526328,
+   "longitude": -87.67153847052987,
+   "located": 28406
+  },
+  {
+   "year": 2023,
+   "crime_category": "OTHER",
+   "latitude": 41.832879470978376,
+   "longitude": -87.67089479389455,
+   "located": 30060
+  },
+  {
+   "year": 2024,
+   "crime_category": "OTHER",
+   "latitude": 41.8310523599838,
+   "longitude": -87.66991189504503,
+   "located": 30794
+  },
+  {
+   "year": 2025,
+   "crime_category": "OTHER",
+   "latitude": 41.8340070457342,
+   "longitude": -87.67067211485588,
+   "located": 28405
+  },
+  {
+   "year": 2021,
+   "crime_category": "PROPERTY",
+   "latitude": 41.8493655183985,
+   "longitude": -87.66864109382662,
+   "located": 85081
+  },
+  {
+   "year": 2022,
+   "crime_category": "PROPERTY",
+   "latitude": 41.850434661748444,
+   "longitude": -87.66617625336511,
+   "located": 114212
+  },
+  {
+   "year": 2023,
+   "crime_category": "PROPERTY",
+   "latitude": 41.851218444025065,
+   "longitude": -87.66658137922012,
+   "located": 129033
+  },
+  {
+   "year": 2024,
+   "crime_category": "PROPERTY",
+   "latitude": 41.85426556757745,
+   "longitude": -87.6670225010981,
+   "located": 124184
+  },
+  {
+   "year": 2025,
+   "crime_category": "PROPERTY",
+   "latitude": 41.851911566755696,
+   "longitude": -87.66516525684074,
+   "located": 113451
+  },
+  {
+   "year": 2021,
+   "crime_category": "VIOLENT",
+   "latitude": 41.83449339458206,
+   "longitude": -87.66734026090421,
+   "located": 70750
+  },
+  {
+   "year": 2022,
+   "crime_category": "VIOLENT",
+   "latitude": 41.83736585846936,
+   "longitude": -87.66752691692307,
+   "located": 72825
+  },
+  {
+   "year": 2023,
+   "crime_category": "VIOLENT",
+   "latitude": 41.83897055004603,
+   "longitude": -87.66843422609517,
+   "located": 80052
+  },
+  {
+   "year": 2024,
+   "crime_category": "VIOLENT",
+   "latitude": 41.83904231411181,
+   "longitude": -87.66864685375667,
+   "located": 80681
+  },
+  {
+   "year": 2025,
+   "crime_category": "VIOLENT",
+   "latitude": 41.837101095881856,
+   "longitude": -87.66674397556659,
+   "located": 71821
+  }
+ ],
+ "hour_by_category": [
+  {
+   "crime_category": "DRUG",
+   "hour": 0,
+   "share_pct": 2.7967938353572532
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 1,
+   "share_pct": 1.22123224053115
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 2,
+   "share_pct": 0.8084213423234373
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 3,
+   "share_pct": 0.5985758024011834
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 4,
+   "share_pct": 0.33368880938456774
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 5,
+   "share_pct": 0.37840999002373665
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 6,
+   "share_pct": 1.300354329354295
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 7,
+   "share_pct": 2.033093673672985
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 8,
+   "share_pct": 2.7864735629020605
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 9,
+   "share_pct": 4.073067528982765
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 10,
+   "share_pct": 7.688602979118649
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 11,
+   "share_pct": 9.460249750593416
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 12,
+   "share_pct": 7.667962434208263
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 13,
+   "share_pct": 6.457050466132306
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 14,
+   "share_pct": 5.356221404245072
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 15,
+   "share_pct": 5.607348033988098
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 16,
+   "share_pct": 5.68991021362964
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 17,
+   "share_pct": 4.94341050603736
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 18,
+   "share_pct": 4.926210051945372
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 19,
+   "share_pct": 7.348033988097286
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 20,
+   "share_pct": 6.42264955794833
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 21,
+   "share_pct": 5.328700677697891
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 22,
+   "share_pct": 3.969864804430837
+  },
+  {
+   "crime_category": "DRUG",
+   "hour": 23,
+   "share_pct": 2.803674016994049
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 0,
+   "share_pct": 16.53991945036721
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 1,
+   "share_pct": 1.138355839848377
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 2,
+   "share_pct": 0.7912816868040748
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 3,
+   "share_pct": 0.6301824212271974
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 4,
+   "share_pct": 0.5212035062781332
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 5,
+   "share_pct": 0.64439706230751
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 6,
+   "share_pct": 0.9867330016583747
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 7,
+   "share_pct": 1.7531390665719024
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 8,
+   "share_pct": 4.378109452736318
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 9,
+   "share_pct": 9.308220800758114
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 10,
+   "share_pct": 6.390665719023928
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 11,
+   "share_pct": 5.1705756929637525
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 12,
+   "share_pct": 12.911632314617389
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 13,
+   "share_pct": 5.889599620942905
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 14,
+   "share_pct": 5.85880123193556
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 15,
+   "share_pct": 5.899076048329779
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 16,
+   "share_pct": 4.893390191897654
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 17,
+   "share_pct": 4.323619995261787
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 18,
+   "share_pct": 3.423359393508647
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 19,
+   "share_pct": 2.667614309405354
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 20,
+   "share_pct": 2.074153044302298
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 21,
+   "share_pct": 1.5730869462212747
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 22,
+   "share_pct": 1.1940298507462686
+  },
+  {
+   "crime_category": "FRAUD",
+   "hour": 23,
+   "share_pct": 1.038853352286188
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 0,
+   "share_pct": 9.260001766916528
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 1,
+   "share_pct": 3.2185064118682423
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 2,
+   "share_pct": 2.5246518834650593
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 3,
+   "share_pct": 1.768275693344841
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 4,
+   "share_pct": 1.3190711455735342
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 5,
+   "share_pct": 1.0927699134890485
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 6,
+   "share_pct": 1.2912082311126818
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 7,
+   "share_pct": 2.0006931749451238
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 8,
+   "share_pct": 3.1457910009582126
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 9,
+   "share_pct": 4.203222583911545
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 10,
+   "share_pct": 4.390107985783118
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 11,
+   "share_pct": 4.621166300824335
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 12,
+   "share_pct": 6.107414933162985
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 13,
+   "share_pct": 4.424087149759767
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 14,
+   "share_pct": 4.3289454906251486
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 15,
+   "share_pct": 4.9541621077955
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 16,
+   "share_pct": 5.0560995997254485
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 17,
+   "share_pct": 4.839992116833957
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 18,
+   "share_pct": 4.79513962038478
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 19,
+   "share_pct": 5.7030628818408555
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 20,
+   "share_pct": 6.002759108114904
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 21,
+   "share_pct": 5.655492052273546
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 22,
+   "share_pct": 4.861738781779013
+  },
+  {
+   "crime_category": "OTHER",
+   "hour": 23,
+   "share_pct": 4.435640065511828
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 0,
+   "share_pct": 6.815719509014756
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 1,
+   "share_pct": 3.252873502864314
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 2,
+   "share_pct": 3.0169373456482207
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 3,
+   "share_pct": 2.796228522021
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 4,
+   "share_pct": 2.3996177414188726
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 5,
+   "share_pct": 2.116074288384695
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 6,
+   "share_pct": 2.200612243826366
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 7,
+   "share_pct": 2.7958784683752786
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 8,
+   "share_pct": 3.4138981798960693
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 9,
+   "share_pct": 3.87544391177948
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 10,
+   "share_pct": 4.05257105651441
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 11,
+   "share_pct": 3.996912526844739
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 12,
+   "share_pct": 5.2950864720018345
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 13,
+   "share_pct": 4.383721805366672
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 14,
+   "share_pct": 4.7609046086312725
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 15,
+   "share_pct": 5.183069305371048
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 16,
+   "share_pct": 5.2110735970287445
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 17,
+   "share_pct": 5.643564876317296
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 18,
+   "share_pct": 5.618185987002508
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 19,
+   "share_pct": 5.234527191292066
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 20,
+   "share_pct": 4.966386098669621
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 21,
+   "share_pct": 4.598829770662354
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 22,
+   "share_pct": 4.529344121986695
+  },
+  {
+   "crime_category": "PROPERTY",
+   "hour": 23,
+   "share_pct": 3.842538869081687
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 0,
+   "share_pct": 6.068292424883622
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 1,
+   "share_pct": 4.047027084214981
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 2,
+   "share_pct": 3.579665679221329
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 3,
+   "share_pct": 2.8591832416419805
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 4,
+   "share_pct": 2.219900550148117
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 5,
+   "share_pct": 1.8686521371138383
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 6,
+   "share_pct": 1.9136161658908168
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 7,
+   "share_pct": 2.453449005501481
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 8,
+   "share_pct": 3.3236352094794754
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 9,
+   "share_pct": 3.7624312314854
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 10,
+   "share_pct": 4.045969107067287
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 11,
+   "share_pct": 4.348286077020736
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 12,
+   "share_pct": 4.6810198899703765
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 13,
+   "share_pct": 4.3009415996614475
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 14,
+   "share_pct": 4.5463922979263645
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 15,
+   "share_pct": 5.640869657215404
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 16,
+   "share_pct": 5.385632670334321
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 17,
+   "share_pct": 5.288563267033432
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 18,
+   "share_pct": 5.198106220905628
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 19,
+   "share_pct": 5.0737939060516295
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 20,
+   "share_pct": 5.066388066017774
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 21,
+   "share_pct": 4.796868387642827
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 22,
+   "share_pct": 4.729422344477359
+  },
+  {
+   "crime_category": "VIOLENT",
+   "hour": 23,
+   "share_pct": 4.801893779094372
   }
  ],
  "hour_by_weekday": [
@@ -993,6 +2579,400 @@
    "incidents_per_day": 26.544061302681992
   }
  ],
+ "locations": [
+  {
+   "place": "STREET",
+   "incidents": 329416,
+   "share_pct": 27.223135400835826,
+   "top_offence": "MOTOR VEHICLE THEFT"
+  },
+  {
+   "place": "APARTMENT",
+   "incidents": 236372,
+   "share_pct": 19.533923552487938,
+   "top_offence": "BATTERY"
+  },
+  {
+   "place": "RESIDENCE",
+   "incidents": 154731,
+   "share_pct": 12.78706244902108,
+   "top_offence": "BATTERY"
+  },
+  {
+   "place": "SIDEWALK",
+   "incidents": 63148,
+   "share_pct": 5.218588515105462,
+   "top_offence": "BATTERY"
+  },
+  {
+   "place": "PARKING LOT / GARAGE (NON RESIDENTIAL)",
+   "incidents": 42997,
+   "share_pct": 3.553297814404091,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "SMALL RETAIL STORE",
+   "incidents": 38728,
+   "share_pct": 3.2005050993381317,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "ALLEY",
+   "incidents": 27260,
+   "share_pct": 2.252782715553539,
+   "top_offence": "WEAPONS VIOLATION"
+  },
+  {
+   "place": "RESTAURANT",
+   "incidents": 25629,
+   "share_pct": 2.1179958993735015,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "DEPARTMENT STORE",
+   "incidents": 21432,
+   "share_pct": 1.7711533074007135,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "OTHER (SPECIFY)",
+   "incidents": 19043,
+   "share_pct": 1.573724917545343,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "COMMERCIAL / BUSINESS OFFICE",
+   "incidents": 17567,
+   "share_pct": 1.4517473941353274,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "VEHICLE NON-COMMERCIAL",
+   "incidents": 17091,
+   "share_pct": 1.4124104692415824,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "RESIDENCE - PORCH / HALLWAY",
+   "incidents": 15307,
+   "share_pct": 1.2649796414885555,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "GAS STATION",
+   "incidents": 15010,
+   "share_pct": 1.240435383729223,
+   "top_offence": "THEFT"
+  },
+  {
+   "place": "RESIDENCE - YARD (FRONT / BACK)",
+   "incidents": 12624,
+   "share_pct": 1.0432549156694013,
+   "top_offence": "THEFT"
+  }
+ ],
+ "month_by_category": [
+  {
+   "crime_category": "DRUG",
+   "month": 1,
+   "seasonal_index": 107.90226877033395
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 2,
+   "seasonal_index": 130.2197053345342
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 3,
+   "seasonal_index": 123.87730481391786
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 4,
+   "seasonal_index": 101.92881858391029
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 5,
+   "seasonal_index": 99.32832537479015
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 6,
+   "seasonal_index": 92.94370337458648
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 7,
+   "seasonal_index": 95.93110251995206
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 8,
+   "seasonal_index": 93.14052660347791
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 9,
+   "seasonal_index": 86.3406884765718
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 10,
+   "seasonal_index": 92.37210714821691
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 11,
+   "seasonal_index": 92.60937350633257
+  },
+  {
+   "crime_category": "DRUG",
+   "month": 12,
+   "seasonal_index": 83.40607549337557
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 1,
+   "seasonal_index": 116.67600102973596
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 2,
+   "seasonal_index": 105.6698877949449
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 3,
+   "seasonal_index": 105.40322704527743
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 4,
+   "seasonal_index": 99.25761202033439
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 5,
+   "seasonal_index": 96.34873408003784
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 6,
+   "seasonal_index": 101.57866874295951
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 7,
+   "seasonal_index": 97.1160639923463
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 8,
+   "seasonal_index": 99.39015082336948
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 9,
+   "seasonal_index": 100.32443312265897
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 10,
+   "seasonal_index": 96.71147185676547
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 11,
+   "seasonal_index": 91.73219829853126
+  },
+  {
+   "crime_category": "FRAUD",
+   "month": 12,
+   "seasonal_index": 89.79155119303846
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 1,
+   "seasonal_index": 95.52269242245924
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 2,
+   "seasonal_index": 96.25881412019095
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 3,
+   "seasonal_index": 100.83084304487905
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 4,
+   "seasonal_index": 102.55379027556492
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 5,
+   "seasonal_index": 107.7482520007926
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 6,
+   "seasonal_index": 108.89101223031508
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 7,
+   "seasonal_index": 109.10131000258589
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 8,
+   "seasonal_index": 100.24638603818727
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 9,
+   "seasonal_index": 106.65726558830131
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 10,
+   "seasonal_index": 97.19600083887818
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 11,
+   "seasonal_index": 90.86384951569293
+  },
+  {
+   "crime_category": "OTHER",
+   "month": 12,
+   "seasonal_index": 84.12978392215254
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 1,
+   "seasonal_index": 85.47194280044579
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 2,
+   "seasonal_index": 84.6479681533272
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 3,
+   "seasonal_index": 89.79135501508102
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 4,
+   "seasonal_index": 91.58804888706452
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 5,
+   "seasonal_index": 96.83284305919732
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 6,
+   "seasonal_index": 106.23642151920679
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 7,
+   "seasonal_index": 112.09421588634858
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 8,
+   "seasonal_index": 109.61772536672974
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 9,
+   "seasonal_index": 109.21770335640797
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 10,
+   "seasonal_index": 112.09008840214922
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 11,
+   "seasonal_index": 103.82879119431398
+  },
+  {
+   "crime_category": "PROPERTY",
+   "month": 12,
+   "seasonal_index": 98.582896359728
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 1,
+   "seasonal_index": 84.94962422661851
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 2,
+   "seasonal_index": 86.99603836161964
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 3,
+   "seasonal_index": 91.86144589831599
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 4,
+   "seasonal_index": 97.01107000442975
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 5,
+   "seasonal_index": 106.58297135332528
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 6,
+   "seasonal_index": 111.63376607423703
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 7,
+   "seasonal_index": 109.92820574833267
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 8,
+   "seasonal_index": 107.81444161057405
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 9,
+   "seasonal_index": 111.58544255781335
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 10,
+   "seasonal_index": 104.97114825712877
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 11,
+   "seasonal_index": 95.87063501683079
+  },
+  {
+   "crime_category": "VIOLENT",
+   "month": 12,
+   "seasonal_index": 90.79521089077403
+  }
+ ],
  "month_start_effect": [
   {
    "crime_category": "FRAUD",
@@ -1325,6 +3305,320 @@
    "month": "2025-12-01",
    "incidents_per_day": 565.7096774193549,
    "trailing_12m": 650.6928763440861
+  }
+ ],
+ "offence_types": [
+  {
+   "primary_type": "THEFT",
+   "crime_category": "PROPERTY",
+   "incidents": 268953,
+   "share_pct": 22.226436892746552,
+   "arrest_pct": 5.781307514695876,
+   "domestic_pct": 5.115020096448078,
+   "change_pct": 35.16254685318112
+  },
+  {
+   "primary_type": "BATTERY",
+   "crime_category": "VIOLENT",
+   "incidents": 214461,
+   "share_pct": 17.72318539839793,
+   "arrest_pct": 16.25890021962035,
+   "domestic_pct": 54.39637043565031,
+   "change_pct": 5.289946384009103
+  },
+  {
+   "primary_type": "CRIMINAL DAMAGE",
+   "crime_category": "PROPERTY",
+   "incidents": 137229,
+   "share_pct": 11.34068669378931,
+   "arrest_pct": 3.62095475446152,
+   "domestic_pct": 14.707532664378519,
+   "change_pct": 4.575163398692816
+  },
+  {
+   "primary_type": "ASSAULT",
+   "crime_category": "VIOLENT",
+   "incidents": 108863,
+   "share_pct": 8.996503476276777,
+   "arrest_pct": 10.469121740168836,
+   "domestic_pct": 29.226642660959186,
+   "change_pct": 6.164888648542344
+  },
+  {
+   "primary_type": "MOTOR VEHICLE THEFT",
+   "crime_category": "PROPERTY",
+   "incidents": 100289,
+   "share_pct": 8.287942984598272,
+   "arrest_pct": 2.956455842614843,
+   "domestic_pct": 1.6462423595808116,
+   "change_pct": 62.71809865132509
+  },
+  {
+   "primary_type": "DECEPTIVE PRACTICE",
+   "crime_category": "FRAUD",
+   "incidents": 84420,
+   "share_pct": 6.976519326743572,
+   "arrest_pct": 2.7280265339966836,
+   "domestic_pct": 1.6785122009002607,
+   "change_pct": -15.274688612099641
+  },
+  {
+   "primary_type": "OTHER OFFENSE",
+   "crime_category": "OTHER",
+   "incidents": 78298,
+   "share_pct": 6.470593582626963,
+   "arrest_pct": 16.336304886459423,
+   "domestic_pct": 38.175943191396975,
+   "change_pct": 20.637535816618914
+  },
+  {
+   "primary_type": "ROBBERY",
+   "crime_category": "VIOLENT",
+   "incidents": 42856,
+   "share_pct": 3.541645490013297,
+   "arrest_pct": 7.189191711778981,
+   "domestic_pct": 2.4943998506626843,
+   "change_pct": -26.663300088372676
+  },
+  {
+   "primary_type": "BURGLARY",
+   "crime_category": "PROPERTY",
+   "incidents": 39926,
+   "share_pct": 3.299508536360624,
+   "arrest_pct": 5.247207333567099,
+   "domestic_pct": 3.9247608074938634,
+   "change_pct": 46.202341639147406
+  },
+  {
+   "primary_type": "WEAPONS VIOLATION",
+   "crime_category": "OTHER",
+   "incidents": 39653,
+   "share_pct": 3.276947652965682,
+   "arrest_pct": 63.09989155927672,
+   "domestic_pct": 0.7187350263536176,
+   "change_pct": -39.34736607640049
+  },
+  {
+   "primary_type": "NARCOTICS",
+   "crime_category": "DRUG",
+   "incidents": 29043,
+   "share_pct": 2.40013090270805,
+   "arrest_pct": 96.98378266707984,
+   "domestic_pct": 0.2203629101676824,
+   "change_pct": 36.88872485698469
+  },
+  {
+   "primary_type": "CRIMINAL TRESPASS",
+   "crime_category": "PROPERTY",
+   "incidents": 22626,
+   "share_pct": 1.8698261820291406,
+   "arrest_pct": 29.51471758154336,
+   "domestic_pct": 8.560947582427296,
+   "change_pct": 56.371109806224304
+  },
+  {
+   "primary_type": "OFFENSE INVOLVING CHILDREN",
+   "crime_category": "OTHER",
+   "incidents": 8909,
+   "share_pct": 0.7362450921814556,
+   "arrest_pct": 9.484790661129196,
+   "domestic_pct": 78.78549781120215,
+   "change_pct": -21.813602015113354
+  },
+  {
+   "primary_type": "CRIMINAL SEXUAL ASSAULT",
+   "crime_category": "VIOLENT",
+   "incidents": 8148,
+   "share_pct": 0.6733555967105737,
+   "arrest_pct": 5.400098183603339,
+   "domestic_pct": 22.017673048600884,
+   "change_pct": 8.96103896103897
+  },
+  {
+   "primary_type": "SEX OFFENSE",
+   "crime_category": "OTHER",
+   "incidents": 6344,
+   "share_pct": 0.5242719569872213,
+   "arrest_pct": 8.496216897856241,
+   "domestic_pct": 23.64438839848676,
+   "change_pct": 19.36056838365896
+  }
+ ],
+ "outcome_by_year": [
+  {
+   "year": 2021,
+   "crime_category": "DRUG",
+   "incidents": 5421,
+   "arrest_pct": 98.83785279468734,
+   "domestic_pct": 0.14757424829367274
+  },
+  {
+   "year": 2022,
+   "crime_category": "DRUG",
+   "incidents": 4764,
+   "arrest_pct": 97.56507136859783,
+   "domestic_pct": 0.4408060453400504
+  },
+  {
+   "year": 2023,
+   "crime_category": "DRUG",
+   "incidents": 5457,
+   "arrest_pct": 97.5444383360821,
+   "domestic_pct": 0.3115264797507788
+  },
+  {
+   "year": 2024,
+   "crime_category": "DRUG",
+   "incidents": 5999,
+   "arrest_pct": 96.3160526754459,
+   "domestic_pct": 0.13335555925987663
+  },
+  {
+   "year": 2025,
+   "crime_category": "DRUG",
+   "incidents": 7428,
+   "arrest_pct": 95.20732364028002,
+   "domestic_pct": 0.14808831448572965
+  },
+  {
+   "year": 2021,
+   "crime_category": "FRAUD",
+   "incidents": 17984,
+   "arrest_pct": 1.3512010676156583,
+   "domestic_pct": 1.7793594306049825
+  },
+  {
+   "year": 2022,
+   "crime_category": "FRAUD",
+   "incidents": 17223,
+   "arrest_pct": 1.7999187133484293,
+   "domestic_pct": 1.7825001451547349
+  },
+  {
+   "year": 2023,
+   "crime_category": "FRAUD",
+   "incidents": 17593,
+   "arrest_pct": 4.268743250156312,
+   "domestic_pct": 1.540385380549082
+  },
+  {
+   "year": 2024,
+   "crime_category": "FRAUD",
+   "incidents": 16383,
+   "arrest_pct": 3.296099615455045,
+   "domestic_pct": 1.5809070377830678
+  },
+  {
+   "year": 2025,
+   "crime_category": "FRAUD",
+   "incidents": 15237,
+   "arrest_pct": 3.0124040165386887,
+   "domestic_pct": 1.7063726455338977
+  },
+  {
+   "year": 2021,
+   "crime_category": "OTHER",
+   "incidents": 27996,
+   "arrest_pct": 29.914987855407915,
+   "domestic_pct": 29.77211030147164
+  },
+  {
+   "year": 2022,
+   "crime_category": "OTHER",
+   "incidents": 29053,
+   "arrest_pct": 31.480397893504975,
+   "domestic_pct": 27.67356211062541
+  },
+  {
+   "year": 2023,
+   "crime_category": "OTHER",
+   "incidents": 30369,
+   "arrest_pct": 30.70894662320129,
+   "domestic_pct": 26.10556817807633
+  },
+  {
+   "year": 2024,
+   "crime_category": "OTHER",
+   "incidents": 31093,
+   "arrest_pct": 32.93024153346412,
+   "domestic_pct": 26.01550188145242
+  },
+  {
+   "year": 2025,
+   "crime_category": "OTHER",
+   "incidents": 28638,
+   "arrest_pct": 35.012919896640824,
+   "domestic_pct": 27.66603813115441
+  },
+  {
+   "year": 2021,
+   "crime_category": "PROPERTY",
+   "incidents": 87112,
+   "arrest_pct": 4.7846450546423,
+   "domestic_pct": 9.890715400863256
+  },
+  {
+   "year": 2022,
+   "crime_category": "PROPERTY",
+   "incidents": 115854,
+   "arrest_pct": 4.472007871976799,
+   "domestic_pct": 6.679096103716748
+  },
+  {
+   "year": 2023,
+   "crime_category": "PROPERTY",
+   "incidents": 129588,
+   "arrest_pct": 4.9526190696669445,
+   "domestic_pct": 6.038367750100318
+  },
+  {
+   "year": 2024,
+   "crime_category": "PROPERTY",
+   "incidents": 124682,
+   "arrest_pct": 6.247894643974271,
+   "domestic_pct": 6.046582505894997
+  },
+  {
+   "year": 2025,
+   "crime_category": "PROPERTY",
+   "incidents": 114105,
+   "arrest_pct": 7.831383374961658,
+   "domestic_pct": 6.655273651461373
+  },
+  {
+   "year": 2021,
+   "crime_category": "VIOLENT",
+   "incidents": 71175,
+   "arrest_pct": 11.97049525816649,
+   "domestic_pct": 43.04741833508957
+  },
+  {
+   "year": 2022,
+   "crime_category": "VIOLENT",
+   "incidents": 73216,
+   "arrest_pct": 12.258249562937063,
+   "domestic_pct": 39.47770979020979
+  },
+  {
+   "year": 2023,
+   "crime_category": "VIOLENT",
+   "incidents": 80402,
+   "arrest_pct": 12.915101614387703,
+   "domestic_pct": 38.633367329170916
+  },
+  {
+   "year": 2024,
+   "crime_category": "VIOLENT",
+   "incidents": 81066,
+   "arrest_pct": 14.22051168183949,
+   "domestic_pct": 39.14218044556287
+  },
+  {
+   "year": 2025,
+   "crime_category": "VIOLENT",
+   "incidents": 72221,
+   "arrest_pct": 16.24873651707952,
+   "domestic_pct": 40.77761315960732
   }
  ],
  "top_areas": [

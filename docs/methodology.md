@@ -105,6 +105,9 @@ Daily counts are random even when the true rate is known. `gate.json` therefore 
 - **Ablation:** feature groups added one at a time and removed one at a time, with one fixed LightGBM configuration.
 - **Errors:** by area, month, weekday, season, volume, year and 1st of the month.
 - **Count intervals:** split-conformal. The width comes from out-of-fold errors, and coverage is checked on the test years.
+- **Agreement:** rank correlation between the six trained models, and the score of their average, compared with the served model by the same paired bootstrap.
+- **One cutoff per area:** set on the validation rows, so that every area is flagged as often as the whole city is, then scored on the test years.
+- **Ageing:** scores per quarter of the test years, without retraining.
 - **Space:** Moran's I and LISA with permutation tests on shared borders, and k-means on the shape of each area's monthly series.
 
 ## Reproducing the original result
@@ -119,4 +122,13 @@ The `baseline` stage rebuilds the original Random Forest from the raw files and 
 
 ## Weather analysis
 
-Notebooks 05 and 06 test the association between weather and crime. They describe association, not cause. The daily weather comes from one station, so all areas share the same reading.
+Notebooks 05 and 06 test the association between weather and crime. The `insights` stage adds the effect with the season removed:
+
+1. Daily citywide counts become percent of the average day, in total and per category.
+2. Both the counts and the weather measure are regressed on the year and month, the weekday and the 1st of the month. Only the differences between days of the same month are left.
+3. The slope between the two remainders is the adjusted effect. The same slope without step 2 is the raw effect.
+4. The 95% interval resamples whole weeks.
+
+The same steps give the effect for each of the 77 areas. Holidays are measured as the remainder after step 2 on the holiday itself, not on the day when offices close for it.
+
+All of it describes association, not cause. The daily weather comes from one station, so all areas share the same reading.

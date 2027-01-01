@@ -1,4 +1,5 @@
 """End to end on synthetic data: pipeline, artifact contract, inference parity, every app page."""
+import re
 from pathlib import Path
 
 import numpy as np
@@ -97,7 +98,7 @@ def test_changed_raw_file_is_detected(monkeypatch, tmp_path):
         snapshot.verify_snapshot()
 
 
-PAGES = sorted(p.relative_to(ROOT).as_posix() for p in [ROOT / "app" / "Home.py", *(ROOT / "app" / "pages").glob("*.py")])
+PAGES = sorted(p.relative_to(ROOT).as_posix() for p in [ROOT / "app" / "Home.py", *(ROOT / "app" / "views").glob("*.py")])
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -110,7 +111,7 @@ def test_app_page_renders(built, page):
 
 def _run(page):
     from streamlit.testing.v1 import AppTest
-    return AppTest.from_file(str(ROOT / "app" / "pages" / page), default_timeout=60).run()
+    return AppTest.from_file(str(ROOT / "app" / "views" / page), default_timeout=60).run()
 
 
 def test_threshold_that_flags_nothing(built):
@@ -142,3 +143,38 @@ def test_what_if_reacts_and_rejects_impossible_weather(built):
     next(n for n in at.number_input if n.label.startswith("Low")).set_value(90.0)
     at.button[0].click().run()
     assert not at.exception and "daily low" in at.error[0].value
+
+
+def test_every_card_on_the_board_opens_a_page(built, monkeypatch):
+    """A card names its page by the menu title. A typo would make it a dead click."""
+    import ui
+    from streamlit.testing.v1 import AppTest
+    cards = []
+    monkeypatch.setattr(ui, "board", lambda question, answer, c: cards.extend(c))
+    at = AppTest.from_file(str(ROOT / "app" / "Home.py"), default_timeout=60).run()
+    assert not at.exception and len(cards) == 8
+    titles = set(at.session_state["pages"])
+    assert {c["page"] for c in cards} | {"Map and areas"} <= titles
+
+
+def test_page_without_results_explains_how_to_build_them(built, monkeypatch, tmp_path):
+    from src import artifacts
+    monkeypatch.setattr(artifacts, "ARTIFACTS_DIR", tmp_path)
+    at = _run("5_Errors.py")
+    assert not at.exception and "src.cli run" in at.error[0].value
+
+
+def test_year_labels_are_names_not_numbers():
+    """Otherwise Plotly labels only every second year on a phone."""
+    import charts
+    years = pd.DataFrame({"year": ["2021", "2022"], "rate": [1.0, 2.0]})
+    assert charts.bar(years, "year", "rate", "", "").layout.xaxis.type == "category"
+    assert charts.line(years, "year", "rate", "", "").layout.xaxis.type == "category"
+
+
+def test_every_texture_in_the_styles_exists():
+    """A wrong path would only show as a missing background."""
+    css = "".join(p.read_text(encoding="utf8") for p in (ROOT / "app" / "assets").glob("*.css"))
+    used = set(re.findall(r"url\(app/static/([\w.]+)\)", css))
+    assert used == {p.name for p in (ROOT / "app" / "static").iterdir()}
+    assert "enableStaticServing = true" in (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf8")

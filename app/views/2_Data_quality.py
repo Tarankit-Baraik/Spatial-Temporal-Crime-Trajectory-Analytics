@@ -3,12 +3,15 @@ import streamlit as st
 
 import charts
 import data_access as da
+import ui
 
-da.page("Data quality", "What cleaning changed, what is missing, and how the test years differ from the training years.")
 q = da.load("data_quality.json")
+audit = q["cleaning_audit"]
+gone = audit["crime"]["raw_rows"] - audit["crime"]["final_rows"]
+da.page("Data quality", f"{audit['crime']['raw_rows']:,} reports came in, {gone:,} were turned away",
+        "What cleaning changed, what is missing, and how the test years differ from the training years.")
 
 st.header("Raw versus cleaned")
-audit = q["cleaning_audit"]
 c = st.columns(4)
 c[0].metric("Raw crime rows", f"{audit['crime']['raw_rows']:,}")
 c[1].metric("Rows after cleaning", f"{audit['crime']['final_rows']:,}")
@@ -24,31 +27,37 @@ missing = both.melt("column", ["missing_pct_raw", "missing_pct_clean"], "stage",
 missing["stage"], missing["share"] = missing["stage"].str.removeprefix("missing_pct_"), 100 * missing["share"]
 missing = missing[missing.groupby("column")["share"].transform("max") > 0]
 if len(missing):
-    st.plotly_chart(charts.bar(missing, "column", "share", "", "Missing (%)", color="stage", barmode="group"))
-st.dataframe(both, hide_index=True)
+    ui.chart(charts.bar(missing, "column", "share", "", "Missing (%)", color="stage", barmode="group"), "Missing values per column before and after cleaning")
+ui.table(both, hide_index=True)
 st.caption("Rows without coordinates are kept: the model needs only the community area, which they have.")
 
 st.header("Outliers")
 out = pd.DataFrame(q["outliers"])
 out.insert(1, "area", out["community_area"].map(da.area_names()))
 total, first = out["days_above"].sum(), out["days_above_on_month_start"].sum()
-st.write(f"{total:,} area-days lie above their area's upper IQR fence. {first / max(total, 1):.0%} of them fall on the 1st of a month, "
-         "against 3% expected by chance. No row was removed, because these are real records and the days the model should find.")
-st.dataframe(out.sort_values("days_above", ascending=False), hide_index=True)
+ui.finding(f"**{first / max(total, 1):.0%}** of the {total:,} outlier days fall on the 1st of a month, against 3% expected by chance.")
+st.write("An outlier is an area-day above its area's upper IQR fence. No row was removed, because these are real records and the days the model should find.")
+ui.table(out.sort_values("days_above", ascending=False), hide_index=True)
 
 st.header("Drift between training and test years")
 rate = pd.DataFrame({"year": list(q["target_rate_by_year"]), "rate": [100 * v for v in q["target_rate_by_year"].values()]})
-st.plotly_chart(charts.bar(rate, "year", "rate", "Year", "High-crime days (%)"))
+ui.chart(charts.bar(rate, "year", "rate", "Year", "High-crime days (%)", text_auto=".1f"), "Share of high-crime days per year")
 st.write("The threshold comes from 2021 and 2022, so the share of high-crime days moves as crime levels move. "
          "This is why every model is recalibrated and why 2024 and 2025 are also reported separately.")
 drift = da.load("drift.parquet")
-top = drift.nlargest(15, "psi").sort_values("psi")
-st.plotly_chart(charts.bar(top, "psi", "feature", "Population stability index", "", color="group", height=500, orientation="h",
-                           category_orders={"feature": top["feature"].tolist()[::-1]}))
+ui.chart(charts.importance(drift.nlargest(15, "psi"), "psi", "Population stability index"), "The 15 features that moved most between training and test years")
 st.caption("Rule of thumb: below 0.1 is stable, 0.1 to 0.25 is a moderate shift, above 0.25 is a large shift.")
-st.dataframe(drift.round(4), hide_index=True)
+with st.expander("Drift of every feature"):
+    ui.table(drift.assign(feature=drift["feature"].astype(str).map(charts.feature_name)).round(4), hide_index=True)
 
-st.header("Feature distribution per split")
-summary = da.load("split_summary.parquet")
-feature = st.selectbox("Feature", summary["feature"].unique())
-st.dataframe(summary[summary["feature"] == feature].round(3), hide_index=True)
+
+@st.fragment
+def per_split() -> None:
+    st.header("Feature distribution per split")
+    summary = da.load("split_summary.parquet")
+    feature = st.selectbox("Feature", summary["feature"].unique(), format_func=charts.feature_name)
+    ui.table(summary[summary["feature"] == feature].drop(columns="feature").round(3), hide_index=True)
+
+
+per_split()
+ui.next_page()

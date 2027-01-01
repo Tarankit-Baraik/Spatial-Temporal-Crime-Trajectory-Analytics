@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T23:32:02+00:00",
+ "generated_at": "2027-01-01T14:57:35+00:00",
  "snapshot_id": "46dbcc3b943f",
  "snapshot": {
   "crime": {
@@ -22,7 +22,7 @@
   }
  },
  "data_through": "2025-12-31",
- "git_commit": "827846f",
+ "git_commit": "a0f36e2",
  "uncommitted_code": false,
  "model_version": "lightgbm_count-h8-46dbcc3b943f",
  "synthetic": false,
