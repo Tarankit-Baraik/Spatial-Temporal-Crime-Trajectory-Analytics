@@ -1,8 +1,9 @@
-"""Plotly figures. No data loading and no Streamlit calls. Chart styling happens here, page styling in assets/style.css."""
+"""Plotly figures. No data loading. Chart styling happens here, page styling in assets/style.css."""
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import streamlit as st
 
 MODEL_LABELS = {"prevalence": "Constant rate", "poisson_window": "Poisson formula (no ML)", "logistic": "Logistic regression",
                 "legacy_rf": "Original Random Forest", "lightgbm": "LightGBM", "xgboost": "XGBoost", "catboost": "CatBoost",
@@ -44,6 +45,9 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 SCALE_ABOVE = dict(title_text="", ticks="", thickness=12, len=0.6, orientation="h", y=1.01, yanchor="bottom")
 
+# Plotly needs about 0.1 s per figure, and the same inputs give the same figure. Never change a returned figure.
+cached = st.cache_resource(show_spinner=False, max_entries=50)
+
 
 def feature_name(f: str) -> str:
     return FEATURE_LABELS.get(f, f)
@@ -74,11 +78,13 @@ def _names_on_x(fig: go.Figure, x: pd.Series) -> go.Figure:
     return fig if pd.api.types.is_numeric_dtype(x) or pd.api.types.is_datetime64_any_dtype(x) else fig.update_xaxes(type="category")
 
 
+@cached
 def line(df: pd.DataFrame, x: str, y: str | list[str], xlabel: str, ylabel: str, color: str | None = None, **kw) -> go.Figure:
     fig = px.line(df, x=x, y=y, color=color, color_discrete_sequence=CATEGORY, color_discrete_map=FIXED.get(color), **kw)
     return _layout(_names_on_x(fig, df[x]), xlabel, ylabel, hovermode="x unified")
 
 
+@cached
 def bar(df: pd.DataFrame, x: str, y: str, xlabel: str, ylabel: str, color: str | None = None, height: int = 420, **kw) -> go.Figure:
     fig = px.bar(df, x=x, y=y, color=color, color_discrete_sequence=CATEGORY,
                  color_discrete_map=FIXED.get(color), **kw)
@@ -86,6 +92,7 @@ def bar(df: pd.DataFrame, x: str, y: str, xlabel: str, ylabel: str, color: str |
     return _layout(_names_on_x(fig, df[x]), xlabel, ylabel, height)
 
 
+@cached
 def heatmap(z: pd.DataFrame, xlabel: str, ylabel: str, value: str, diverging: bool = False, height: int = 420,
             text: str | bool = False) -> go.Figure:
     kw = dict(color_continuous_scale=DARK_DIVERGING, zmin=-1, zmax=1) if diverging else dict(color_continuous_scale=DARK_SEQUENTIAL if text else SEQUENTIAL)
@@ -96,12 +103,14 @@ def heatmap(z: pd.DataFrame, xlabel: str, ylabel: str, value: str, diverging: bo
 
 # --- distributions ---
 
+@cached
 def histogram(df: pd.DataFrame, col: str, by: str | None, label: str, log_y: bool, density: bool) -> go.Figure:
     fig = px.histogram(df, x=col, color=by, nbins=60, barmode="overlay", opacity=0.6 if by else 1, log_y=log_y,
                        histnorm="probability density" if density else None, color_discrete_sequence=CATEGORY)
     return _layout(fig, label, "Density" if density else "Rows", bargap=0.05)
 
 
+@cached
 def kde(df: pd.DataFrame, col: str, by: str | None, label: str, log_y: bool) -> go.Figure:
     from scipy.stats import gaussian_kde       # slow to import, and only this chart needs it
     fig, grid = go.Figure(), np.linspace(df[col].min(), df[col].max(), 200)
@@ -116,18 +125,21 @@ def kde(df: pd.DataFrame, col: str, by: str | None, label: str, log_y: bool) -> 
     return fig.update_yaxes(type="log", range=[np.log10(top) - 4, np.log10(top) + 0.2]) if log_y else fig
 
 
+@cached
 def box(df: pd.DataFrame, col: str, by: str | None, label: str, violin: bool, log_y: bool) -> go.Figure:
     kw = dict(x=by, y=col, color=by, color_discrete_sequence=CATEGORY, log_y=log_y)
     fig = px.violin(df, box=True, **kw) if violin else px.box(df, **kw)
     return _layout(fig, by or "", label, showlegend=False)
 
 
+@cached
 def pairs(df: pd.DataFrame, cols: list[str], by: str) -> go.Figure:
     fig = px.scatter_matrix(df, dimensions=cols, labels=FEATURE_LABELS, color=by, opacity=0.4, color_discrete_sequence=CATEGORY)
     fig.update_traces(diagonal_visible=False, marker_size=3)
     return _layout(fig, height=700)
 
 
+@cached
 def projection(df: pd.DataFrame, by: str) -> go.Figure:
     kw = dict(color_continuous_scale=SEQUENTIAL) if by == "crime_count" else dict(color_discrete_sequence=CATEGORY)
     fig = px.scatter(df, x="x", y="y", color=by, opacity=0.6, hover_data=["community_area", "crime_count"], **kw)
@@ -136,7 +148,8 @@ def projection(df: pd.DataFrame, by: str) -> go.Figure:
 
 # --- maps ---
 
-def choropleth(areas: pd.DataFrame, geojson: dict, col: str, label: str, colors: dict | None = None,
+@cached
+def choropleth(areas: pd.DataFrame, _geojson: dict, col: str, label: str, colors: dict | None = None,
                diverging: bool = False) -> go.Figure:
     df = areas.copy()
     if colors:
@@ -147,7 +160,7 @@ def choropleth(areas: pd.DataFrame, geojson: dict, col: str, label: str, colors:
         kw = dict(color_continuous_scale=DIVERGING, range_color=(-m, m))
     else:
         kw = dict(color_continuous_scale=SEQUENTIAL)
-    fig = px.choropleth(df, geojson=geojson, locations="community_area", color=col, hover_name="name", labels={col: label}, **kw)
+    fig = px.choropleth(df, geojson=_geojson, locations="community_area", color=col, hover_name="name", labels={col: label}, **kw)
     fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator", bgcolor="rgba(0,0,0,0)")
     fig.update_coloraxes(colorbar=dict(title_text="", thickness=12, len=0.6, orientation="h", y=0, yanchor="top"))
     fig.update_traces(marker_line_color="#1c1b1a", marker_line_width=1)
@@ -166,6 +179,7 @@ CURVES = {"roc": ("False positive rate", "True positive rate"), "pr": ("Recall",
           "lift": ("Share of area-days flagged, highest risk first", "Lift over the average rate")}
 
 
+@cached
 def curve(df: pd.DataFrame, kind: str, models: list[str], positive_rate: float) -> go.Figure:
     fig, d = go.Figure(), df[(df["curve"] == kind) & df["model"].isin(models)]
     for m in models:
@@ -178,6 +192,7 @@ def curve(df: pd.DataFrame, kind: str, models: list[str], positive_rate: float) 
     return _layout(fig, *CURVES[kind], height=480)
 
 
+@cached
 def model_lines(df: pd.DataFrame, x: str, y: str, xlabel: str, ylabel: str) -> go.Figure:
     fig = go.Figure()
     for m, g in df.groupby("model"):
@@ -192,6 +207,7 @@ def _cut(values: list[float]) -> list[float]:
     return [float(running.min() - 0.3 * span), float(running.max() + 0.3 * span)]
 
 
+@cached
 def waterfall(names: list[str], values: list[float], measure: list[str], ylabel: str) -> go.Figure:
     """Vertical build-up."""
     fig = go.Figure(go.Waterfall(
@@ -202,6 +218,7 @@ def waterfall(names: list[str], values: list[float], measure: list[str], ylabel:
     return _layout(fig, "", ylabel, height=460)
 
 
+@cached
 def intervals(df: pd.DataFrame, y: str, xlabel: str, by: str | None = None) -> go.Figure:
     """Dot with an interval per row, and a zero line. `by` draws two series side by side."""
     fig = go.Figure()
@@ -217,6 +234,7 @@ def intervals(df: pd.DataFrame, y: str, xlabel: str, by: str | None = None) -> g
     return fig
 
 
+@cached
 def change_bars(df: pd.DataFrame, y: str, x: str, xlabel: str) -> go.Figure:
     """Growth and decline around zero."""
     d = df.sort_values(x)
@@ -228,6 +246,7 @@ def change_bars(df: pd.DataFrame, y: str, x: str, xlabel: str) -> go.Figure:
     return _layout(fig, xlabel, "", height=110 + 28 * len(d))
 
 
+@cached
 def center_path(df: pd.DataFrame) -> go.Figure:
     """Miles north and east of the first year, one line per category."""
     fig = go.Figure()
@@ -241,6 +260,7 @@ def center_path(df: pd.DataFrame) -> go.Figure:
     return _layout(fig, "Miles east of the 2021 position", "Miles north", height=480)
 
 
+@cached
 def actual_vs_predicted(df: pd.DataFrame, models: list[str], smooth: int) -> go.Figure:
     wide = {m: g.set_index("date").sort_index() for m, g in df.groupby("model") if m in models}
     fig = go.Figure()
@@ -257,6 +277,7 @@ def actual_vs_predicted(df: pd.DataFrame, models: list[str], smooth: int) -> go.
 
 # --- errors ---
 
+@cached
 def confusion(c: pd.Series, normalized: bool) -> go.Figure:
     z = np.array([[c["tn"], c["fp"]], [c["fn"], c["tp"]]], float)
     share = z / z.sum(1, keepdims=True)
@@ -269,6 +290,7 @@ def confusion(c: pd.Series, normalized: bool) -> go.Figure:
     return _layout(fig, height=360)
 
 
+@cached
 def threshold_tradeoff(df: pd.DataFrame, at: float) -> go.Figure:
     flagged = df["tp"] + df["fp"]
     scores = {"Precision": (df["tp"] / flagged.where(flagged > 0)), "Recall": df["tp"] / (df["tp"] + df["fn"]),
@@ -280,6 +302,7 @@ def threshold_tradeoff(df: pd.DataFrame, at: float) -> go.Figure:
     return _layout(fig, "Probability threshold", "Score", height=360, hovermode="x unified")
 
 
+@cached
 def residual_hist(df: pd.DataFrame, model: str) -> go.Figure:
     fig = go.Figure(go.Bar(x=(df["left"] + df["right"]) / 2, y=df["count"], width=(df["right"] - df["left"]) * 0.95,
                            marker_color=MODEL_COLORS[model]))
@@ -287,6 +310,7 @@ def residual_hist(df: pd.DataFrame, model: str) -> go.Figure:
     return _layout(fig, "Actual minus predicted crimes", "Area-days")
 
 
+@cached
 def qq(df: pd.DataFrame, model: str) -> go.Figure:
     fig = go.Figure(go.Scatter(x=df["theoretical"], y=df["observed"], mode="markers", name="Residuals",
                                marker=dict(color=MODEL_COLORS[model], size=6)))
@@ -294,6 +318,7 @@ def qq(df: pd.DataFrame, model: str) -> go.Figure:
     return _layout(fig, "Expected quantile", "Observed quantile")
 
 
+@cached
 def residual_scatter(df: pd.DataFrame) -> go.Figure:
     fig = px.scatter(df, x="predicted", y="residual", color="volume", opacity=0.45, color_discrete_sequence=CATEGORY,
                      category_orders={"volume": ["low", "medium", "high"]})
@@ -303,6 +328,7 @@ def residual_scatter(df: pd.DataFrame) -> go.Figure:
 
 # --- explanations ---
 
+@cached
 def beeswarm(sample: pd.DataFrame, features: list[str]) -> go.Figure:
     """One dot per row and feature. Color is the rank of the feature value, blue low to red high."""
     d = sample[sample["feature"].isin(features)].copy()
@@ -324,12 +350,14 @@ def beeswarm(sample: pd.DataFrame, features: list[str]) -> go.Figure:
     return _layout(fig, "SHAP value", "", height=120 + 30 * len(features))
 
 
+@cached
 def importance(overall: pd.DataFrame, col: str, label: str) -> go.Figure:
     d = overall.sort_values(col).assign(feature=lambda d: d["feature"].astype(str).map(feature_name))
     return bar(d, col, "feature", label, "", color="group", height=120 + 24 * len(d), orientation="h",
                category_orders={"feature": d["feature"].tolist()[::-1]})
 
 
+@cached
 def dependence(sample: pd.DataFrame, feature: str, color_by: str) -> go.Figure:
     d = sample[sample["feature"] == feature].set_index("row")
     other = sample[sample["feature"] == color_by].set_index("row")["value"].rename("other")
@@ -339,6 +367,7 @@ def dependence(sample: pd.DataFrame, feature: str, color_by: str) -> go.Figure:
     return _layout(fig, feature_name(feature), "SHAP value")
 
 
+@cached
 def contribution_waterfall(parts: pd.DataFrame, base: float, unit: str, top: int = 12) -> go.Figure:
     """`parts` has feature, value, shap. Small contributions are merged into one bar."""
     p = parts.reindex(parts["shap"].abs().sort_values(ascending=False).index)

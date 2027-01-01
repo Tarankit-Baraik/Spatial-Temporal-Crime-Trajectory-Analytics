@@ -1,6 +1,8 @@
 """Look and layout shared by all pages: page title, notes, notices, stamps and the two custom components.
 Paper = a finding, a red notice = a limit, a stamp = a verdict. Styling is in app/assets/."""
 import html
+import re
+import sys
 import zlib
 from pathlib import Path
 
@@ -29,6 +31,15 @@ export default ({ data, parentElement }) => {
   const box = root.firstElementChild, served = root.querySelector(".served");      // on a phone, start at the served model
   if (served) box.scrollLeft = served.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth / 2 + 28;
 }""")
+
+
+_WAIT = st.components.v2.component("wait", html='<div class="wait"></div>', isolate_styles=False, js=_read("wait.js"))
+_EARLY = st.components.v2.component("early", html="<i hidden></i>", isolate_styles=False, js=_read("early.js"))
+
+
+def fetch_early() -> None:
+    js = Path(st.__file__).parent / "static" / "static" / "js"
+    _EARLY(data=[f.name for name in ("PlotlyChart", "DataFrame") for f in js.glob(f"{name}.*.js")], key="early")
 
 
 def page_objects() -> dict[str, st.Page]:
@@ -65,8 +76,32 @@ def stamp(text: str, good: bool) -> None:
     st.html(f'<span class="stamp {"good" if good else "bad"}">{html.escape(text)}</span>')
 
 
-def chart(fig: go.Figure, alt: str, key: str | None = None) -> None:
-    st.plotly_chart(fig, alt=alt, key=key, config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]})
+def note(text: str) -> None:
+    """One line of reading help, typed under a chart or a table. **Bold** marks the figure that matters."""
+    st.html('<p class="note">' + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(text, quote=False)) + "</p>")
+
+
+def chart(fig: go.Figure, alt: str, reading: str = "") -> None:
+    """A browser freezes for about 0.15 s per chart and a page has up to eleven, so only the first two are drawn at once.
+    `drawn` holds the lines of the page whose charts are on the screen. Home.py empties it for every new page."""
+    drawn, line = st.session_state.get("drawn"), sys._getframe(1).f_lineno
+    if drawn is not None and len(drawn) < 2:
+        drawn.add(line)
+    _exhibit(fig, alt, line, drawn, [])
+    if reading:
+        note(reading)
+
+
+@st.fragment
+def _exhibit(fig: go.Figure, alt: str, line: int, drawn: set | None, waiting: list) -> None:
+    """Runs again on its own only when its panel comes near the screen, and then draws the chart."""
+    if waiting:
+        drawn.add(line)
+    if drawn is None or line in drawn:
+        st.plotly_chart(fig, alt=alt, config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]})
+    else:
+        waiting.append(True)
+        _WAIT(data=fig.layout.height, key=f"wait-{line}", on_near_change=lambda: None)
 
 
 TERMS = {"pr_auc": "PR-AUC", "roc_auc": "ROC-AUC", "f1": "F1", "mcc": "MCC", "ece": "ECE", "psi": "PSI", "mae": "MAE", "rmse": "RMSE", "r2": "R²", "wape": "WAPE",

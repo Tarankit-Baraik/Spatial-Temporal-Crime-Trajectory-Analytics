@@ -25,7 +25,14 @@ def area_map() -> None:
     }
     view = st.selectbox("Map", list(views))
     col, kw = views[view]
-    ui.chart(charts.choropleth(areas, geo, col, view, **kw), f"Map of the community areas: {view}")
+    hot, grew = (", ".join(areas.loc[areas[c] == "high-high", "name"].head(3)) for c in ("lisa", "lisa_change"))
+    change = areas.set_index("name")["change_pct"]
+    reading = {"total": f"**{by_size['name'].iloc[0]}** has {by_size['total'].iloc[0] / by_size['total'].median():.1f} times as many reports as the area in the middle of the list.",
+               "change_pct": f"**{(change > 0).sum()} of {len(change)}** areas report more crime than in 2021. The strongest rise is in {change.idxmax()} ({change.max():+.0f}%), and small areas swing most.",
+               "lisa": f"**{(areas['lisa'] == 'high-high').sum()}** areas are busy and have busy neighbors, such as {hot}. Crime clusters in blocks of areas, not in single ones.",
+               "lisa_change": f"**{(areas['lisa_change'] == 'high-high').sum()}** areas grew together with their neighbors, such as {grew}.",
+               "cluster": "Areas of one color rose and fell in the same rhythm. The chart of the trajectory groups below shows the two rhythms."}[col]
+    ui.chart(charts.choropleth(areas, geo, col, view, **kw), f"Map of the community areas: {view}", reading)
     moran = s["global_moran"]
     st.write(f"Moran's I is {moran['level']['i']:.2f} for crime levels (p = {moran['level']['p']:.3f}) and {moran['change']['i']:.2f} for "
              f"change since 2021 (p = {moran['change']['p']:.3f}). Positive values mean that neighbors resemble each other.")
@@ -63,7 +70,8 @@ def area_file() -> None:
     own = monthly[monthly["community_area"] == chosen][["month", "relative"]].assign(line=a["name"])
     city = monthly.groupby("month", as_index=False)["crime_count"].sum().assign(relative=lambda d: d["crime_count"] / d["crime_count"].mean(), line="Whole city")
     ui.chart(charts.line(pd.concat([own, city[["month", "relative", "line"]]]), "month", "relative", "Month", "Level against its own average", color="line"),
-             f"Monthly crime in {a['name']} against the whole city")
+             f"Monthly crime in {a['name']} against the whole city",
+             f"{a['name']} peaked in **{own.loc[own['relative'].idxmax(), 'month']:%B %Y}** and the city in **{city.loc[city['relative'].idxmax(), 'month']:%B %Y}**. 1.0 is the average month of each.")
 
 
 @st.fragment
@@ -72,7 +80,8 @@ def compare() -> None:
     relative = st.checkbox("Relative to each area's average", value=True)
     if picked:
         ui.chart(charts.line(monthly[monthly["name"].isin(picked)], "month", "relative" if relative else "crime_count", "Month",
-                             "Relative level" if relative else "Crimes per day", color="name"), "Monthly crime of the chosen areas")
+                             "Relative level" if relative else "Crimes per day", color="name"), "Monthly crime of the chosen areas",
+                 "Lines that move together follow the seasons. A line that breaks away has a story of its own.")
 
 
 @st.fragment
@@ -80,7 +89,10 @@ def ranking() -> None:
     st.header("Busiest areas per year")
     top, names = pd.DataFrame(kpis["top_areas"]), da.area_names()
     year = st.selectbox("Year", sorted(top["year"].unique(), reverse=True))
-    ui.table(top[top["year"] == year].assign(area=lambda d: d["community_area"].map(names))[["area_rank", "area", "incidents", "previous_rank"]], hide_index=True)
+    now = top[top["year"] == year].assign(area=lambda d: d["community_area"].map(names))
+    ui.table(now[["area_rank", "area", "incidents", "previous_rank"]], hide_index=True)
+    stayed = (now["area_rank"] == now["previous_rank"]).sum()
+    ui.note(f"**{now['area'].iloc[0]}** leads in {year} with {now['incidents'].iloc[0]:,} reports." + (f" {stayed} of the {len(now)} areas kept their rank from the year before." if now["previous_rank"].notna().any() else ""))
 
 
 area_map()
@@ -93,13 +105,15 @@ st.write(f"Areas are grouped by the shape of their monthly series, not by size. 
          + ("That is weak, so treat the groups as two ends of a range and not as separate types." if best < 0.25 else ""))
 ui.table(clusters.round(1), hide_index=True)
 mean = monthly.groupby(["cluster", "month"], as_index=False)["relative"].mean().assign(cluster=lambda d: "Cluster " + d["cluster"].astype(str))
-ui.chart(charts.line(mean, "month", "relative", "Month", "Crime relative to the area's own average", color="cluster"), "Average monthly series of each trajectory group")
+ui.chart(charts.line(mean, "month", "relative", "Month", "Crime relative to the area's own average", color="cluster"), "Average monthly series of each trajectory group",
+         f"Same seasons, different direction: crime changed by **{clusters['growth_pct'].max():+.0f}%** in one group and by **{clusters['growth_pct'].min():+.0f}%** in the other.")
 compare()
 left, right = st.columns(2)
 movers = areas[areas["total"] >= areas["total"].median()].sort_values("change_pct")
 with left:
     st.subheader("Growing and shrinking")
-    ui.chart(charts.change_bars(pd.concat([movers.head(7), movers.tail(7)]).drop_duplicates("name"), "name", "change_pct", "Change from 2021 to 2025 (%)"), "Areas with the strongest growth and decline")
+    ui.chart(charts.change_bars(pd.concat([movers.head(7), movers.tail(7)]).drop_duplicates("name"), "name", "change_pct", "Change from 2021 to 2025 (%)"), "Areas with the strongest growth and decline",
+             f"**{movers['name'].iloc[-1]}** grew most ({movers['change_pct'].iloc[-1]:+.0f}%), **{movers['name'].iloc[0]}** is at the other end ({movers['change_pct'].iloc[0]:+.0f}%).")
     st.caption("Only the busier half of the areas, because small areas jump by chance.")
 with right:
     st.subheader("The center of crime moved")

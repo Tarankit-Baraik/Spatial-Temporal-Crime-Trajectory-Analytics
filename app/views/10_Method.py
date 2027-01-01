@@ -32,6 +32,7 @@ st.html("<ol class='steps'>" + "".join(f"<li><strong>{a}</strong>{b}</li>" for a
 st.header("What the model can see")
 groups = pd.DataFrame([{"group": g, "features": len(f), "names": ", ".join(map(charts.feature_name, f))} for g, f in cfg["features"]["groups"].items()])
 ui.table(groups, hide_index=True)
+ui.note(f"**{groups.loc[groups['features'].idxmax(), 'group'].capitalize()}** is the largest group with {groups['features'].max()} of {groups['features'].sum()} features. Arrests are left out on purpose: they are recorded after the crime.")
 with st.expander("Feature names in the code and in this site"):
     ui.table(pd.DataFrame([(f, charts.feature_name(f), g) for g, fs in cfg["features"]["groups"].items() for f in fs], columns=["code", "site", "group"]), hide_index=True)
 left, right = st.columns(2)
@@ -44,6 +45,7 @@ with left:
 with right:
     st.subheader("Chain of custody")
     ui.table(pd.DataFrame([{"file": k, "retrieved": v["retrieved"], "MB": round(v["bytes"] / 1e6, 2), "SHA-256": v["sha256"]} for k, v in meta["snapshot"].items()]), hide_index=True)
+    ui.note("The same files with the same checksums lead to the same results, so anyone can reopen the case.")
     st.caption(f"Results built from code version {meta['git_commit']}.")
 
 st.header("The full file")

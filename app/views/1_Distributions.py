@@ -44,7 +44,13 @@ def one_feature() -> None:
         fig = charts.kde(df, col, by, name, log_y)
     else:
         fig = charts.box(df, col, by, name, kind == "Violin", log_y)
-    ui.chart(fig, f"{kind} of {name}")
+    if by:
+        middle = df.groupby(by)[col].median()
+        reading = f"Middle value of **{name}**: " + ", ".join(f"**{v:.3g}** for {g}" for g, v in middle.items()) + ". The closer these are, the less the clue tells on its own."
+    else:
+        low, high = df[col].quantile([0.25, 0.75])
+        reading = f"Half of the sampled days lie between **{low:.3g} and {high:.3g}**."
+    ui.chart(fig, f"{kind} of {name}", reading)
     if log_y and kind in ("Box", "Violin"):
         st.caption("Zero and negative values cannot appear on a log axis.")
     ui.table((df.groupby(by)[col] if by else df[col].to_frame()).describe().round(3))
@@ -56,7 +62,10 @@ def correlation() -> None:
     matrix = da.load("correlation.parquet").pivot(index="feature_a", columns="feature_b", values="spearman")
     picked = st.multiselect("Features", da.FEATURES, format_func=charts.feature_name, default=target.sort_values(key=abs, ascending=False).index[:12].tolist())
     cols = ["high_crime_day", "crime_count"] + picked
-    ui.chart(charts.heatmap(matrix.loc[cols, cols].rename(index=charts.feature_name, columns=charts.feature_name), "", "", "Spearman", diverging=True, height=650, text=".2f"), "Rank correlation between the chosen features")
+    m = matrix.loc[cols, cols].rename(index=charts.feature_name, columns=charts.feature_name)
+    (a, b), r = next(((p, v) for p, v in m.stack().sort_values(key=abs, ascending=False).items() if p[0] != p[1]))
+    ui.chart(charts.heatmap(m, "", "", "Spearman", diverging=True, height=650, text=".2f"), "Rank correlation between the chosen features",
+             f"The closest pair is **{a}** and **{b}** ({r:.2f}). Two clues that say the same thing count as one.")
 
 
 @st.fragment
@@ -64,7 +73,8 @@ def pair_plot() -> None:
     cols = st.multiselect("Features (2 to 5)", ["crime_count"] + da.FEATURES, max_selections=5, format_func=charts.feature_name,
                           default=["crime_count", "roll_28", "rel_roll_28", "avg_temp"])
     if len(cols) >= 2:
-        ui.chart(charts.pairs(df.sample(min(1500, len(df)), random_state=0), cols, "high_crime_day"), "Scatter plots of every pair of the chosen features")
+        ui.chart(charts.pairs(df.sample(min(1500, len(df)), random_state=0), cols, "high_crime_day"), "Scatter plots of every pair of the chosen features",
+                 "Look for a panel where the two colors split apart. A clean split would solve the case; overlap leaves doubt.")
     else:
         st.info("Pick at least two features.")
 

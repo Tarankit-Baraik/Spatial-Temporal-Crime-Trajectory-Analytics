@@ -17,6 +17,7 @@ c[0].metric("Raw crime rows", f"{audit['crime']['raw_rows']:,}")
 c[1].metric("Rows after cleaning", f"{audit['crime']['final_rows']:,}")
 c[2].metric("Dropped: no community area", f"{audit['crime']['invalid_community_area_dropped']:,}")
 c[3].metric("Area-days with zero crimes", f"{audit['zero_crime_area_days'] / audit['area_days']:.1%}")
+ui.note(f"Cleaning dropped **{gone / audit['crime']['raw_rows']:.3%}** of the reports. That is too little to change the story.")
 with st.expander("Full cleaning log"):
     st.json(audit)
 
@@ -27,7 +28,8 @@ missing = both.melt("column", ["missing_pct_raw", "missing_pct_clean"], "stage",
 missing["stage"], missing["share"] = missing["stage"].str.removeprefix("missing_pct_"), 100 * missing["share"]
 missing = missing[missing.groupby("column")["share"].transform("max") > 0]
 if len(missing):
-    ui.chart(charts.bar(missing, "column", "share", "", "Missing (%)", color="stage", barmode="group"), "Missing values per column before and after cleaning")
+    ui.chart(charts.bar(missing, "column", "share", "", "Missing (%)", color="stage", barmode="group"), "Missing values per column before and after cleaning",
+             f"Even the emptiest column, **{missing.loc[missing['share'].idxmax(), 'column']}**, lacks only {missing['share'].max():.1f}% of its values.")
 ui.table(both, hide_index=True)
 st.caption("Rows without coordinates are kept: the model needs only the community area, which they have.")
 
@@ -41,11 +43,13 @@ ui.table(out.sort_values("days_above", ascending=False), hide_index=True)
 
 st.header("Drift between training and test years")
 rate = pd.DataFrame({"year": list(q["target_rate_by_year"]), "rate": [100 * v for v in q["target_rate_by_year"].values()]})
-ui.chart(charts.bar(rate, "year", "rate", "Year", "High-crime days (%)", text_auto=".1f"), "Share of high-crime days per year")
+ui.chart(charts.bar(rate, "year", "rate", "Year", "High-crime days (%)", text_auto=".1f"), "Share of high-crime days per year",
+         f"Busy days went from **{rate['rate'].iloc[0]:.0f}%** in {rate['year'].iloc[0]} to **{rate['rate'].max():.0f}%** in {rate.loc[rate['rate'].idxmax(), 'year']}. On average the test years have **{rate['rate'].tail(2).mean():.0f}%**, the years before {rate['rate'].head(3).mean():.0f}%.")
 st.write("The threshold comes from 2021 and 2022, so the share of high-crime days moves as crime levels move. "
          "This is why every model is recalibrated and why 2024 and 2025 are also reported separately.")
 drift = da.load("drift.parquet")
-ui.chart(charts.importance(drift.nlargest(15, "psi"), "psi", "Population stability index"), "The 15 features that moved most between training and test years")
+ui.chart(charts.importance(drift.nlargest(15, "psi"), "psi", "Population stability index"), "The 15 features that moved most between training and test years",
+         f"Moved most: **{charts.feature_name(drift.loc[drift['psi'].idxmax(), 'feature'])}** ({drift['psi'].max():.2f}). {(drift['psi'] > 0.25).sum()} of {len(drift)} features shifted a lot, {drift['psi'].between(0.1, 0.25).sum()} moderately.")
 st.caption("Rule of thumb: below 0.1 is stable, 0.1 to 0.25 is a moderate shift, above 0.25 is a large shift.")
 with st.expander("Drift of every feature"):
     ui.table(drift.assign(feature=drift["feature"].astype(str).map(charts.feature_name)).round(4), hide_index=True)
@@ -57,6 +61,7 @@ def per_split() -> None:
     summary = da.load("split_summary.parquet")
     feature = st.selectbox("Feature", summary["feature"].unique(), format_func=charts.feature_name)
     ui.table(summary[summary["feature"] == feature].drop(columns="feature").round(3), hide_index=True)
+    ui.note("Compare the mean of the training rows with the test rows. A clear jump means the model is asked about days unlike those it learned from.")
 
 
 per_split()

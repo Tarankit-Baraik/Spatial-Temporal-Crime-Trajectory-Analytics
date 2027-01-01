@@ -2,9 +2,10 @@
 The pages are in app/views: Streamlit serves a folder named "pages" by itself, without this file and its theme."""
 import streamlit as st
 
+import data_access as da
 import ui
 
-st.set_page_config(page_title=ui.SITE, page_icon=str(ui.ASSETS / "logo.svg"), layout="wide")
+st.set_page_config(page_title=ui.SITE, page_icon=str(ui.ASSETS / "logo.svg"), layout="wide", initial_sidebar_state=212)
 st.html(ui.ASSETS / "style.css")
 st.logo(str(ui.ASSETS / "logo.svg"), size="large")
 
@@ -27,6 +28,10 @@ MENU = {
     "Close the case": [page("10_Method", "Method and limits", "gavel", url_path="Method")],
 }
 here = st.navigation(MENU, expanded=True)
+ui.fetch_early()
+da.warm_up()
 st.session_state["pages"] = {p.title: p for section in MENU.values() for p in section}
-st.session_state["here"] = here
+if st.session_state.get("here") != here.title:
+    st.session_state["drawn"] = set()
+st.session_state["here"] = here.title
 here.run()

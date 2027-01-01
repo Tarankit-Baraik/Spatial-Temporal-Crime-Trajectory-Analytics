@@ -31,7 +31,8 @@ curve = pd.DataFrame(w["curve"])
 long = curve.melt(["temp_from", "days"], ["all", "violent", "property", "drug", "other"], "crime", "index")
 long["temperature"] = long["temp_from"].astype(int)
 ui.chart(charts.line(long, "temperature", "index", f"Average temperature of the day (°F, in steps of {step})", "100 = the category's average day", color="crime", markers=True, hover_data=["days"]),
-         "Crime per category by temperature of the day")
+         "Crime per category by temperature of the day",
+         f"On the coldest days the city reports **{100 - curve['all'].min():.0f}% less** than on an average day, in the warm steps up to **{curve['all'].max() - 100:.0f}% more**.")
 st.caption("The rise stops near 70 °F: hotter days bring no further increase. Drug cases do not follow the temperature. Here 'other' includes fraud. The coldest step rests on few days.")
 
 st.header("Is it the weather or the season?")
@@ -57,7 +58,8 @@ MEASURES = {"avg_temp": "Temperature", "temp_range": "Temperature range", "PRCP"
 corr = frame("correlation").assign(measure=lambda d: d["measure"].map(MEASURES))
 with left:
     st.subheader("By weather measure")
-    ui.chart(charts.bar(corr, "measure", "spearman", "", "Spearman correlation with citywide crime", color="view", barmode="group"), "Correlation of each weather measure with crime")
+    ui.chart(charts.bar(corr, "measure", "spearman", "", "Spearman correlation with citywide crime", color="view", barmode="group"), "Correlation of each weather measure with crime",
+             "**Temperature** is the strongest lead. It drops from {:.2f} to {:.2f} once the season is taken out.".format(*corr[corr["measure"] == "Temperature"].set_index("view")["spearman"][list(VIEWS.values())]))
 with right:
     st.subheader("By season and category")
     season = pd.DataFrame(w["by_season"]).pivot(index="season", columns="category", values="spearman")
@@ -69,7 +71,8 @@ st.header("Which areas react to heat")
 above = int((areas["ci_low"] > 0).sum())
 ui.finding(f"Crime rises with temperature in **{above} of {len(areas)}** areas with 95% confidence. Within a single area the plain correlation averages only "
            f"{areas['spearman'].mean():.2f}, against {corr[(corr['view'] == VIEWS['raw']) & (corr['measure'] == 'Temperature')]['spearman'].iloc[0]:.2f} for the whole city.")
-ui.chart(charts.choropleth(areas, da.load("community_areas.geojson"), "effect_pct", f"Change per +{step} °F (%)"), "Map of the temperature effect per community area")
+ui.chart(charts.choropleth(areas, da.load("community_areas.geojson"), "effect_pct", f"Change per +{step} °F (%)"), "Map of the temperature effect per community area",
+         "Heat moves **{name}** most among the areas with a clear effect ({effect_pct:+.1f}%).".format(**areas[areas["ci_low"] > 0].nlargest(1, "effect_pct").iloc[0]))
 ui.table(areas[["name", "effect_pct", "ci_low", "ci_high", "spearman", "total"]].sort_values("effect_pct", ascending=False).rename(
     columns={"effect_pct": f"change per +{step} °F (%)", "ci_low": "95% low", "ci_high": "95% high", "spearman": "correlation", "total": "crimes"}).round(2), hide_index=True)
 st.caption("All areas share the reading of one station at O'Hare. Small areas have wide intervals.")

@@ -70,6 +70,7 @@ c[0].metric("Crimes, 2021 to 2025", f"{total:,}")
 c[1].metric("ROC-AUC", f"{served['roc_auc']:.3f}", f"{served['roc_auc'] - old['roc_auc']:+.3f} vs original")
 c[2].metric("PR-AUC", f"{served['pr_auc']:.3f}", f"{served['pr_auc'] - old['pr_auc']:+.3f} vs original")
 c[3].metric("PR-AUC, no-ML formula", f"{formula['pr_auc']:.3f}")
+ui.note(f"How to read the scores: a guess would reach 0.50 in ROC-AUC and **{served['positive_rate']:.2f}** in PR-AUC. Higher is better, and 1 would be a perfect witness.")
 st.write(f"Served model: **{charts.MODEL_LABELS[serving['model']]}**, predicting {horizon} days ahead. "
          "The formula uses only each area's 28-day average, so it shows what machine learning adds.")
 
