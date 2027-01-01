@@ -2,6 +2,7 @@
 import os
 
 os.environ["CRIME_CONFIG_OVERLAY"] = "config.fast.yaml"     # before anything imports src.config
+os.environ["CASE_VERSION"] = "fixed"     # Home.py must not drop the modules that tests patch
 
 import numpy as np
 import pandas as pd

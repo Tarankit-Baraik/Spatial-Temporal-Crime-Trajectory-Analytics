@@ -1,9 +1,26 @@
 """Entry point: streamlit run app/Home.py. Sets up the theme and the menu, then runs the chosen page.
 The pages are in app/views: Streamlit serves a folder named "pages" by itself, without this file and its theme."""
+import os
+import sys
+from pathlib import Path
+
 import streamlit as st
 
-import data_access as da
-import ui
+# The host pulls new code into the running server, where old helper modules and cached results would meet the new pages.
+# CASE_VERSION=fixed turns this off. The tests need it, because they patch modules.
+ROOT = Path(__file__).resolve().parents[1]
+CODE = (str(ROOT / "app"), str(ROOT / "src"))
+version = str(max(f.stat().st_mtime for folder in ("app", "src", "artifacts") for f in (ROOT / folder).rglob("*.*") if "__pycache__" not in f.parts))
+if os.environ.get("CASE_VERSION") not in (version, "fixed"):
+    os.environ["CASE_VERSION"] = version
+    for name, module in list(sys.modules.items()):
+        if name != "__main__" and (getattr(module, "__file__", None) or "").startswith(CODE):
+            del sys.modules[name]
+    st.cache_data.clear()
+    st.cache_resource.clear()
+
+import data_access as da  # noqa: E402
+import ui  # noqa: E402
 
 st.set_page_config(page_title=ui.SITE, page_icon=str(ui.ASSETS / "logo.svg"), layout="wide", initial_sidebar_state=212)
 st.html(ui.ASSETS / "style.css")
