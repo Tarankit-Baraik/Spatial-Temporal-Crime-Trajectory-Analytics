@@ -1,5 +1,8 @@
 """End to end on synthetic data: pipeline, artifact contract, inference parity, every app page."""
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -143,6 +146,22 @@ def test_what_if_reacts_and_rejects_impossible_weather(built):
     next(n for n in at.number_input if n.label.startswith("Low")).set_value(90.0)
     at.button[0].click().run()
     assert not at.exception and "daily low" in at.error[0].value
+
+
+def test_an_update_of_the_running_server_replaces_old_modules(built):
+    """The host swaps the files under a running process. The old `ui` in memory once broke every page."""
+    code = """
+import sys, types
+from streamlit.testing.v1 import AppTest
+old = sys.modules["ui"] = types.ModuleType("ui")
+old.__file__ = sys.argv[1]
+at = AppTest.from_file(sys.argv[2], default_timeout=60).run()
+assert not at.exception, at.exception[0].message
+assert sys.modules["ui"] is not old
+"""
+    done = subprocess.run([sys.executable, "-c", code, str(ROOT / "app" / "ui.py"), str(ROOT / "app" / "Home.py")],
+                          cwd=ROOT, env={**os.environ, "CASE_VERSION": "older"}, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-800:]
 
 
 def test_every_card_on_the_board_opens_a_page(built, monkeypatch):
