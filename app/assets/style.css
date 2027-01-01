@@ -6,6 +6,8 @@ html { -webkit-font-smoothing: antialiased; }
 [data-testid="stMain"] { background: url(app/static/lamp.webp) right -46px top -34px / 400px no-repeat local, radial-gradient(560px 380px at calc(100% - 180px) 130px, rgba(255, 186, 112, .2), transparent 72%) no-repeat local; }
 [data-testid="stMain"]:has(.st-key-hero) { background: none; }
 [data-testid="stHeader"] { background: transparent; }
+/* The toolbar sits on the lamp */
+:is([data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stStatusWidget"]) { background: rgba(17, 15, 14, .8); border-radius: 2px; }
 [data-testid="stMainBlockContainer"] { max-width: 1240px; padding: 3.4rem 2.5rem 5rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 76ch; text-wrap-style: pretty; }
 [data-testid="stCaptionContainer"] { color: var(--soft); opacity: 1; }
