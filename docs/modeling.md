@@ -52,6 +52,7 @@ python -m src.cli run --stage benchmark         # one stage, repeatable
 | `benchmark` | Cross-validation, selection, test scores, served model | 375 s |
 | `ablation` | Adds and removes feature groups | 128 s |
 | `diagnose` | Error analysis, SHAP values, weather check | 23 s |
+| `insights` | Weather effects without the season, holidays, crime tables, model agreement and ageing | 11 s |
 | `finalize` | Version information and checks of all result files | under 1 s |
 
 Times are from one full run on an 8-core laptop. They grow when the machine is busy: one benchmark run took 1,718 s.
@@ -67,7 +68,7 @@ Settings are in `config.yaml`: dates, features, search spaces, gates, seeds. Two
 | CatBoost | 503 trees, learning rate 0.021, depth 4 |
 | LightGBM count model | 151 trees, learning rate 0.068, 9 leaves, 259 rows per leaf |
 
-The full search history is in `artifacts/tuning_trials.parquet` and on the app's benchmark page.
+The full search history is in `artifacts/tuning_trials.parquet` and on the site's "Model line-up" page.
 
 ## Validation scores at 8 days
 

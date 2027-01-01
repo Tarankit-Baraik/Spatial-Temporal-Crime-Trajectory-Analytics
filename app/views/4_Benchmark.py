@@ -22,7 +22,7 @@ def scores() -> None:
     split = st.selectbox("Period", splits + sorted(set(bench["split"]) - set(splits)), format_func=lambda s: SPLITS.get(s, f"Validation, {s}"))
     table = bench[bench["split"] == split].sort_values("pr_auc", ascending=False)
     ui.lineup([(label[m], float(v), m == picked["served"]) for m, v in zip(table["model"], table["pr_auc"])], "PR-AUC")
-    st.caption("Height is PR-AUC, from zero. The served model wears the cap.")
+    st.caption("Height is PR-AUC, from zero. The served model is outlined in amber.")
     ui.table(table.assign(model=table["model"].map(label))[["model", "pr_auc", "roc_auc", "f1", "mcc", "precision", "recall_pos", "recall_neg", "brier", "log_loss", "ece",
                         "lift_top10", "fit_seconds", "latency_ms"]].round(4), hide_index=True)
     st.caption("Click a column to sort. Scoring is the time for all areas and one day. Higher is better, except for Brier, "

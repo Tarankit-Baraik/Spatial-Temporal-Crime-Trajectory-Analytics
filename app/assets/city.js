@@ -1,5 +1,5 @@
 // The 77 community areas as blocks: height = crimes per day, color = level against the area's own average.
-const SIN = 0.56, COS = 0.83, STOPS = [[0.55, [79, 148, 245]], [1, [88, 102, 145]], [1.45, [240, 106, 70]]];
+const SIN = 0.56, COS = 0.83, STOPS = [[0.55, [94, 149, 228]], [1, [112, 103, 95]], [1.45, [226, 100, 62]]];
 const live = new WeakMap();
 
 function shade(level, light) {
@@ -66,7 +66,7 @@ export default function ({ data, parentElement, setTriggerValue }) {
       ctx.fillStyle = shade(level, 0.42); ctx.fill(left);
       ctx.fillStyle = shade(level, 0.6); ctx.fill(right);
       ctx.fillStyle = shade(level, on ? 1.25 : 0.95); ctx.fill(roof);
-      ctx.strokeStyle = on ? "#f6b91f" : "rgba(214,226,255,.34)"; ctx.lineWidth = on ? 2 : 0.8; ctx.stroke(roof);
+      ctx.strokeStyle = on ? "#ffcf8f" : "rgba(244,228,206,.3)"; ctx.lineWidth = on ? 2 : 0.8; ctx.stroke(roof);
       a.shape = [roof, left, right]; a.pin = [X(a.cx, a.cy), Y(a.cx, a.cy) - up];
     }
     const top = [...areas].sort((a, b) => b.now - a.now).slice(0, w > 620 ? 3 : 1);
@@ -79,14 +79,14 @@ export default function ({ data, parentElement, setTriggerValue }) {
       let ly = y - 56;
       while (placed.some((p) => Math.abs(p[1] - ly) < 28 && lx < p[0] + p[2] + 6 && p[0] < lx + tw + 6)) ly -= 30;
       ly = Math.max(ly, 8); placed.push([lx, ly, tw]);
-      ctx.strokeStyle = "#e2483d"; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "#c4382f"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, ly + 24); ctx.stroke();
-      ctx.fillStyle = "#e2483d"; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+      ctx.fillStyle = "#c4382f"; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
       tags.push([text, lx, ly, tw, on]);
     }
     for (const [text, lx, ly, tw, on] of tags) {                // after all strings, so that none crosses a name
-      ctx.fillStyle = on ? "#f6b91f" : "#ead9ae"; ctx.fillRect(lx, ly, tw, 24);
-      ctx.fillStyle = "#1b2036"; ctx.textBaseline = "middle"; ctx.fillText(text, lx + 8, ly + 12.5);
+      ctx.fillStyle = on ? "#e3a94c" : "#dcd5c8"; ctx.fillRect(lx, ly, tw, 24);
+      ctx.fillStyle = "#1f1a17"; ctx.textBaseline = "middle"; ctx.fillText(text, lx + 8, ly + 12.5);
     }
   }
 

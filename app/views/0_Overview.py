@@ -14,11 +14,17 @@ test = bench[(bench["horizon"] == horizon) & (bench["split"] == "test")].set_ind
 served, old, formula = (test.loc[m] for m in (serving["model"], "legacy_rf", "poisson_window"))
 total = sum(y["incidents"] for y in kpis["yearly_totals"])
 
+heat = next(r for r in weather["temperature"] if r["view"] == "adjusted" and r["category"] == "all")
 with st.container(key="hero"):
-    ui.mascot()
     st.title("Can you see a busy day coming?", anchor=False)
     st.markdown(f"{total:,} reported crimes, {len(areas)} Chicago community areas, five years of weather. This is the case file: "
                 f"what drives a busy day, how well {len(test)} models predict one, and where they get it wrong.")
+    if st.button("Open the evidence", type="primary"):
+        ui.go_to("Data quality")
+    if st.button("Question the model"):
+        ui.go_to("What if")
+    ui.clues([("The suspect: warm weather", f"{heat['effect_pct']:+.1f}%", f"crime for every {weather['temp_step_f']} °F warmer, comparing days of the same month.", "Involved, not alone", False),
+              ("The witness: the model", f"{served['roc_auc']:.0%}", "of the time it ranks a busy day above a normal one. A coin toss gets 50%.", "Helpful, not reliable", False)])
 chosen = ui.city(ui.city_data(areas, monthly, da.load("weather.parquet"), da.load("community_areas.geojson"), "2023-07"))
 if chosen:
     st.session_state["area"] = chosen
@@ -28,7 +34,6 @@ st.caption("Each block is a community area. Height shows reported crimes per day
 
 st.header("The evidence board")
 st.write("Every card opens the page behind it.")
-heat = next(r for r in weather["temperature"] if r["view"] == "adjusted" and r["category"] == "all")
 busy = [d for d in weather["extreme_days"] if d["kind"] == "busy"]
 firsts = sum(d["first_of_month"] for d in busy)
 fastest = max((t for t in kpis["offence_types"][:10] if t["change_pct"] is not None), key=lambda t: t["change_pct"])
@@ -43,15 +48,15 @@ opened = ui.board(
     [dict(page="Crime patterns", figure=f"{firsts} of {len(busy)}", text="record days fall on the 1st of a month. Probably a recording habit.", link="See crime patterns",
           tone="photo", x=3, y=4, r=-3, sketch=["line", trend]),
      dict(page="Weather", figure=f"{heat['effect_pct']:+.1f}%", text=f"crime for every {weather['temp_step_f']} °F warmer, within the same month.", link="See the weather",
-          tone="note", x=28, y=2, r=2, sketch=["bars", [c["all"] for c in weather["curve"]]]),
+          tone="note", x=27, y=2, r=2, sketch=["bars", [c["all"] for c in weather["curve"]]]),
      dict(page="Crime patterns", figure=f"{fastest['change_pct']:+.0f}%", text=f"{fastest['primary_type'].lower()} reports from 2021 to 2025, the fastest riser among common offences.", link="See offence types",
-          tone="", x=54, y=3, r=-2, sketch=None),
+          tone="", x=51, y=3, r=-2, sketch=None),
      dict(page="Map and areas", figure=f"{grown['change_pct']:+.0f}%", text=f"in {grown['name']}, the fastest growth among the busiest areas.", link="Open the map",
-          tone="photo", x=78, y=6, r=3, sketch=["line", grown_series]),
+          tone="photo", x=76, y=6, r=3, sketch=["line", grown_series]),
      dict(page="Model line-up", figure=f"{old['pr_auc']:.3f} to {served['pr_auc']:.3f}", text="PR-AUC, from the original model to the new one.", link="See the line-up",
-          tone="blue", x=3, y=52, r=2, sketch=["bars", sorted(test["pr_auc"])]),
+          tone="mint", x=3, y=52, r=2, sketch=["bars", sorted(test["pr_auc"])]),
      dict(page="Wrong calls", figure=f"{1 - served['precision']:.0%}", text="of flagged days turn out normal. Do not act on a single day.", link="See wrong calls",
-          tone="note", x=78, y=53, r=-3, sketch=None),
+          tone="note", x=76, y=53, r=-3, sketch=None),
      dict(page="Explanations", figure=f"{shap['history'] / shap.sum():.0%}", text="of the model's reasoning rests on an area's own recent crime.", link="See explanations",
           tone="", x=27, y=66, r=-2, sketch=["bars", shap.tolist()]),
      dict(page="What if", figure="Your turn", text=f"Pick an area and a day. Without the day's weather the model loses only {abs(check['delta']):.3f} PR-AUC.", link="Question the model",

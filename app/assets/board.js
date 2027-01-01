@@ -55,7 +55,7 @@ export default function ({ data, parentElement, setTriggerValue }) {
     const [cx, cy] = pin(core);
     for (const { el, line } of cards) {
       const [x, y] = pin(el, parseFloat(getComputedStyle(el).rotate) || 0);
-      line.setAttribute("d", `M${cx} ${cy}Q${(cx + x) / 2} ${(cy + y) / 2 + Math.hypot(x - cx, y - cy) * 0.07} ${x} ${y}`);
+      line.setAttribute("d", `M${cx} ${cy}Q${(cx + x) / 2} ${(cy + y) / 2 + Math.hypot(x - cx, y - cy) * 0.02} ${x} ${y}`);
     }
   }
   const watch = new ResizeObserver(tie); watch.observe(board); document.fonts?.ready.then(tie);

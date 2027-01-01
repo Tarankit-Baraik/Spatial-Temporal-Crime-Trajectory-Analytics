@@ -1,6 +1,5 @@
-"""Look and layout shared by all pages: theme, page header, notes, tape, stamps and the two custom components.
-Paper = a finding, police tape = a limit, a stamp = a verdict. Styling is in app/assets/."""
-import base64
+"""Look and layout shared by all pages: page title, notes, notices, stamps and the two custom components.
+Paper = a finding, a red notice = a limit, a stamp = a verdict. Styling is in app/assets/."""
 import html
 import zlib
 from pathlib import Path
@@ -43,9 +42,9 @@ def go_to(page: str) -> None:
 
 
 def header(name: str, headline: str, intro: str, note: str | None = None) -> None:
-    """A manila folder: the page name on its tab, the conclusion as the headline."""
-    with st.container(key="folder"):
-        st.html(f'<span class="tab">{html.escape(name)}</span>')
+    """The page name, then the conclusion as the headline."""
+    with st.container(key="title"):
+        st.html(f'<span class="name">{html.escape(name)}</span>')
         st.title(headline, anchor=False)
         st.markdown(intro)
         if note:
@@ -86,9 +85,11 @@ def table(data, **kw) -> None:
     st.dataframe(df, column_config={c: TERMS.get(c, c[:1].upper() + c[1:].replace("_", " ")) for c in names}, placeholder="", **kw)
 
 
-def mascot() -> None:
-    """The logo as an image, because st.html removes SVG."""
-    st.html(f'<img class="mascot" alt="" src="data:image/svg+xml;base64,{base64.b64encode(_read("logo.svg").encode()).decode()}">')
+def clues(cards: list[tuple[str, str, str, str, bool]]) -> None:
+    """Dark cards pinned to the opening scene: title, figure, text, stamp, and whether the stamp is good news."""
+    st.html('<div class="clues">' + "".join(
+        f'<article class="clue"><h3>{html.escape(title)}</h3><strong>{html.escape(figure)}</strong><p>{html.escape(text)}</p>'
+        f'<span class="stamp {"good" if good else "bad"}">{html.escape(verdict)}</span></article>' for title, figure, text, verdict, good in cards) + "</div>")
 
 
 def meter(value: float, cutoff: float, label: str) -> None:
@@ -123,11 +124,9 @@ def lineup(rows: list[tuple[str, float, bool]], unit: str) -> None:
     people = ""
     for i, (name, v, served) in enumerate(rows):
         x, head = 58 + width * (i + 0.5) - 8, y(v)
-        cap = (f'<path class="cap" d="M{x - 21} {head + 9}q-5-9 3-12q9-1 18-7q9 6 18 7q8 3 3 12z"/><path class="brim" d="M{x - 19} {head + 9}h38q-3 7-19 7t-19-7z"/>'
-               f'<circle class="badge" cx="{x}" cy="{head + 1}" r="4"/>') if served else ""
         people += (f'<g class="{"served" if served else "suspect"}"><title>{html.escape(name)}: {v:.3f} {unit}</title>'
-                   f'<path d="M{x - 31} {floor}V{head + 62}q0-19 19-19h24q19 0 19 19V{floor}z"/><circle cx="{x}" cy="{head + 20}" r="20"/>{cap}'
-                   f'<rect x="{x - 27}" y="{head + 70}" width="54" height="25" rx="1"/><text x="{x}" y="{head + 88}" text-anchor="middle">{v:.3f}</text></g>')
+                   f'<path class="who" d="M{x} {head}c11 0 16 8 15.500 19c-.5 9-3.500 15-8 19v7c2 5 8 7 15 9c9 3 13 9 14 19l2 {floor - head - 73:.1f}h-77l2-{floor - head - 73:.1f}c1-10 5-16 14-19c7-2 13-4 15-9v-7c-4.500-4-7.500-10-8-19c-.5-11 4.500-19 15.500-19z"/>'
+                   f'<rect x="{x - 27}" y="{head + 78}" width="54" height="25"/><text x="{x}" y="{head + 96}" text-anchor="middle">{v:.3f}</text></g>')
     names = "".join(f"<li{' class=served' if s else ''}>{html.escape(n)}</li>" for n, _, s in rows)
     label = ", ".join(f"{n} {v:.3f}" for n, v, _ in rows)
     _DRAWING(data=f'<div class="lineup" tabindex="0" role="group" aria-label="Model line-up by {unit}"><div style="min-width:{total * 0.92:.0f}px">'

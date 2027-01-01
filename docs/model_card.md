@@ -48,7 +48,7 @@ At the chosen cutoff: precision 0.37, recall 0.70, and 45% of normal days are fl
 | 2024 | 0.67 | 0.53 | 0.24 |
 | 2025 | 0.67 | 0.38 | 0.37 |
 
-Results for all 77 areas are on the app's error page. No demographic data was used, so fairness between groups of people was **not** tested.
+Results for all 77 areas are on the site's "Wrong calls" page. No demographic data was used, so fairness between groups of people was **not** tested.
 
 ## Inputs
 
@@ -56,8 +56,8 @@ Published crime counts of the area and its neighbors, the calendar, weather of t
 
 ## Known weaknesses
 
-- It overestimates when crime falls, as in 2025.
-- One cutoff for all areas flags some areas almost every day and others almost never.
+- Its probabilities were too high in all eight quarters of the test years, by 4 points on average. Its ranking stayed stable (ROC-AUC 0.65 to 0.67 per quarter).
+- One cutoff for all areas flags some areas almost every day and others almost never. One cutoff per area is fairer but lowers F1 from 0.487 to 0.468.
 - It uses the weather of the predicted day. With only the seasonal average, PR-AUC falls from 0.455 to 0.447.
 
 More: [`limitations.md`](limitations.md).

@@ -1,4 +1,5 @@
 """End to end on synthetic data: pipeline, artifact contract, inference parity, every app page."""
+import re
 from pathlib import Path
 
 import numpy as np
@@ -169,3 +170,11 @@ def test_year_labels_are_names_not_numbers():
     years = pd.DataFrame({"year": ["2021", "2022"], "rate": [1.0, 2.0]})
     assert charts.bar(years, "year", "rate", "", "").layout.xaxis.type == "category"
     assert charts.line(years, "year", "rate", "", "").layout.xaxis.type == "category"
+
+
+def test_every_texture_in_the_styles_exists():
+    """A wrong path would only show as a missing background."""
+    css = "".join(p.read_text(encoding="utf8") for p in (ROOT / "app" / "assets").glob("*.css"))
+    used = set(re.findall(r"url\(app/static/([\w.]+)\)", css))
+    assert used == {p.name for p in (ROOT / "app" / "static").iterdir()}
+    assert "enableStaticServing = true" in (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf8")

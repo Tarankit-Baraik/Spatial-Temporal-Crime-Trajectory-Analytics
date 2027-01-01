@@ -19,24 +19,24 @@ FEATURE_LABELS = {
     "is_heavy_snow": "heavy snow", "is_extreme_heat": "extreme heat", "is_extreme_cold": "extreme cold", "neighbor_roll_7": "neighbors' 7-day average", "neighbor_roll_28": "neighbors' 28-day average",
     "neighbor_trend": "neighbors' trend", "city_trend_7_90": "city, 7-day vs 90-day level", "city_trend_28_90": "city, 28-day vs 90-day level", "violent_share": "violent share",
     "property_share": "property share", "drug_share": "drug share", "area_rate": "area's share of busy days", "area_mean": "area's usual level", "area_dispersion": "area's volatility"}
-GRAY = "#8b96b3"
-GRID, TEXT = "#2c3d6b", "#dbe3f5"
+GRAY = "#9a9187"
+GRID, TEXT = "#35302c", "#ddd6cb"
 # Validated for color blindness on the panel color, in this order.
-CATEGORY = ["#4f94f5", "#e8742c", "#12b48f", "#c98f00", "#df6da0", "#2f9e44", "#9378ec", "#e5534d"]
-# One fixed color per model, so filtering never repaints the others. Gold is the served model.
-MODEL_COLORS = {"lightgbm_count": "#c98f00", "legacy_rf": "#4f94f5", "poisson_window": "#df6da0", "logistic": "#12b48f", "catboost": "#9378ec",
-                "xgboost": "#2f9e44", "gru": "#e5534d", "lightgbm": "#e8742c", "prevalence": GRAY}
-CRIME_COLORS = {"all": "#eef1f8", "violent": "#e8742c", "property": "#4f94f5", "fraud": "#c98f00", "drug": "#12b48f", "other": "#9378ec"}
-SEQUENTIAL = ["#223766", "#2f5ab0", "#4f94f5", "#9cc4ff", "#eaf2ff"]
-DIVERGING = [[0, "#4f94f5"], [0.5, "#3a4568"], [1, "#f0694f"]]
+CATEGORY = ["#db7d48", "#5e95e4", "#46b091", "#c1923b", "#d4779f", "#479a52", "#927edc", "#d7625a"]
+# One fixed color per model, so filtering never repaints the others. Copper is the served model.
+MODEL_COLORS = {"lightgbm_count": "#db7d48", "legacy_rf": "#5e95e4", "poisson_window": "#d4779f", "logistic": "#46b091", "catboost": "#927edc",
+                "xgboost": "#479a52", "gru": "#d7625a", "lightgbm": "#c1923b", "prevalence": GRAY}
+CRIME_COLORS = {"all": "#ece7df", "violent": "#db7d48", "property": "#5e95e4", "fraud": "#c1923b", "drug": "#46b091", "other": "#927edc"}
+SEQUENTIAL = ["#3b2a20", "#7d4b2c", "#c77a45", "#e9b48b", "#fcefe3"]
+DIVERGING = [[0, "#5e95e4"], [0.5, "#4a4541"], [1, "#e0603f"]]
 # Darker versions for cells with a white number in them.
-DARK_SEQUENTIAL = ["#1f3160", "#2a4788", "#2f5ab0", "#3a6bcb"]
-DARK_DIVERGING = [[0, "#3a6bcb"], [0.5, "#33406a"], [1, "#c8432b"]]
-LISA_COLORS = {"high-high": "#e5534d", "low-low": "#4f94f5", "high-low": "#c98f00", "low-high": "#9378ec", "not significant": "#3a4568"}
+DARK_SEQUENTIAL = ["#2b211b", "#4d3323", "#74462a", "#9a5a30"]
+DARK_DIVERGING = [[0, "#3f6fb5"], [0.5, "#3d3935"], [1, "#b5432c"]]
+LISA_COLORS = {"high-high": "#d7625a", "low-low": "#5e95e4", "high-low": "#c1923b", "low-high": "#927edc", "not significant": "#4a4541"}
 # One fixed color per feature group, in every chart.
 GROUP_COLORS = dict(zip(["history", "relative", "calendar", "weather", "spatial", "mix", "encoding"], CATEGORY))
 # Time-of-day and weather charts compare these two everywhere.
-VIEW_COLORS = {"Season ignored": "#4f94f5", "Same month compared": "#c98f00"}
+VIEW_COLORS = {"Season ignored": "#5e95e4", "Same month compared": "#db7d48"}
 FIXED = {"group": GROUP_COLORS, "crime": CRIME_COLORS, "view": VIEW_COLORS}
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -55,7 +55,7 @@ def _layout(fig: go.Figure, x: str | None = None, y: str | None = None, height: 
     top = 40 if named < 2 else 62 if named < 4 else 84      # four names take two rows on a phone, and the toolbar sits above them
     fig.update_layout(height=height, margin=dict(l=18, r=22, t=top, b=18), dragmode=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       font=dict(color=TEXT, size=13), legend=dict(title_text="", orientation="h", x=0, y=1.02, yanchor="bottom", font_color=TEXT),
-                      hoverlabel=dict(bgcolor="#ead9ae", bordercolor="#1b2036", font=dict(color="#1b2036", size=14)), **kw)
+                      hoverlabel=dict(bgcolor="#dcd5c8", bordercolor="#1f1a17", font=dict(color="#1f1a17", size=14)), **kw)
     fig.update_xaxes(gridcolor=GRID, zerolinecolor=GRID, title_font_color=TEXT, tickfont_color=TEXT, automargin=True)
     fig.update_yaxes(gridcolor=GRID, zerolinecolor=GRID, title_font_color=TEXT, tickfont_color=TEXT, automargin=True)
     if x is not None:
@@ -82,7 +82,7 @@ def line(df: pd.DataFrame, x: str, y: str | list[str], xlabel: str, ylabel: str,
 def bar(df: pd.DataFrame, x: str, y: str, xlabel: str, ylabel: str, color: str | None = None, height: int = 420, **kw) -> go.Figure:
     fig = px.bar(df, x=x, y=y, color=color, color_discrete_sequence=CATEGORY,
                  color_discrete_map=FIXED.get(color), **kw)
-    fig.update_traces(textfont_color="#0f1a36")
+    fig.update_traces(textfont_color="#1f1a17")
     return _layout(_names_on_x(fig, df[x]), xlabel, ylabel, height)
 
 
@@ -150,7 +150,7 @@ def choropleth(areas: pd.DataFrame, geojson: dict, col: str, label: str, colors:
     fig = px.choropleth(df, geojson=geojson, locations="community_area", color=col, hover_name="name", labels={col: label}, **kw)
     fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator", bgcolor="rgba(0,0,0,0)")
     fig.update_coloraxes(colorbar=dict(title_text="", thickness=12, len=0.6, orientation="h", y=0, yanchor="top"))
-    fig.update_traces(marker_line_color="#0f1a36", marker_line_width=1)
+    fig.update_traces(marker_line_color="#1c1b1a", marker_line_width=1)
     return _layout(fig, height=560)
 
 
@@ -220,7 +220,7 @@ def intervals(df: pd.DataFrame, y: str, xlabel: str, by: str | None = None) -> g
 def change_bars(df: pd.DataFrame, y: str, x: str, xlabel: str) -> go.Figure:
     """Growth and decline around zero."""
     d = df.sort_values(x)
-    fig = go.Figure(go.Bar(x=d[x], y=d[y], orientation="h", marker_color=np.where(d[x] > 0, "#f0694f", "#4f94f5"),
+    fig = go.Figure(go.Bar(x=d[x], y=d[y], orientation="h", marker_color=np.where(d[x] > 0, "#e0603f", "#5e95e4"),
                            text=[f"{round(v) + 0.0:+.0f}%" for v in d[x]], textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{x:+.1f}%<extra></extra>"))
     low, high = min(d[x].min(), 0), max(d[x].max(), 0)
     room = 0.33 * (high - low)      # for the labels next to the bars
@@ -349,7 +349,7 @@ def contribution_waterfall(parts: pd.DataFrame, base: float, unit: str, top: int
     fig = go.Figure(go.Waterfall(
         orientation="h", y=names, x=values,
         measure=["absolute", *["relative"] * (len(head) + 1), "total"],
-        increasing_marker_color="#f0694f", decreasing_marker_color="#4f94f5", totals_marker_color=GRAY))
+        increasing_marker_color="#e0603f", decreasing_marker_color="#5e95e4", totals_marker_color=GRAY))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(range=_cut(values))
     return _layout(fig, unit.capitalize(), "", height=130 + 28 * len(names))

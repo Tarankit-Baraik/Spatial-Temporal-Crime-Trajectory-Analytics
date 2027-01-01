@@ -119,8 +119,11 @@ The app reads only these files and `models/served_model.joblib`. The required co
 | `tuning.json`, `tuning_trials.parquet`, `ablation.parquet` | Search history, parameter importance, ablation |
 | `threshold_counts`, `segments`, `month_weekday`, `residual_*`, `daily_forecast`, `intervals.json` | Error analysis |
 | `shap_global`, `shap_sample`, `shap_rows` | Explanations of the served model |
+| `weather_effects.json`, `weather_areas` | Effect of weather on crime with and without the season, per area, extreme days, holidays |
+| `ageing`, `model_checks.json` | Scores per quarter, agreement and average of the models, one cutoff per area |
 | `weather_check.json` | Test scores with recorded weather and with the seasonal average |
-| `kpis.json`, `data_quality.json`, `drift`, `split_summary`, `feature_sample`, `correlation`, `projection`, `pca.json` | Exploration |
+| `kpis.json` | One table per query in `sql/`: trend, offences, outcomes, places, hours, months, area profiles, center of crime |
+| `data_quality.json`, `drift`, `split_summary`, `feature_sample`, `correlation`, `projection`, `pca.json` | Exploration |
 | `areas`, `area_monthly`, `spatial.json`, `community_areas.geojson` | Spatial analysis |
 | `history`, `weather`, `adjacency.json` | Inputs for the what-if page |
 

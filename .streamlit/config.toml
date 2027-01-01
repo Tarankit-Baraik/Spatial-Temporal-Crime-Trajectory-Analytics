@@ -1,26 +1,30 @@
-# One dark theme: a navy desk, manila paper, a gold badge and red string. Details are in app/assets/style.css.
+# One dark theme: a charcoal wall, gray paper, copper and brick red. Details are in app/assets/style.css.
 [client]
 toolbarMode = "viewer"
 
+[server]
+enableStaticServing = true      # app/static holds the textures
+
 [theme]
 base = "dark"
-primaryColor = "#f6b91f"
-backgroundColor = "#0f1a36"
-secondaryBackgroundColor = "#172448"
-textColor = "#eef1f8"
-linkColor = "#9cc4ff"
-borderColor = "#33457a"
-baseRadius = "4px"
+primaryColor = "#d08b5e"
+backgroundColor = "#151312"
+secondaryBackgroundColor = "#1c1b1a"
+textColor = "#ece7df"
+linkColor = "#eab184"
+codeTextColor = "#eab184"
+borderColor = "#3d3732"
+baseRadius = "2px"
 showWidgetBorder = true
 font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
 headingFont = "'Special Elite':https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
 headingFontWeights = 400
 headingFontSizes = ["2.6rem", "1.75rem", "1.3rem"]
 metricValueFontSize = "1.9rem"
-dataframeHeaderBackgroundColor = "#21315c"
-chartCategoricalColors = ["#4f94f5", "#e8742c", "#12b48f", "#c98f00", "#df6da0", "#2f9e44", "#9378ec", "#e5534d"]
-chartSequentialColors = ["#223766", "#2a4788", "#2f5ab0", "#3b75d4", "#4f94f5", "#74acf8", "#9cc4ff", "#bfd9ff", "#dbe9ff", "#f0f6ff"]
+dataframeHeaderBackgroundColor = "#2a2725"
+chartCategoricalColors = ["#db7d48", "#5e95e4", "#46b091", "#c1923b", "#d4779f", "#479a52", "#927edc", "#d7625a"]
+chartSequentialColors = ["#33251c", "#4d3323", "#74462a", "#9a5a30", "#c77a45", "#d99a6c", "#e6b692", "#f0cfb4", "#f7e3d3", "#fdf4ec"]
 
 [theme.sidebar]
-backgroundColor = "#0b1328"
-secondaryBackgroundColor = "#21315c"
+backgroundColor = "#111010"
+secondaryBackgroundColor = "#262422"
