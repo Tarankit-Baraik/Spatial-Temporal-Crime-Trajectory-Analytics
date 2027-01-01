@@ -13,6 +13,13 @@ groups = overall.groupby("group", as_index=False)["mean_abs_shap"].sum().sort_va
 weather = groups.set_index("group").loc["weather", "mean_abs_shap"] / groups["mean_abs_shap"].sum()
 
 
+def direction(feature: str) -> str:
+    d = sample[sample["feature"] == feature]
+    r = d["value"].corr(d["shap"], method="spearman")
+    effect = f"high values {'raise' if r > 0 else 'lower'} the prediction" if abs(r) > 0.5 else "no single direction, the effect depends on the value and on the other clues"
+    return f"**{charts.feature_name(feature).capitalize()}**: {effect}."
+
+
 @st.fragment
 def importance() -> None:
     st.header("Overall importance")
@@ -29,7 +36,7 @@ def importance() -> None:
     if unit == "log expected count":
         st.caption("The busy-day limit ranks high when shuffled because it is used twice: as an input, and as the limit that turns a count into a chance.")
     st.subheader("Direction and spread")
-    ui.chart(charts.beeswarm(sample, ranked[:top]), "SHAP values of single predictions per feature")
+    ui.chart(charts.beeswarm(sample, ranked[:top]), "SHAP values of single predictions per feature", "Start at the top row. " + direction(ranked[0]))
     st.caption("One dot is one area and day. Dots to the right raise the prediction. Red dots are high feature values, blue dots are low ones.")
 
 
@@ -39,7 +46,7 @@ def one_feature() -> None:
     c = st.columns(2)
     feature = c[0].selectbox("Feature", ranked, format_func=charts.feature_name)
     color = c[1].selectbox("Color by", [f for f in ranked if f != feature], format_func=charts.feature_name)
-    ui.chart(charts.dependence(sample, feature, color), f"SHAP value of the {charts.feature_name(feature)} against its value")
+    ui.chart(charts.dependence(sample, feature, color), f"SHAP value of the {charts.feature_name(feature)} against its value", direction(feature))
     st.caption("SHAP values describe this model. They are not evidence that a feature causes crime.")
 
 
@@ -59,7 +66,8 @@ def one_prediction() -> None:
     c[0].metric("Calibrated probability", f"{r['probability']:.1%}")
     c[1].metric("Actual result", "High" if r["actual"] else "Normal")
     c[2].metric("Crimes that day", int(r["crime_count"]))
-    ui.chart(charts.contribution_waterfall(sample[sample["row"] == row], r["base"], unit), "Contribution of each feature to this prediction")
+    parts = sample[sample["row"] == row]
+    ui.chart(charts.contribution_waterfall(parts, r["base"], unit), "Contribution of each feature to this prediction", da.push_note(parts))
     st.caption(da.shap_note(unit))
 
 

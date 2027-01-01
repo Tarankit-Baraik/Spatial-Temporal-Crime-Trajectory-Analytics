@@ -27,10 +27,14 @@ left, right = st.columns(2)
 trend = frame("monthly_trend").assign(month=lambda d: pd.to_datetime(d["month"])).rename(
     columns={"incidents_per_day": "Monthly average", "trailing_12m": "Trailing 12 months"})
 with left:
-    ui.chart(charts.line(trend, "month", ["Monthly average", "Trailing 12 months"], "Month", "Crimes per day"), "Reported crimes per day by month, 2021 to 2025")
+    ui.chart(charts.line(trend, "month", ["Monthly average", "Trailing 12 months"], "Month", "Crimes per day"), "Reported crimes per day by month, 2021 to 2025",
+             f"Summers rise and winters fall. The busiest twelve months in a row ended in **{trend.loc[trend['Trailing 12 months'].idxmax(), 'month']:%B %Y}**.")
 mix = frame("category_by_year").assign(year=lambda d: d["year"].astype(str))
+shares = mix.pivot(index="crime", columns="year", values="share_pct")
+shift = (shares.iloc[:, -1] - shares.iloc[:, 0]).sort_values(key=abs)
 with right:
-    ui.chart(charts.bar(mix, "year", "share_pct", "Year", "Share of crimes (%)", color="crime"), "Share of each crime category per year")
+    ui.chart(charts.bar(mix, "year", "share_pct", "Year", "Share of crimes (%)", color="crime"), "Share of each crime category per year",
+             f"**{shift.index[-1].capitalize()}** crime changed its share most: {shift.iloc[-1]:+.1f} points from {shares.columns[0]} to {shares.columns[-1]}.")
 ui.table(yearly.assign(arrest_rate=100 * yearly["arrest_rate"], domestic_rate=100 * yearly["domestic_rate"]).rename(
     columns={"incidents": "crimes", "yoy_pct": "change vs year before (%)", "arrest_rate": "with arrest (%)", "domestic_rate": "domestic (%)"}).round(1), hide_index=True)
 
@@ -43,9 +47,11 @@ ui.finding(f"**{up['offence']}** reports changed most upward ({up['change_pct']:
 left, right = st.columns(2)
 with left:
     ui.chart(charts.bar(offences.sort_values("incidents"), "incidents", "offence", "Reports, 2021 to 2025", "", color="crime", height=530, orientation="h",
-                        category_orders={"offence": offences["offence"].tolist()}), "Number of reports per offence type")
+                        category_orders={"offence": offences["offence"].tolist()}), "Number of reports per offence type",
+             f"**{offences['offence'].iloc[0]}** and **{offences['offence'].iloc[1].lower()}** alone make up {offences['share_pct'].head(2).sum():.0f}% of all reports.")
 with right:
-    ui.chart(charts.change_bars(moving, "offence", "change_pct", "Change from 2021 to 2025 (%)"), "Change in reports per offence type from 2021 to 2025")
+    ui.chart(charts.change_bars(moving, "offence", "change_pct", "Change from 2021 to 2025 (%)"), "Change in reports per offence type from 2021 to 2025",
+             f"**{(moving['change_pct'] > 0).sum()} of {len(moving)}** common offences are reported more often than in 2021.")
 
 st.header("Most reports do not lead to an arrest")
 outcome = frame("outcome_by_year").assign(year=lambda d: d["year"].astype(str))
@@ -54,7 +60,9 @@ ui.finding(f"An arrest is recorded for **{arrests.iloc[-1]:.1f}%** of the report
            "Drug cases are the exception, because police usually open them with an arrest.")
 pick = st.segmented_control("Show the share of reports", ["with an arrest", "marked domestic"], default="with an arrest", required=True)
 column = "arrest_pct" if pick == "with an arrest" else "domestic_pct"
-ui.chart(charts.line(outcome, "year", column, "Year", f"Reports {pick} (%)", color="crime", markers=True), f"Share of reports {pick} per category and year")
+last = outcome[outcome["year"] == outcome["year"].max()].sort_values(column)
+ui.chart(charts.line(outcome, "year", column, "Year", f"Reports {pick} (%)", color="crime", markers=True), f"Share of reports {pick} per category and year",
+         f"In {last['year'].iloc[0]}, **{last['crime'].iloc[-1]}** reports have the highest share ({last[column].iloc[-1]:.0f}%) and **{last['crime'].iloc[0]}** reports the lowest ({last[column].iloc[0]:.1f}%).")
 st.caption("As recorded in the frozen snapshot. Arrests can be added to a case later, so recent years may still rise. The models do not use arrests for that reason.")
 
 st.header("Where it happens")
@@ -70,7 +78,8 @@ hours = frame("hour_by_weekday").pivot(index="weekday", columns="hour", values="
 hours.index = [charts.WEEKDAYS[i] for i in hours.index]
 with left:
     st.subheader("Hour and weekday")
-    ui.chart(charts.heatmap(hours, "Hour", "", "Crimes per day"), "Crimes per hour for each weekday")
+    day, hour = hours.drop(columns=[0, 12]).stack().idxmax()
+    ui.chart(charts.heatmap(hours, "Hour", "", "Crimes per day"), "Crimes per hour for each weekday", f"Apart from midnight and noon, **{day} at {hour}:00** is the busiest hour of the week.")
     st.caption("The jump at hour 0 is probably a recording habit: an unknown time entered as midnight. Noon stands out for the same reason. The data cannot confirm it.")
 with right:
     st.subheader("Hour by category")
@@ -86,7 +95,8 @@ days = pd.DataFrame(weather["extreme_days"])
 busy, quiet = (days[days["kind"] == k].drop(columns="kind") for k in ("busy", "quiet"))
 ui.finding(f"**{busy['first_of_month'].sum()} of the {len(busy)}** busiest days in five years fall on the 1st of a month. By chance it would be fewer than one.")
 start = frame("month_start_effect")
-ui.chart(charts.bar(start, "crime", "uplift_pct", "", "Difference from other days (%)"), "How much busier the 1st of the month is, by category")
+ui.chart(charts.bar(start, "crime", "uplift_pct", "", "Difference from other days (%)"), "How much busier the 1st of the month is, by category",
+         f"**{start.loc[start['uplift_pct'].idxmax(), 'crime'].capitalize()}** reports jump by {start['uplift_pct'].max():.0f}% on the 1st, **{start.loc[start['uplift_pct'].idxmin(), 'crime']}** reports change by only {start['uplift_pct'].min():.0f}%.")
 st.caption("Probably a recording habit, since fraud rises most: an unknown date entered as the 1st. "
            "The model uses the pattern, but do not read it as more crime on that day.")
 left, right = st.columns(2)

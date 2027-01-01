@@ -1,30 +1,37 @@
 :root { --wall: #151312; --panel: #1c1b1a; --raised: #262422; --line: #3d3732; --paper: #dcd5c8; --ink: #1f1a17; --copper: #d08b5e; --amber: #e3a94c; --string: #c4382f; --brick: #8c2a24; --soft: #bdb4a8; --text: #ece7df;
+  /* Old station glass: smoked, dusty and scratched, without a shine */
+  --glass: url(app/static/grime.webp), linear-gradient(160deg, rgba(236, 214, 184, .07), transparent 45%), rgba(25, 22, 21, .6); --edge: rgba(214, 194, 168, .2); --blur: blur(9px) saturate(1.25);
   --type: "Special Elite", "Courier New", monospace; }
 html { -webkit-font-smoothing: antialiased; }
-.stApp { background: var(--wall) url(app/static/wall.webp) center / cover; }
+/* Street light and lamp light on the wall give the glass something to blur */
+.stApp { background: radial-gradient(46vw 60vh at 16% 92%, rgba(92, 132, 158, .26), transparent 72%), radial-gradient(40vw 56vh at 96% 66%, rgba(214, 126, 62, .2), transparent 72%), var(--wall) url(app/static/wall.webp) center / cover; }
 /* The desk lamp hangs over every page and scrolls away with it */
 [data-testid="stMain"] { background: url(app/static/lamp.webp) right -46px top -34px / 400px no-repeat local, radial-gradient(560px 380px at calc(100% - 180px) 130px, rgba(255, 186, 112, .2), transparent 72%) no-repeat local; }
 [data-testid="stMain"]:has(.st-key-hero) { background: none; }
 [data-testid="stHeader"] { background: transparent; }
 /* The toolbar sits on the lamp */
-:is([data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stStatusWidget"]) { background: rgba(17, 15, 14, .8); border-radius: 2px; }
+:is([data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stStatusWidget"]) { background: rgba(17, 15, 14, .72); backdrop-filter: var(--blur); border-radius: 2px; }
 [data-testid="stMainBlockContainer"] { max-width: 1240px; padding: 3.4rem 2.5rem 5rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 76ch; text-wrap-style: pretty; }
 [data-testid="stCaptionContainer"] { color: var(--soft); opacity: 1; }
 h1, h2, h3 { text-wrap-style: balance; }
 [data-testid="stHeadingWithActionElements"] h2 { padding-top: 2.2rem; }
 
-/* Sidebar: the case index */
-[data-testid="stSidebar"] { border-right: 1px solid #000; box-shadow: 6px 0 24px rgba(0, 0, 0, .45); }
-[data-testid="stSidebarHeader"] { height: auto; padding-block: 1.1rem .4rem; align-items: center; }
-[data-testid="stSidebarHeader"] [data-testid="stSidebarLogo"], [data-testid="stSidebarLogo"] { height: 58px; max-width: none; margin: 0; }
+/* Sidebar: the case index behind wired safety glass */
+[data-testid="stSidebar"] { border-right: 1px solid var(--edge); box-shadow: 4px 0 22px rgba(0, 0, 0, .4); backdrop-filter: blur(12px) saturate(1.2);
+  background: repeating-linear-gradient(62deg, rgba(222, 204, 178, .05) 0 1px, transparent 1px 26px), repeating-linear-gradient(-62deg, rgba(222, 204, 178, .05) 0 1px, transparent 1px 26px), url(app/static/grime.webp), rgba(15, 13, 12, .66); }
+[data-testid="stSidebarHeader"] { height: auto; padding: .9rem .25rem .2rem; align-items: center; }
+[data-testid="stSidebarHeader"] [data-testid="stSidebarLogo"], [data-testid="stSidebarLogo"] { height: 48px; max-width: none; margin: 0; }
 [data-testid="stSidebarHeader"] [data-testid="stLogoSpacer"] { display: none; }
 [data-testid="stSidebarHeader"] :has(> img) { display: flex; align-items: center; }
-[data-testid="stSidebarHeader"] :has(> img)::after { content: "Case 77"; font: 400 1.75rem/1 var(--type); color: var(--text); margin-left: .8rem; white-space: nowrap; }
-[data-testid="stNavSectionHeader"] { font: 400 .98rem/1.2 var(--type); color: var(--amber); margin-top: .5rem; }
-[data-testid="stSidebarNavLink"] { min-height: 40px; border: 1px solid transparent; border-left-width: 3px; border-radius: 1px; transition: background-color .15s, border-color .15s; }
+[data-testid="stSidebarHeader"] :has(> img)::after { content: "Case 77"; font: 400 1.35rem/1 var(--type); color: var(--text); margin-left: .55rem; white-space: nowrap; }
+[data-testid="stSidebarContent"] { padding-inline: .5rem; }
+[data-testid="stSidebarNav"] { padding-inline: 0; }
+[data-testid="stNavSectionHeader"] { font: 400 .88rem/1.2 var(--type); color: var(--amber); margin-top: .2rem; padding-inline: .4rem 0; gap: 0; }
+[data-testid="stNavSectionHeader"] [data-testid="stMarkdownContainer"] { overflow: visible; }
+[data-testid="stSidebarNavLink"] { min-height: 34px; padding: .2rem .5rem; gap: .5rem; font-size: .95rem; border: 1px solid transparent; border-left-width: 3px; border-radius: 1px; transition: background-color .15s, border-color .15s; }
 [data-testid="stSidebarNavLink"] [data-testid="stIconMaterial"] { color: var(--copper); }
-[data-testid="stSidebarNavLink"][aria-current="page"] { background: var(--raised); border-color: #4a3a30; border-left-color: var(--copper); }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: rgba(236, 214, 184, .1); border-color: var(--edge); border-left-color: var(--copper); }
 
 /* Page title, typed on the wall */
 .st-key-title { gap: .35rem; margin: .6rem 0 1rem; }
@@ -44,7 +51,7 @@ h1, h2, h3 { text-wrap-style: balance; }
 .st-key-hero .stButton button p { font-size: 1.02rem; max-width: none; }
 .st-key-hero :is([data-testid="stHtml"], [data-testid="stElementContainer"]):has(.clues) { position: static; }
 .clues { position: absolute; right: 2.5rem; bottom: 2.6rem; width: 330px; display: grid; gap: 18px; }
-.clue { position: relative; padding: 1.15rem 1.2rem 1rem; background: rgba(27, 25, 24, .96); border: 1px solid #4a423b; color: var(--text); rotate: -1.6deg; box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
+.clue { position: relative; padding: 1.15rem 1.2rem 1rem; background: var(--glass); backdrop-filter: var(--blur); border: 1px solid var(--edge); color: var(--text); rotate: -1.6deg; box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
 .clue + .clue { rotate: 1.4deg; translate: -34px 0; }
 .clue h3 { margin: 0; padding: 0; font: 400 1.02rem/1.3 var(--type); color: var(--amber); }
 .clue strong { display: block; font: 400 2rem/1.25 var(--type); }
@@ -58,14 +65,14 @@ h1, h2, h3 { text-wrap-style: balance; }
 [class*="st-key-finding-"]::before { left: 1.15rem; top: 1.25rem; }
 [class*="st-key-finding-"] :is(p, li, strong, a) { color: var(--ink); font-size: 1.06rem; line-height: 1.5; }
 [class*="st-key-finding-"] code { color: #7a241d; background: #ece7dc; }
-[class*="st-key-tape-"] { padding: 1.15rem 1.4rem 1.1rem; background: linear-gradient(rgba(140, 42, 36, .34), rgba(140, 42, 36, .2)), var(--panel); border: 1px solid var(--brick); border-top: 7px solid var(--brick); }
+[class*="st-key-tape-"] { padding: 1.15rem 1.4rem 1.1rem; background: url(app/static/grime.webp), linear-gradient(rgba(140, 42, 36, .36), rgba(140, 42, 36, .2)), rgba(25, 20, 19, .6); backdrop-filter: var(--blur); border: 1px solid var(--brick); border-top: 7px solid var(--brick); }
 
 /* Stamps: worn ink */
 .stamp { display: inline-block; padding: .3rem .8rem .14rem; border: 3px solid; border-radius: 3px; font: 400 1.35rem/1.25 var(--type); rotate: -3deg; margin: .3rem 0 .4rem .2rem; }
 .stamp.good { color: #8cc7a4; } .stamp.bad { color: #ee7f73; }
 
 /* Figures on file */
-[data-testid="stMetric"] { height: 100%; padding: 1rem 1.1rem .9rem; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+[data-testid="stMetric"] { height: 100%; padding: 1rem 1.1rem .9rem; background: var(--glass); backdrop-filter: var(--blur); border: 1px solid var(--edge); box-shadow: 0 10px 22px rgba(0, 0, 0, .28); }
 [data-testid="stMetric"] :is([data-testid="stMetricLabel"], [data-testid="stMetricValue"]) * { white-space: normal; overflow: visible; text-overflow: clip; }
 [data-testid="stMetricLabel"] { font-weight: 500; line-height: 1.25; color: var(--soft); }
 [data-testid="stMetricValue"] { font-family: var(--type); line-height: 1.15; padding-top: .25rem; color: var(--text); }
@@ -78,12 +85,16 @@ h1, h2, h3 { text-wrap-style: balance; }
 @media (min-width: 641px) {
   [data-testid="stColumn"] { min-width: min(100%, 10.5rem); }
   [data-testid="stColumn"]:has([data-testid="stMultiSelect"]) { min-width: min(100%, 16rem); }
-  [data-testid="stColumn"]:has([data-testid="stPlotlyChart"], [data-testid="stDataFrame"]) { min-width: min(100%, 21rem); }
+  [data-testid="stColumn"]:has([data-testid="stPlotlyChart"], .wait, [data-testid="stDataFrame"]) { min-width: min(100%, 21rem); }
 }
 
-/* Exhibits */
-[data-testid="stPlotlyChart"] { background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .38); }
-[data-testid="stExpander"] details { background: var(--panel); }
+/* Exhibits. A chart far from the screen is an empty panel of the same size */
+:is([data-testid="stPlotlyChart"], .wait) { background: var(--glass); backdrop-filter: var(--blur); box-shadow: 0 0 0 1px var(--edge), 0 14px 30px rgba(0, 0, 0, .3); }
+/* The detective's line under a chart: typed on a strip of the same panel */
+[data-testid="stElementContainer"]:has(> [data-testid="stHtml"] .note) { margin-top: -1rem; }
+.note { margin: 0; padding: .7rem 1.1rem .6rem; font: 400 .98rem/1.5 var(--type); color: #e4dacb; text-wrap-style: pretty; background: rgba(214, 196, 168, .09); border: 1px solid var(--edge); border-left: 3px solid var(--copper); }
+.note strong { font-weight: 400; color: #f0b56a; }
+[data-testid="stExpander"] details { background: var(--glass); backdrop-filter: var(--blur); border-color: var(--edge); }
 [data-testid="stTabs"] button[role="tab"] { min-height: 44px; }
 .stButton button, .stFormSubmitButton button { min-height: 46px; font-family: var(--type); border-radius: 1px; transition: background-color .15s, transform .15s; }
 :is(.stButton, .stFormSubmitButton) button p { font-family: inherit; padding-top: .16em; }
@@ -145,6 +156,8 @@ h1, h2, h3 { text-wrap-style: balance; }
   [data-testid="stMetricValue"] { font-size: 1.4rem; }
 }
 @media (hover: none) {
+  /* Blurring while scrolling costs a phone too much: thicker smoke there. The menu covers the page, so it keeps the blur */
+  :is([data-testid="stMetric"], [data-testid="stPlotlyChart"], .wait, [data-testid="stExpander"] details, [class*="st-key-tape-"]) { backdrop-filter: none; }
   /* Touch screens always show the toolbars: keep them off the legends and the text above a table */
   [data-testid="stSidebarNavLink"] { min-height: 44px; }
   .js-plotly-plot .modebar-btn:not([data-title*="ullscreen"]) { display: none; }

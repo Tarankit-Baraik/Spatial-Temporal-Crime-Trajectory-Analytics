@@ -39,10 +39,14 @@ with st.form("inputs"):
         entered[k] = box.number_input(text, float(lo), float(hi), round(usual[k], 2), key=f"{k}_{date:%Y%m%d}")
     st.form_submit_button("Update prediction", type="primary")
 
-inputs = (model, history, weather, da.adjacency(), area, date)
+
+@st.cache_data(show_spinner=False, max_entries=500)
+def answer(area: int, date: pd.Timestamp, change: float = 0.0, day_weather: dict | None = None) -> dict:
+    return predict.predict_row(model, predict.feature_row(model, history, weather, da.adjacency(), area, date, change, day_weather))
+
+
 try:
-    result = predict.predict_row(model, predict.feature_row(*inputs, recent_change=change / 100, day_weather=entered))
-    baseline = predict.predict_row(model, predict.feature_row(*inputs))
+    result, baseline = answer(area, date, change / 100, entered), answer(area, date)
 except ValueError as e:
     st.error(str(e))
     st.stop()
@@ -64,7 +68,7 @@ if len(actual):
     st.write(f"Recorded that day: **{int(actual['crime_count'].iloc[0])}** crimes.")
 
 st.subheader("What drives this prediction")
-ui.chart(charts.contribution_waterfall(result["contributions"], result["base"], meta["serving"]["shap_unit"]), "Contribution of each input to this prediction")
+ui.chart(charts.contribution_waterfall(result["contributions"], result["base"], meta["serving"]["shap_unit"]), "Contribution of each input to this prediction", da.push_note(result["contributions"]))
 st.caption(da.shap_note(meta["serving"]["shap_unit"]))
 with st.expander("All contributions"):
     ui.table(result["contributions"].assign(feature=lambda d: d["feature"].map(charts.feature_name)).round(4), hide_index=True)

@@ -1,7 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Case 77: a police shield with a bitten donut in the middle">
-  <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c39c"/><stop offset=".45" stop-color="#c98050"/><stop offset="1" stop-color="#7d4526"/></linearGradient></defs>
-  <path fill="url(#m)" d="M64 3l13 9c9 3 20 2 29-3l13 20c-5 8-6 15-4 24c5 30-15 56-51 72C28 109 8 83 13 53c2-9 1-16-4-24L22 9c9 5 20 6 29 3z"/>
-  <path fill="#1a1614" d="M64 14l9 6c10 4 20 4 30 1l7 11c-4 8-4 15-3 23c4 25-11 45-43 60C32 100 17 80 21 55c1-8 1-15-3-23l7-11c10 3 20 3 30-1z"/>
-  <path fill="url(#m)" fill-rule="evenodd" d="M81 37a31 31 0 1 0 14 24c-4 2-9 1-11-3c-5 1-9-3-8-8c-4-2-4-9 5-13zM64 53a11 11 0 1 1 0 22a11 11 0 1 1 0-22z"/>
-  <path stroke="#1a1614" stroke-width="4" stroke-linecap="round" d="M45 56l3 4M51 82l5-2M74 84l4-4M58 42l5 1M84 69l-3 3M42 70l2 1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Case 77: a donut in a worn police cap and aviators">
+  <defs>
+    <linearGradient id="dough" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#e2ab76"/><stop offset=".5" stop-color="#b87443"/><stop offset="1" stop-color="#6b3b20"/></linearGradient>
+    <linearGradient id="glaze" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#c9695a"/><stop offset=".5" stop-color="#96392f"/><stop offset="1" stop-color="#561a15"/></linearGradient>
+    <linearGradient id="felt" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#7d736a"/><stop offset=".5" stop-color="#4b443e"/><stop offset="1" stop-color="#292420"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d08d"/><stop offset=".5" stop-color="#c98b45"/><stop offset="1" stop-color="#744720"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d2c8"/><stop offset="1" stop-color="#6a625a"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4c3a2a"/><stop offset=".6" stop-color="#16110e"/></linearGradient>
+    <!-- Wear: dark and light specks, only where something is drawn -->
+    <filter id="worn" x="-.05" y="-.05" width="1.1" height="1.1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".5 .9" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .06  0 0 0 0 .04  0 0 0 0 .03  0 2.200 0 0 -1.120" result="dark"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .76  2 0 0 0 -1.140" result="light"/>
+      <feMerge result="specks"><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+      <feComposite in="specks" in2="SourceAlpha" operator="in" result="wear"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="wear"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#worn)">
+    <path d="M104 88c8 1 11 5 10 11" fill="none" stroke="url(#steel)" stroke-width="3.500" stroke-linecap="round"/>
+    <circle cx="112" cy="110" r="10" fill="none" stroke="url(#steel)" stroke-width="5"/>
+    <path fill-rule="evenodd" fill="url(#dough)" d="M62 34a45 45 0 1 1 0 90a45 45 0 1 1 0-90zm0 52a10.500 10.500 0 1 0 0 21a10.500 10.500 0 1 0 0-21z"/>
+    <path fill-rule="evenodd" fill="url(#glaze)" d="M62 34c25 0 44 18 44 42c0 8-4 9-6 15c-3 8-9 6-14 12c-5 5-11 2-17 5c-6 3-11 1-17-1c-7-2-11 0-16-6c-4-5-10-5-12-12c-2-6-6-6-6-13c0-24 19-42 44-42zm0 49a13.500 13.500 0 1 0 0 27a13.500 13.500 0 1 0 0-27z"/>
+    <g stroke-width="3.600" stroke-linecap="round">
+      <path stroke="#e3a94c" d="M30 88l4 4M90 92l5-3M52 102l-4 2M82 100l4 2"/>
+      <path stroke="#e6ddd0" d="M40 95l1 5M26 76l2 4M76 104l-5 1M98 78l1-5"/>
+      <path stroke="#1f1713" d="M37 84l5-1M94 84l3 3M84 86l4-3"/>
+    </g>
+    <path fill="url(#felt)" stroke="#938779" stroke-width="1" d="M62 3c11 8 30 7 43 13c6 3 3 12-3 18l-6 11H28l-6-11c-6-6-9-15-3-18c13-6 32-5 43-13z"/>
+    <path fill="#1c1815" d="M26 38h72l-3 11H29z"/>
+    <path fill="url(#brass)" d="M62 12c4 3 7 3 12 2c1 12-2 19-12 24c-10-5-13-12-12-24c5 1 8 1 12-2z"/>
+    <path stroke="url(#brass)" stroke-width="2.800" fill="none" stroke-linecap="round" d="M29 60h66M57 66c3-3 7-3 10 0"/>
+  </g>
+  <path fill="#0f0c0a" stroke="#6d6257" stroke-width="1" d="M29 48h66c3 0 5 3 3 5c-8 7-22 8-36 8s-28-1-36-8c-2-2 0-5 3-5z"/>
+  <path fill="url(#lens)" stroke="url(#brass)" stroke-width="1.600" d="M31 60h27c2 0 3 2 2 5c-2 9-7 15-14 15c-9 0-16-8-17-17c0-2 1-3 2-3zM93 60H66c-2 0-3 2-2 5c2 9 7 15 14 15c9 0 16-8 17-17c0-2-1-3-2-3z"/>
+  <path stroke="#e8b878" stroke-width="2.600" stroke-linecap="round" d="M37 66l5 6M72 66l5 6" opacity=".6"/>
+  <path fill="#1f1713" d="M56 19h12v3.200l-5.200 10h-4.600l5.400-9H56z"/>
 </svg>

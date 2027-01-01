@@ -157,6 +157,17 @@ def test_every_card_on_the_board_opens_a_page(built, monkeypatch):
     assert {c["page"] for c in cards} | {"Map and areas"} <= titles
 
 
+def test_charts_further_down_wait_and_stay_drawn(built):
+    """In the app only the first two charts of a page are drawn at once. An option must not empty the ones already drawn."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "Home.py"), default_timeout=60).run()
+    at.switch_page("views/8_Crime_patterns.py").run()
+    assert not at.exception and len(at.get("plotly_chart")) == 2
+    at.session_state["drawn"].update(range(1000))  # as if every panel had been scrolled into view
+    at.run()
+    assert not at.exception and len(at.get("plotly_chart")) > 8
+
+
 def test_page_without_results_explains_how_to_build_them(built, monkeypatch, tmp_path):
     from src import artifacts
     monkeypatch.setattr(artifacts, "ARTIFACTS_DIR", tmp_path)

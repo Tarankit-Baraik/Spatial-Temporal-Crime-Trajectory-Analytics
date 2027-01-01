@@ -44,6 +44,8 @@ def threshold_desk() -> None:
         ui.chart(charts.confusion(now, normalized), "Confusion matrix at the chosen threshold")
     with right:
         ui.chart(charts.threshold_tradeoff(grid, threshold), "Precision, recall and F1 for every threshold")
+    if flagged:
+        ui.note(f"At this cutoff, **{10 * now['fp'] / flagged:.0f} of 10** alarms are false and **{10 * now['fn'] / positives:.0f} of 10** busy days are missed. Moving it trades one mistake for the other.")
     st.caption(f"The threshold chosen on validation data is {default:.3f}." if default is not None
                else "No threshold met the recall rule for this model, so it could not be selected.")
 
@@ -67,12 +69,15 @@ def by_segment() -> None:
         st.write(f"The 20 highest values. The table below has every area. Within one area, the average ROC-AUC is "
                  f"{d['roc_auc'].mean():.2f}. The score over all areas is higher because it also rewards telling areas apart. "
                  "One cutoff for all areas flags most days in some areas and almost none in others.")
-    ui.chart(charts.bar(d.head(20), "value", metric, "", metrics[metric]), f"{metrics[metric]} by {segment.replace('_', ' ')}")
+    ui.chart(charts.bar(d.head(20), "value", metric, "", metrics[metric]), f"{metrics[metric]} by {segment.replace('_', ' ')}",
+             f"Highest: **{d.loc[d[metric].idxmax(), 'value']}** ({d[metric].max():.2f}). Lowest: **{d.loc[d[metric].idxmin(), 'value']}** ({d[metric].min():.2f}).")
     ui.table(d.drop(columns=["horizon", "model", "segment"]).round(3), hide_index=True)
     mw = rows("month_weekday.parquet").pivot(index="weekday", columns="month", values="error_rate")
     mw.index, mw.columns = [charts.WEEKDAYS[i] for i in mw.index], [charts.MONTHS[i - 1] for i in mw.columns]
     st.subheader("Share of wrong calls by month and weekday")
-    ui.chart(charts.heatmap(mw, "Month", "", "Error rate", text=".2f"), "Share of wrong calls for each month and weekday")
+    cells = mw.unstack().sort_values()
+    ui.chart(charts.heatmap(mw, "Month", "", "Error rate", text=".2f"), "Share of wrong calls for each month and weekday",
+             f"Most wrong calls: **{cells.index[-1][1]} in {cells.index[-1][0]}** ({cells.iloc[-1]:.0%}). Fewest: **{cells.index[0][1]} in {cells.index[0][0]}** ({cells.iloc[0]:.0%}).")
 
 
 threshold_desk()
@@ -101,7 +106,8 @@ if horizon == serving["horizon"]:
         ui.chart(charts.model_lines(age, "quarter", "roc_auc", "Quarter of the test years", "ROC-AUC"), "ROC-AUC per quarter of the test years")
     with right:
         both = mine.rename(columns={"positive_rate": "Actual share of high-crime days", "mean_probability": "Average predicted probability"})
-        ui.chart(charts.line(both, "quarter", ["Actual share of high-crime days", "Average predicted probability"], "Quarter of the test years", "Share", markers=True), "Predicted and actual share of high-crime days per quarter")
+        ui.chart(charts.line(both, "quarter", ["Actual share of high-crime days", "Average predicted probability"], "Quarter of the test years", "Share", markers=True), "Predicted and actual share of high-crime days per quarter",
+                 f"The widest gap is in **{mine.loc[gap.abs().idxmax(), 'quarter']}**: {mine.loc[gap.abs().idxmax(), 'mean_probability']:.0%} predicted, {mine.loc[gap.abs().idxmax(), 'positive_rate']:.0%} recorded.")
     st.caption("A live version should be recalibrated as crime levels move, even while its ranking still holds.")
 
 st.header("Residuals of the count forecast")
@@ -111,7 +117,9 @@ if hist.empty:
 else:
     left, right = st.columns(2)
     with left:
-        ui.chart(charts.residual_hist(hist, model), "Histogram of actual minus predicted crimes")
+        off = ((hist["left"] + hist["right"]) / 2 * hist["count"]).sum() / hist["count"].sum()
+        ui.chart(charts.residual_hist(hist, model), "Histogram of actual minus predicted crimes",
+                 f"On average the forecast is **{abs(off):.2f}** crimes too {'low' if off > 0 else 'high'} per area and day.")
     with right:
         ui.chart(charts.qq(rows("residual_qq.parquet"), model), "Quantile plot of the residuals")
         st.caption("Randomized quantile residuals. Points on the line mean that the predicted distribution is right, not only its mean.")
@@ -122,4 +130,6 @@ interval = da.load("intervals.json")
 st.subheader("Do the count intervals cover what they promise?")
 st.write(f"Target: {interval['target']:.0%}. Average width: {interval['mean_width']:.1f} crimes. LightGBM count model, served horizon.")
 ui.table(pd.DataFrame({"group": [g.replace("volume_", "areas with volume: ") for g in interval["coverage"]], "coverage": [f"{v:.1%}" for v in interval["coverage"].values()]}), hide_index=True)
+ui.note(f"The promise was {interval['target']:.0%}. The intervals hold between **{min(interval['coverage'].values()):.0%} and {max(interval['coverage'].values()):.0%}** of the days, so they keep it in every group."
+        if min(interval["coverage"].values()) >= interval["target"] else f"The promise was {interval['target']:.0%}, but the weakest group reaches only **{min(interval['coverage'].values()):.0%}**.")
 ui.next_page()
