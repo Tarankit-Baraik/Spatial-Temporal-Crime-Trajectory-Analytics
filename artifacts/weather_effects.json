@@ -1,0 +1,805 @@
+{
+ "temp_step_f": 10,
+ "area_day": {
+  "mean": 8.606271603533378,
+  "step_effect": 0.3763926131959559,
+  "noise_sd": 2.9973617544006417
+ },
+ "temperature": [
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": 4.15606820727709,
+   "ci_low": 3.6056739661553396,
+   "ci_high": 4.699521459294938
+  },
+  {
+   "view": "raw",
+   "category": "violent",
+   "effect_pct": 5.431243221897101,
+   "ci_low": 5.0096662437697566,
+   "ci_high": 5.842648259520607
+  },
+  {
+   "view": "raw",
+   "category": "property",
+   "effect_pct": 4.5394296495262925,
+   "ci_low": 3.664045166585076,
+   "ci_high": 5.432334573600806
+  },
+  {
+   "view": "raw",
+   "category": "drug",
+   "effect_pct": -2.508635671807095,
+   "ci_low": -4.179768945333925,
+   "ci_high": -0.6627053565037647
+  },
+  {
+   "view": "raw",
+   "category": "other",
+   "effect_pct": 1.9648768032353678,
+   "ci_low": 1.200585634145886,
+   "ci_high": 2.6890922191683195
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": 4.373468913547009,
+   "ci_low": 3.9004664701851626,
+   "ci_high": 4.9022622327538805
+  },
+  {
+   "view": "adjusted",
+   "category": "violent",
+   "effect_pct": 5.776518698241824,
+   "ci_low": 5.2127855770935305,
+   "ci_high": 6.388406391338231
+  },
+  {
+   "view": "adjusted",
+   "category": "property",
+   "effect_pct": 4.110956262501356,
+   "ci_low": 3.422856688625684,
+   "ci_high": 4.840864624278732
+  },
+  {
+   "view": "adjusted",
+   "category": "drug",
+   "effect_pct": 1.8487815150559535,
+   "ci_low": -0.529852387025348,
+   "ci_high": 4.159190688468716
+  },
+  {
+   "view": "adjusted",
+   "category": "other",
+   "effect_pct": 3.047338541823667,
+   "ci_low": 2.286163885245079,
+   "ci_high": 3.845171277412734
+  }
+ ],
+ "conditions": [
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": -3.2151223346225635,
+   "ci_low": -4.828260941852079,
+   "ci_high": -1.4326406001284886,
+   "condition": "is_rain",
+   "days": 609
+  },
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": -1.902459870174338,
+   "ci_low": -6.70738870840269,
+   "ci_high": 3.2442970751203166,
+   "condition": "is_heavy_rain",
+   "days": 29
+  },
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": -16.13418238509318,
+   "ci_low": -19.711684916964693,
+   "ci_high": -12.468955889122933,
+   "condition": "is_snow",
+   "days": 129
+  },
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": -33.52375790973604,
+   "ci_low": -41.7221682236931,
+   "ci_high": -24.061371236299255,
+   "condition": "is_heavy_snow",
+   "days": 8
+  },
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": 9.966870258799158,
+   "ci_low": 6.628188789951629,
+   "ci_high": 13.26050846945288,
+   "condition": "is_extreme_heat",
+   "days": 109
+  },
+  {
+   "view": "raw",
+   "category": "all",
+   "effect_pct": -18.454586482259415,
+   "ci_low": -21.902082761968444,
+   "ci_high": -15.147261865454592,
+   "condition": "is_extreme_cold",
+   "days": 188
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": -2.899248842421125,
+   "ci_low": -3.642745692566072,
+   "ci_high": -2.1453641719693,
+   "condition": "is_rain",
+   "days": 609
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": -4.177904246805054,
+   "ci_low": -7.30398697664859,
+   "ci_high": -1.1169689989825553,
+   "condition": "is_heavy_rain",
+   "days": 29
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": -5.6775249550023865,
+   "ci_low": -7.553704406036872,
+   "ci_high": -3.752517576854767,
+   "condition": "is_snow",
+   "days": 129
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": -17.150174970138888,
+   "ci_low": -23.06893076015987,
+   "ci_high": -11.76858877278993,
+   "condition": "is_heavy_snow",
+   "days": 8
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": 3.1228228044129427,
+   "ci_low": 1.5084901182663928,
+   "ci_high": 4.684892437193383,
+   "condition": "is_extreme_heat",
+   "days": 109
+  },
+  {
+   "view": "adjusted",
+   "category": "all",
+   "effect_pct": -8.363874396348127,
+   "ci_low": -10.782846312755732,
+   "ci_high": -6.116446082286987,
+   "condition": "is_extreme_cold",
+   "days": 188
+  }
+ ],
+ "correlation": [
+  {
+   "view": "raw",
+   "measure": "avg_temp",
+   "spearman": 0.5517833466239269
+  },
+  {
+   "view": "raw",
+   "measure": "temp_range",
+   "spearman": 0.22780633268903938
+  },
+  {
+   "view": "raw",
+   "measure": "PRCP",
+   "spearman": -0.1124821427551168
+  },
+  {
+   "view": "raw",
+   "measure": "SNOW",
+   "spearman": -0.2697439159754078
+  },
+  {
+   "view": "raw",
+   "measure": "AWND",
+   "spearman": -0.16865426800135952
+  },
+  {
+   "view": "adjusted",
+   "measure": "avg_temp",
+   "spearman": 0.46376380146948254
+  },
+  {
+   "view": "adjusted",
+   "measure": "temp_range",
+   "spearman": 0.17421918614124168
+  },
+  {
+   "view": "adjusted",
+   "measure": "PRCP",
+   "spearman": -0.17615296775657321
+  },
+  {
+   "view": "adjusted",
+   "measure": "SNOW",
+   "spearman": -0.13427610789994066
+  },
+  {
+   "view": "adjusted",
+   "measure": "AWND",
+   "spearman": -0.053698447740306514
+  }
+ ],
+ "by_season": [
+  {
+   "season": "Fall",
+   "category": "all",
+   "spearman": 0.4284283552810681
+  },
+  {
+   "season": "Fall",
+   "category": "violent",
+   "spearman": 0.5541799456857666
+  },
+  {
+   "season": "Fall",
+   "category": "property",
+   "spearman": 0.188351891475488
+  },
+  {
+   "season": "Fall",
+   "category": "drug",
+   "spearman": -0.0009909835715602897
+  },
+  {
+   "season": "Fall",
+   "category": "other",
+   "spearman": 0.35821585106753057
+  },
+  {
+   "season": "Spring",
+   "category": "all",
+   "spearman": 0.4036906481348961
+  },
+  {
+   "season": "Spring",
+   "category": "violent",
+   "spearman": 0.5910332353480668
+  },
+  {
+   "season": "Spring",
+   "category": "property",
+   "spearman": 0.23127927965682457
+  },
+  {
+   "season": "Spring",
+   "category": "drug",
+   "spearman": -0.17208423513296373
+  },
+  {
+   "season": "Spring",
+   "category": "other",
+   "spearman": 0.09133207971956302
+  },
+  {
+   "season": "Summer",
+   "category": "all",
+   "spearman": 0.08270549896425225
+  },
+  {
+   "season": "Summer",
+   "category": "violent",
+   "spearman": 0.14016470376535814
+  },
+  {
+   "season": "Summer",
+   "category": "property",
+   "spearman": 0.025332411971790647
+  },
+  {
+   "season": "Summer",
+   "category": "drug",
+   "spearman": 0.08229079756452706
+  },
+  {
+   "season": "Summer",
+   "category": "other",
+   "spearman": 0.03164143783060023
+  },
+  {
+   "season": "Winter",
+   "category": "all",
+   "spearman": 0.5477820273513019
+  },
+  {
+   "season": "Winter",
+   "category": "violent",
+   "spearman": 0.4993870046096071
+  },
+  {
+   "season": "Winter",
+   "category": "property",
+   "spearman": 0.5050881087869267
+  },
+  {
+   "season": "Winter",
+   "category": "drug",
+   "spearman": -0.0065311148675362045
+  },
+  {
+   "season": "Winter",
+   "category": "other",
+   "spearman": 0.21593202266698103
+  }
+ ],
+ "curve": [
+  {
+   "temp_from": -10,
+   "all": 66.13807378695701,
+   "violent": 69.82316667674264,
+   "property": 61.682602858888124,
+   "drug": 74.48189775067205,
+   "other": 70.06686683327338,
+   "days": 7
+  },
+  {
+   "temp_from": 0,
+   "all": 72.74972542661143,
+   "violent": 76.3328660600931,
+   "property": 67.21166518769002,
+   "drug": 92.33960576559221,
+   "other": 78.1042799338426,
+   "days": 20
+  },
+  {
+   "temp_from": 10,
+   "all": 81.6597425841326,
+   "violent": 78.09257811966745,
+   "property": 79.06981825609937,
+   "drug": 118.84392973780959,
+   "other": 89.20607374183324,
+   "days": 62
+  },
+  {
+   "temp_from": 20,
+   "all": 88.39523849722138,
+   "violent": 85.32751896105142,
+   "property": 85.35559386532724,
+   "drug": 105.5398880970174,
+   "other": 98.75128436972464,
+   "days": 141
+  },
+  {
+   "temp_from": 30,
+   "all": 93.7378177732659,
+   "violent": 89.61970406310073,
+   "property": 94.04111493739552,
+   "drug": 104.70115702567463,
+   "other": 98.33686608180463,
+   "days": 271
+  },
+  {
+   "temp_from": 40,
+   "all": 97.44479401417615,
+   "violent": 94.87356100810925,
+   "property": 98.4051733292992,
+   "drug": 105.00468131277586,
+   "other": 98.32431300319921,
+   "days": 296
+  },
+  {
+   "temp_from": 50,
+   "all": 100.43479148231904,
+   "violent": 101.0565260311778,
+   "property": 100.97586715864595,
+   "drug": 101.33672291594412,
+   "other": 97.97149820444135,
+   "days": 257
+  },
+  {
+   "temp_from": 60,
+   "all": 105.50994290361048,
+   "violent": 109.00643250105799,
+   "property": 104.86681683968068,
+   "drug": 91.84849840035777,
+   "other": 103.10295419507793,
+   "days": 275
+  },
+  {
+   "temp_from": 70,
+   "all": 109.10537382606923,
+   "violent": 111.17963385995901,
+   "property": 110.23347136512902,
+   "drug": 94.23991020063183,
+   "other": 104.80151429586796,
+   "days": 397
+  },
+  {
+   "temp_from": 80,
+   "all": 107.6698954348507,
+   "violent": 112.55535865425307,
+   "property": 107.21586933197511,
+   "drug": 98.11868313323471,
+   "other": 102.01262690601936,
+   "days": 100
+  }
+ ],
+ "extreme_days": [
+  {
+   "kind": "quiet",
+   "date": "2021-02-15",
+   "crimes": 342,
+   "first_of_month": false,
+   "holiday": "Presidents' Day",
+   "TMAX": 12.0,
+   "TMIN": 0.0,
+   "PRCP": 0.19,
+   "SNOW": 6.1,
+   "AWND": 16.11
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-01-31",
+   "crimes": 344,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 32.0,
+   "TMIN": 30.0,
+   "PRCP": 0.29,
+   "SNOW": 6.3,
+   "AWND": 16.78
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-02-16",
+   "crimes": 366,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 20.0,
+   "TMIN": 7.0,
+   "PRCP": 0.01,
+   "SNOW": 0.8,
+   "AWND": 10.29
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-02-07",
+   "crimes": 383,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 5.0,
+   "TMIN": -7.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 8.28
+  },
+  {
+   "kind": "quiet",
+   "date": "2022-12-24",
+   "crimes": 393,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 14.0,
+   "TMIN": -1.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 18.34
+  },
+  {
+   "kind": "quiet",
+   "date": "2022-02-02",
+   "crimes": 399,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 33.0,
+   "TMIN": 16.0,
+   "PRCP": 0.3,
+   "SNOW": 5.4,
+   "AWND": 15.43
+  },
+  {
+   "kind": "quiet",
+   "date": "2024-01-14",
+   "crimes": 399,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 3.0,
+   "TMIN": -10.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 16.11
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-02-14",
+   "crimes": 404,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 4.0,
+   "TMIN": -5.0,
+   "PRCP": 0.03,
+   "SNOW": 0.6,
+   "AWND": 10.74
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-02-06",
+   "crimes": 405,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 12.0,
+   "TMIN": 2.0,
+   "PRCP": 0.07,
+   "SNOW": 0.7,
+   "AWND": 9.17
+  },
+  {
+   "kind": "quiet",
+   "date": "2021-11-25",
+   "crimes": 410,
+   "first_of_month": false,
+   "holiday": "Thanksgiving Day",
+   "TMAX": 48.0,
+   "TMIN": 23.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 13.42
+  },
+  {
+   "kind": "quiet",
+   "date": "2022-01-02",
+   "crimes": 410,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": 28.0,
+   "TMIN": 13.0,
+   "PRCP": 0.04,
+   "SNOW": 0.9,
+   "AWND": 9.62
+  },
+  {
+   "kind": "quiet",
+   "date": "2022-12-23",
+   "crimes": 414,
+   "first_of_month": false,
+   "holiday": null,
+   "TMAX": -1.0,
+   "TMIN": -8.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 21.7
+  },
+  {
+   "kind": "busy",
+   "date": "2023-01-01",
+   "crimes": 1142,
+   "first_of_month": true,
+   "holiday": "New Year's Day",
+   "TMAX": 45.0,
+   "TMIN": 37.0,
+   "PRCP": 0.16,
+   "SNOW": 0.0,
+   "AWND": 3.8
+  },
+  {
+   "kind": "busy",
+   "date": "2024-01-01",
+   "crimes": 1037,
+   "first_of_month": true,
+   "holiday": "New Year's Day",
+   "TMAX": 32.0,
+   "TMIN": 27.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 10.07
+  },
+  {
+   "kind": "busy",
+   "date": "2022-07-01",
+   "crimes": 966,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 82.0,
+   "TMIN": 67.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 6.71
+  },
+  {
+   "kind": "busy",
+   "date": "2023-08-01",
+   "crimes": 964,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 85.0,
+   "TMIN": 69.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 6.93
+  },
+  {
+   "kind": "busy",
+   "date": "2024-09-01",
+   "crimes": 942,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 76.0,
+   "TMIN": 60.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 11.41
+  },
+  {
+   "kind": "busy",
+   "date": "2023-07-01",
+   "crimes": 934,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 86.0,
+   "TMIN": 72.0,
+   "PRCP": 0.47,
+   "SNOW": 0.0,
+   "AWND": 3.13
+  },
+  {
+   "kind": "busy",
+   "date": "2023-09-01",
+   "crimes": 929,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 85.0,
+   "TMIN": 58.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 6.71
+  },
+  {
+   "kind": "busy",
+   "date": "2022-11-01",
+   "crimes": 925,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 68.0,
+   "TMIN": 45.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 5.14
+  },
+  {
+   "kind": "busy",
+   "date": "2023-10-01",
+   "crimes": 922,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 87.0,
+   "TMIN": 63.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 4.03
+  },
+  {
+   "kind": "busy",
+   "date": "2024-11-01",
+   "crimes": 904,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 54.0,
+   "TMIN": 39.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 4.7
+  },
+  {
+   "kind": "busy",
+   "date": "2022-10-01",
+   "crimes": 898,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 68.0,
+   "TMIN": 50.0,
+   "PRCP": 0.0,
+   "SNOW": 0.0,
+   "AWND": 9.84
+  },
+  {
+   "kind": "busy",
+   "date": "2023-06-01",
+   "crimes": 896,
+   "first_of_month": true,
+   "holiday": null,
+   "TMAX": 91.0,
+   "TMIN": 68.0,
+   "PRCP": 0.88,
+   "SNOW": 0.0,
+   "AWND": 4.7
+  }
+ ],
+ "holidays": [
+  {
+   "holiday": "Christmas Day",
+   "mean": -19.971287912627652,
+   "min": -33.06894267110201,
+   "max": -11.93252328165272,
+   "size": 5
+  },
+  {
+   "holiday": "Columbus Day",
+   "mean": -6.413341638497047,
+   "min": -12.42971785672843,
+   "max": 2.306173009556744,
+   "size": 5
+  },
+  {
+   "holiday": "Independence Day",
+   "mean": 6.551025907848546,
+   "min": -0.4878053039508501,
+   "max": 11.417861744646217,
+   "size": 5
+  },
+  {
+   "holiday": "Juneteenth",
+   "mean": 1.7337162100726744,
+   "min": -6.8845148317301295,
+   "max": 12.079298497948216,
+   "size": 5
+  },
+  {
+   "holiday": "Labor Day",
+   "mean": -0.6904634862974717,
+   "min": -7.144257981326518,
+   "max": 4.51608187436797,
+   "size": 5
+  },
+  {
+   "holiday": "Martin Luther King Jr. Day",
+   "mean": -8.713067633282657,
+   "min": -19.688495916210826,
+   "max": 0.032911420525678636,
+   "size": 5
+  },
+  {
+   "holiday": "Memorial Day",
+   "mean": 3.807440168946562,
+   "min": -3.8078335616707903,
+   "max": 11.657212650945667,
+   "size": 5
+  },
+  {
+   "holiday": "New Year's Day",
+   "mean": 33.04401626632352,
+   "min": 22.365649504672163,
+   "max": 46.51796260114136,
+   "size": 5
+  },
+  {
+   "holiday": "Presidents' Day",
+   "mean": -7.217549636755193,
+   "min": -18.414419033046137,
+   "max": 0.5453058351506854,
+   "size": 5
+  },
+  {
+   "holiday": "Thanksgiving Day",
+   "mean": -22.741379559568077,
+   "min": -33.46166348359726,
+   "max": -16.37351929571537,
+   "size": 5
+  },
+  {
+   "holiday": "Veterans Day",
+   "mean": 0.7033281517311678,
+   "min": -9.207563809119137,
+   "max": 11.112338036437393,
+   "size": 5
+  }
+ ]
+}

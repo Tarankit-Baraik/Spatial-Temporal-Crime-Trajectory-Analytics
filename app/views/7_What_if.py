@@ -3,13 +3,17 @@ import streamlit as st
 
 import charts
 import data_access as da
+import ui
 
-meta = da.page("What if", "Pick an area and a day, change the recent crime level or the weather, and see how the prediction responds.")
+meta = da.page("What if", "Pick a day and question the model",
+               "Choose an area and a day, change the recent crime level or the weather, and see how the prediction responds.")
 try:
     model = da.bundle()
 except FileNotFoundError as e:
     st.error(str(e))
     st.stop()
+from src.models import predict  # noqa: E402  (after the bundle, so the page header shows while the libraries load)
+
 history, weather, names = da.load("history.parquet"), da.load("weather.parquet"), da.area_names()
 last = history["date"].max()
 first = history["date"].min() + pd.Timedelta(days=120)      # the longest feature window is 90 days
@@ -20,7 +24,7 @@ date = pd.Timestamp(c[1].date_input("Day", value=last + pd.Timedelta(days=model.
                                     max_value=last + pd.Timedelta(days=model.horizon)))
 st.caption(f"The prediction uses crime data up to {date - pd.Timedelta(days=model.horizon):%Y-%m-%d}, because the city publishes "
            f"records about a week late. The model was trained on data through {meta['serving']['trained_through']}.")
-usual = da.predict.usual_weather(weather, date)
+usual = predict.usual_weather(weather, date)
 
 with st.form("inputs"):
     change = st.slider("Recent crime in this area (last 28 published days)", -80, 200, 0, 5, format="%d%%",
@@ -30,20 +34,23 @@ with st.form("inputs"):
     LABELS = {"TMAX": "High (°F)", "TMIN": "Low (°F)", "PRCP": "Rain (in)", "SNOW": "Snow (in)", "AWND": "Wind (mph)"}
     entered = {}
     for box, (k, text) in zip(c, LABELS.items()):
-        lo, hi = da.predict.WEATHER_RANGE[k]
+        lo, hi = predict.WEATHER_RANGE[k]
         # The key holds the date, so a new day resets the inputs to its own weather.
         entered[k] = box.number_input(text, float(lo), float(hi), round(usual[k], 2), key=f"{k}_{date:%Y%m%d}")
-    st.form_submit_button("Update prediction")
+    st.form_submit_button("Update prediction", type="primary")
 
 inputs = (model, history, weather, da.adjacency(), area, date)
 try:
-    result = da.predict.predict_row(model, da.predict.feature_row(*inputs, recent_change=change / 100, day_weather=entered))
-    baseline = da.predict.predict_row(model, da.predict.feature_row(*inputs))
+    result = predict.predict_row(model, predict.feature_row(*inputs, recent_change=change / 100, day_weather=entered))
+    baseline = predict.predict_row(model, predict.feature_row(*inputs))
 except ValueError as e:
     st.error(str(e))
     st.stop()
 
 low, high = result["interval"]
+st.header("The model's answer")
+ui.stamp("Flagged" if result["high_crime"] else "Not flagged", not result["high_crime"])
+ui.meter(result["probability"], result["operating_threshold"], f"Chance of a high-crime day {result['probability']:.1%}, flagged from {result['operating_threshold']:.1%}")
 c = st.columns(4)
 c[0].metric("Chance of a high-crime day", f"{result['probability']:.1%}",
             f"{100 * (result['probability'] - baseline['probability']):+.1f} points vs unchanged inputs", delta_color="off")
@@ -57,7 +64,9 @@ if len(actual):
     st.write(f"Recorded that day: **{int(actual['crime_count'].iloc[0])}** crimes.")
 
 st.subheader("What drives this prediction")
-st.plotly_chart(charts.contribution_waterfall(result["contributions"], result["base"], meta["serving"]["shap_unit"]))
+ui.chart(charts.contribution_waterfall(result["contributions"], result["base"], meta["serving"]["shap_unit"]), "Contribution of each input to this prediction")
 st.caption(da.shap_note(meta["serving"]["shap_unit"]))
-st.dataframe(result["contributions"].round(4), hide_index=True)
-st.caption("The model learned associations, not causes. Changing an input shows how the model reacts, not what would happen in the city.")
+with st.expander("All contributions"):
+    ui.table(result["contributions"].assign(feature=lambda d: d["feature"].map(charts.feature_name)).round(4), hide_index=True)
+ui.tape("The model learned associations, not causes. Changing an input shows how the model reacts, not what would happen in the city.")
+ui.next_page()

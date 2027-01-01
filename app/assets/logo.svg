@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Case 77: a donut in a police cap and aviators">
+  <path d="M104 88c8 1 11 5 10 11" fill="none" stroke="#c9d2e6" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="112" cy="110" r="10" fill="none" stroke="#c9d2e6" stroke-width="5"/>
+  <circle cx="112" cy="100" r="2.6" fill="#7f8db0"/>
+  <path fill-rule="evenodd" fill="#d9964a" d="M62 34a45 45 0 1 1 0 90a45 45 0 1 1 0-90zm0 52a10.500 10.500 0 1 0 0 21a10.500 10.500 0 1 0 0-21z"/>
+  <path fill-rule="evenodd" fill="#f79cc4" d="M62 34c25 0 44 18 44 42c0 8-4 9-6 15c-3 8-9 6-14 12c-5 5-11 2-17 5c-6 3-11 1-17-1c-7-2-11 0-16-6c-4-5-10-5-12-12c-2-6-6-6-6-13c0-24 19-42 44-42zm0 49a13.500 13.500 0 1 0 0 27a13.500 13.500 0 1 0 0-27z"/>
+  <g stroke-width="3.600" stroke-linecap="round">
+    <path stroke="#4f94f5" d="M30 88l4 4M90 92l5-3M52 102l-4 2"/>
+    <path stroke="#f6b91f" d="M40 95l1 5M82 100l4 2M98 78l1-5"/>
+    <path stroke="#fff" d="M26 76l2 4M76 104l-5 1M84 86l4-3"/>
+    <path stroke="#e2483d" d="M37 84l5-1M94 84l3 3"/>
+  </g>
+  <path fill="#131a33" d="M31 60h27c2 0 3 2 2 5c-2 9-7 15-14 15c-9 0-16-8-17-17c0-2 1-3 2-3zM93 60H66c-2 0-3 2-2 5c2 9 7 15 14 15c9 0 16-8 17-17c0-2-1-3-2-3z"/>
+  <path stroke="#f6b91f" stroke-width="2.600" fill="none" stroke-linecap="round" d="M29 60h66M57 66c3-3 7-3 10 0"/>
+  <path stroke="#8fb4ff" stroke-width="3" stroke-linecap="round" d="M37 66l6 7M72 66l6 7" opacity=".85"/>
+  <path fill="#2b3f8f" d="M62 3c11 8 30 7 43 13c6 3 3 12-3 18l-6 11H28l-6-11c-6-6-9-15-3-18c13-6 32-5 43-13z"/>
+  <path fill="#1b2a66" d="M26 38h72l-3 11H29z"/>
+  <path fill="#0c1226" d="M29 48h66c3 0 5 3 3 5c-8 7-22 8-36 8s-28-1-36-8c-2-2 0-5 3-5z"/>
+  <path fill="#f6b91f" d="M62 13c4 3 7 3 11 2c1 11-2 18-11 22c-9-4-12-11-11-22c4 1 7 1 11-2z"/>
+  <path fill="#1b2a66" d="M56 20h11v3l-5 9h-4l5-8h-7z"/>
+</svg>

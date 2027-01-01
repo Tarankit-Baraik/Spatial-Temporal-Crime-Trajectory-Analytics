@@ -1,0 +1,30 @@
+.board { position: relative; height: 760px; font-family: Barlow, sans-serif; border: 14px solid #3b2617; border-radius: 4px; overflow: hidden;
+  box-shadow: inset 0 0 0 2px #24160c, inset 0 6px 40px rgba(20, 9, 2, .55); background-color: #8a5f3a;
+  background-image: radial-gradient(#70492a 1.1px, transparent 1.6px), radial-gradient(#a3754a 1px, transparent 1.5px), radial-gradient(#5f3c21 .9px, transparent 1.3px);
+  background-size: 13px 11px, 17px 19px, 23px 29px; background-position: 0 0, 5px 7px, 11px 3px; }
+.strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.strings path { fill: none; stroke: #d3312a; stroke-width: 2.2; filter: drop-shadow(1px 3px 1px rgba(30, 10, 0, .45)); }
+.card, .core { position: absolute; color: #1b2036; text-align: left; border: 0; border-radius: 1px; box-shadow: 0 1px 1px rgba(30, 14, 4, .4), 3px 9px 16px rgba(30, 14, 4, .42); }
+.card::after, .core::after { content: ""; position: absolute; top: 2px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9d92, #d3312a 45%, #8d1712); box-shadow: 2px 4px 3px rgba(30, 10, 0, .5); }
+.core { left: 50%; top: 39%; width: 250px; margin-left: -125px; padding: 30px 22px 20px; background: #fffdf4; text-align: center; }
+.core h3 { margin: 0 0 10px; font: 400 22px/1.2 "Special Elite", monospace; text-wrap: balance; }
+.core p { margin: 0; font-size: 15.5px; line-height: 1.4; text-wrap: pretty; }
+.card { left: var(--x); top: var(--y); width: 218px; padding: 26px 16px 14px; display: grid; gap: 5px; rotate: var(--r); background: #ead9ae; font: 400 15px/1.35 Barlow, sans-serif;
+  cursor: grab; touch-action: manipulation; transition: box-shadow .18s, scale .18s; }
+.card.note { background: #f7d65b; } .card.photo { background: #fffdf4; } .card.blue { background: #c9dbfb; }
+.card:hover { scale: 1.03; box-shadow: 0 2px 2px rgba(30, 14, 4, .4), 5px 16px 26px rgba(30, 14, 4, .5); }
+.card:active { cursor: grabbing; }
+.card:focus-visible { outline: 3px solid #0f1a36; outline-offset: 3px; z-index: 9; }
+.card svg { width: 100%; height: 56px; background: #1b2a66; display: block; margin-bottom: 3px; }
+.card svg .line { fill: none; stroke: #f6b91f; stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.card svg .bars { fill: #f6b91f; }
+.card strong { font: 400 27px/1 "Special Elite", monospace; }
+.card em { font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-top: 2px; }
+@media (max-width: 1000px) {
+  .board { height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px 18px; padding: 22px 18px; border-width: 9px; }
+  .core { position: relative; inset: auto; margin: 0; width: auto; grid-column: 1 / -1; }
+  .card { position: relative; inset: auto; width: auto; align-content: start; cursor: pointer; rotate: calc(var(--r) * .35); }
+  .strings path { opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { scale: 1; } }

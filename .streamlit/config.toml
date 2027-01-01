@@ -1,0 +1,26 @@
+# One dark theme: a navy desk, manila paper, a gold badge and red string. Details are in app/assets/style.css.
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "dark"
+primaryColor = "#f6b91f"
+backgroundColor = "#0f1a36"
+secondaryBackgroundColor = "#172448"
+textColor = "#eef1f8"
+linkColor = "#9cc4ff"
+borderColor = "#33457a"
+baseRadius = "4px"
+showWidgetBorder = true
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+headingFont = "'Special Elite':https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+headingFontWeights = 400
+headingFontSizes = ["2.6rem", "1.75rem", "1.3rem"]
+metricValueFontSize = "1.9rem"
+dataframeHeaderBackgroundColor = "#21315c"
+chartCategoricalColors = ["#4f94f5", "#e8742c", "#12b48f", "#c98f00", "#df6da0", "#2f9e44", "#9378ec", "#e5534d"]
+chartSequentialColors = ["#223766", "#2a4788", "#2f5ab0", "#3b75d4", "#4f94f5", "#74acf8", "#9cc4ff", "#bfd9ff", "#dbe9ff", "#f0f6ff"]
+
+[theme.sidebar]
+backgroundColor = "#0b1328"
+secondaryBackgroundColor = "#21315c"

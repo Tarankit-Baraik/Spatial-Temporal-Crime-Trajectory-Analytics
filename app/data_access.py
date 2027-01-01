@@ -7,9 +7,9 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # `streamlit run` only adds app/
 
+import ui  # noqa: E402
 from src import artifacts  # noqa: E402
-from src.config import CFG, FEATURE_GROUPS, FEATURES  # noqa: E402,F401
-from src.models import predict  # noqa: E402
+from src.config import CFG, FEATURES  # noqa: E402,F401
 
 HORIZON_LABELS = {8: "8 days ahead (deployable)", 1: "1 day ahead (comparison only)"}
 
@@ -20,12 +20,19 @@ def _read(name: str, modified: float):
 
 
 def load(name: str):
+    """Stops the page with instructions when the results were not built yet."""
     path = artifacts.ARTIFACTS_DIR / name
-    return _read(name, path.stat().st_mtime if path.exists() else 0.0)
+    try:
+        return _read(name, path.stat().st_mtime if path.exists() else 0.0)
+    except FileNotFoundError as e:
+        st.title(ui.SITE)
+        st.error(str(e))
+        st.stop()
 
 
-@st.cache_resource(show_spinner="Loading model")
-def bundle() -> predict.Bundle:
+@st.cache_resource(show_spinner="Loading the model")
+def bundle():
+    from src.models import predict      # pulls in scikit-learn and LightGBM, which only one page needs
     return predict.load_bundle()
 
 
@@ -40,21 +47,23 @@ def area_names() -> dict[int, str]:
     return dict(zip(a["community_area"].astype(int), a["name"]))
 
 
-def page(title: str, intro: str) -> dict:
-    """Shared page header. Returns meta.json. Stops with instructions when nothing was built yet."""
-    st.set_page_config(page_title=f"{title} | Chicago crime analytics", layout="wide")
-    st.title(title)
-    try:
-        meta = load("meta.json")
-    except FileNotFoundError as e:
-        st.error(str(e))
-        st.stop()
-    st.write(intro)
-    if meta["synthetic"]:
+def meta() -> dict:
+    m = load("meta.json")
+    if m["synthetic"]:
         st.warning("Synthetic test data. These numbers say nothing about Chicago.")
-    st.caption(f"Precomputed {meta['generated_at'][:10]} from data through {meta['data_through']} "
-               f"(snapshot {meta['snapshot_id']}, model {meta['model_version']}). Not live.")
-    return meta
+    return m
+
+
+def source(m: dict) -> str:
+    return f"Precomputed {m['generated_at'][:10]} from data through {m['data_through']} (snapshot {m['snapshot_id']}, model {m['model_version']}). Not live."
+
+
+def page(name: str, headline: str, intro: str) -> dict:
+    """Shared page header. Returns meta.json."""
+    st.set_page_config(page_title=f"{name} | {ui.SITE}", layout="wide")
+    m = meta()
+    ui.header(name, headline, intro, source(m))
+    return m
 
 
 def shap_note(unit: str) -> str:

@@ -1,0 +1,191 @@
+"""Look and layout shared by all pages: theme, page header, notes, tape, stamps and the two custom components.
+Paper = a finding, police tape = a limit, a stamp = a verdict. Styling is in app/assets/."""
+import base64
+import html
+import zlib
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+ASSETS = Path(__file__).parent / "assets"
+SITE = "Case 77"
+
+
+def _read(name: str) -> str:
+    return (ASSETS / name).read_text(encoding="utf8")
+
+
+def _component(name: str):
+    return st.components.v2.component(name, html=_read(f"{name}.html"), css=_read(f"{name}.css"), js=_read(f"{name}.js"))
+
+
+_CITY, _BOARD = _component("city"), _component("board")
+# st.html removes SVG, so drawings go through this one. It uses the page's own styles.
+_DRAWING = st.components.v2.component("drawing", html="<div></div>", isolate_styles=False, js="""
+export default ({ data, parentElement }) => {
+  const root = parentElement.querySelector("div"); root.innerHTML = data;
+  const box = root.firstElementChild, served = root.querySelector(".served");      // on a phone, start at the served model
+  if (served) box.scrollLeft = served.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth / 2 + 28;
+}""")
+
+
+def page_objects() -> dict[str, st.Page]:
+    """Set by Home.py. Empty when a page runs alone, as in the tests."""
+    return st.session_state.get("pages", {})
+
+
+def go_to(page: str) -> None:
+    if page in page_objects():
+        st.switch_page(page_objects()[page])
+
+
+def header(name: str, headline: str, intro: str, note: str | None = None) -> None:
+    """A manila folder: the page name on its tab, the conclusion as the headline."""
+    with st.container(key="folder"):
+        st.html(f'<span class="tab">{html.escape(name)}</span>')
+        st.title(headline, anchor=False)
+        st.markdown(intro)
+        if note:
+            st.caption(note)
+
+
+def finding(text: str) -> None:
+    with st.container(key=f"finding-{zlib.crc32(text.encode())}"):
+        st.markdown(text)
+
+
+def tape(text: str) -> None:
+    with st.container(key=f"tape-{zlib.crc32(text.encode())}"):
+        st.markdown(text)
+
+
+def stamp(text: str, good: bool) -> None:
+    st.html(f'<span class="stamp {"good" if good else "bad"}">{html.escape(text)}</span>')
+
+
+def chart(fig: go.Figure, alt: str, key: str | None = None) -> None:
+    st.plotly_chart(fig, alt=alt, key=key, config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]})
+
+
+TERMS = {"pr_auc": "PR-AUC", "roc_auc": "ROC-AUC", "f1": "F1", "mcc": "MCC", "ece": "ECE", "psi": "PSI", "mae": "MAE", "rmse": "RMSE", "r2": "R²", "wape": "WAPE",
+         "recall_pos": "Recall, high days", "recall_neg": "Recall, normal days", "lift_top10": "Lift, top 10%", "fit_seconds": "Training (s)", "latency_ms": "Scoring (ms)",
+         "fp_rate": "False alarm rate", "fn_rate": "Miss rate", "tp": "True alarms", "fp": "False alarms", "fn": "Missed", "tn": "Left alone",
+         "ci_low": "95% low", "ci_high": "95% high", "shap": "SHAP", "lisa": "LISA, level", "lisa_change": "LISA, change",
+         "ks": "KS", "p_value": "p-value", "local_i": "Local Moran's I", "delta_roc_auc": "ROC-AUC difference", "delta": "Difference", "n": "Rows", "positive_rate": "High-crime share",
+         "TMAX": "High (°F)", "TMIN": "Low (°F)", "PRCP": "Rain (in)", "SNOW": "Snow (in)", "AWND": "Wind (mph)", "first_of_month": "1st of month",
+         "growth_pct": "Growth (%)", "change_pct": "Change (%)", "area_rank": "Rank", "previous_rank": "Rank a year before"}
+
+
+def table(data, **kw) -> None:
+    """A table with readable column names."""
+    df = pd.DataFrame(data)
+    names = [str(c) for c in (*df.columns, df.index.name) if c is not None]
+    st.dataframe(df, column_config={c: TERMS.get(c, c[:1].upper() + c[1:].replace("_", " ")) for c in names}, placeholder="", **kw)
+
+
+def mascot() -> None:
+    """The logo as an image, because st.html removes SVG."""
+    st.html(f'<img class="mascot" alt="" src="data:image/svg+xml;base64,{base64.b64encode(_read("logo.svg").encode()).decode()}">')
+
+
+def meter(value: float, cutoff: float, label: str) -> None:
+    """A probability on a 0 to 100% scale with the decision cutoff marked."""
+    st.html(f'<div class="meter" role="img" aria-label="{html.escape(label)}"><i style="width:{100 * value:.1f}%"></i>'
+            f'<b style="left:{100 * cutoff:.1f}%"><span>Flag from {cutoff:.0%}</span></b></div>')
+
+
+def next_page() -> None:
+    """The story continues on the next page of the menu."""
+    pages = list(page_objects().values())
+    here = st.session_state.get("here")
+    if here not in pages:
+        return
+    i = pages.index(here)
+    with st.container(key="next", horizontal=True, horizontal_alignment="distribute" if i else "right"):
+        if i:
+            st.page_link(pages[i - 1], label=f"Back: {pages[i - 1].title}", icon=":material/arrow_back:")
+        if i + 1 < len(pages):
+            st.page_link(pages[i + 1], label=f"Next: {pages[i + 1].title}", icon=":material/arrow_forward:", icon_position="right")
+
+
+def lineup(rows: list[tuple[str, float, bool]], unit: str) -> None:
+    """Models as suspects against a height chart that starts at zero. `rows` holds name, score, is_served."""
+    floor, top, step, width = 250, max(0.5, max(v for _, v, _ in rows) * 1.08), 0.1, 104
+    total = 58 + width * len(rows)
+
+    def y(v: float) -> float:
+        return floor - 220 * v / top
+    marks = "".join(f'<line x1="44" x2="{total}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="38" y="{y(v) + 4:.1f}" text-anchor="end">{v:.1f}</text>'
+                    for v in np.arange(step, top, step))
+    people = ""
+    for i, (name, v, served) in enumerate(rows):
+        x, head = 58 + width * (i + 0.5) - 8, y(v)
+        cap = (f'<path class="cap" d="M{x - 21} {head + 9}q-5-9 3-12q9-1 18-7q9 6 18 7q8 3 3 12z"/><path class="brim" d="M{x - 19} {head + 9}h38q-3 7-19 7t-19-7z"/>'
+               f'<circle class="badge" cx="{x}" cy="{head + 1}" r="4"/>') if served else ""
+        people += (f'<g class="{"served" if served else "suspect"}"><title>{html.escape(name)}: {v:.3f} {unit}</title>'
+                   f'<path d="M{x - 31} {floor}V{head + 62}q0-19 19-19h24q19 0 19 19V{floor}z"/><circle cx="{x}" cy="{head + 20}" r="20"/>{cap}'
+                   f'<rect x="{x - 27}" y="{head + 70}" width="54" height="25" rx="1"/><text x="{x}" y="{head + 88}" text-anchor="middle">{v:.3f}</text></g>')
+    names = "".join(f"<li{' class=served' if s else ''}>{html.escape(n)}</li>" for n, _, s in rows)
+    label = ", ".join(f"{n} {v:.3f}" for n, v, _ in rows)
+    _DRAWING(data=f'<div class="lineup" tabindex="0" role="group" aria-label="Model line-up by {unit}"><div style="min-width:{total * 0.92:.0f}px">'
+            f'<svg viewBox="0 0 {total} {floor}" role="img" aria-label="{html.escape(label)}"><g class="marks">{marks}</g>{people}</svg>'
+            f'<ol style="padding-left:{100 * 50 / total:.1f}%">{names}</ol></div></div>', key="lineup")
+
+
+def _rings(geometry: dict, project, gap: float) -> tuple[list, float, float]:
+    """Outer rings for the 3D map: thinned, counterclockwise, pulled in a little so that streets show between the blocks."""
+    parts = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
+    out, center, biggest = [], (0.0, 0.0), 0.0
+    for part in parts:
+        ring = [project(*p) for p in part[0][:-1]]
+        kept = [ring[0]]
+        for p in ring[1:]:
+            if np.hypot(p[0] - kept[-1][0], p[1] - kept[-1][1]) > 0.012:
+                kept.append(p)
+        if len(kept) < 3:
+            continue
+        x, y = np.array(kept).T
+        cross = x * np.roll(y, -1) - np.roll(x, -1) * y
+        area = cross.sum() / 2
+        cx, cy = ((x + np.roll(x, -1)) * cross).sum() / (6 * area), ((y + np.roll(y, -1)) * cross).sum() / (6 * area)
+        ring = np.column_stack([cx + (x - cx) * gap, cy + (y - cy) * gap])
+        out.append((ring if area > 0 else ring[::-1]).round(4).tolist())
+        if abs(area) > biggest:
+            biggest, center = abs(area), (round(float(cx), 4), round(float(cy), 4))
+    return out, *center
+
+
+@st.cache_data(show_spinner=False)
+def city_data(areas, monthly, weather, geo, start: str) -> dict:
+    """Everything the 3D map draws: shapes in a unit square, 60 monthly levels per area, and the monthly temperature."""
+    points = np.array([p for f in geo["features"] for part in (f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon"
+                                                               else [f["geometry"]["coordinates"]]) for p in part[0]])
+    (x0, y0), (x1, y1) = points.min(0), points.max(0)
+    squeeze = np.cos(np.radians((y0 + y1) / 2))
+    half = max((x1 - x0) * squeeze, y1 - y0) / 2
+
+    def project(lon, lat):
+        return (lon - (x0 + x1) / 2) * squeeze / half, (lat - (y0 + y1) / 2) / half
+    wide = monthly.pivot(index="month", columns="community_area", values="crime_count").sort_index()
+    temps = weather.assign(month=weather["date"].dt.to_period("M").dt.to_timestamp(), t=(weather["TMAX"] + weather["TMIN"]) / 2).groupby("month")["t"].mean()
+    info = areas.set_index("community_area")
+    shapes = []
+    for f in geo["features"]:
+        a = int(f["properties"]["community_area"])
+        rings, cx, cy = _rings(f["geometry"], project, 0.95)
+        shapes.append({"id": a, "name": info.loc[a, "name"], "change": round(float(info.loc[a, "change_pct"]), 1), "rings": rings, "cx": cx, "cy": cy,
+                       "series": [round(float(v), 1) for v in wide[a]]})
+    return {"areas": shapes, "months": [f"{m:%b %Y}" for m in wide.index], "city": [round(float(v), 1) for v in wide.sum(axis=1)],
+            "temps": [round(float(v), 1) for v in temps.reindex(wide.index)], "start": [f"{m:%Y-%m}" for m in wide.index].index(start)}
+
+
+def city(data: dict) -> int | None:
+    """Returns the area whose file the visitor asked for."""
+    return _CITY(data=data, key="city", on_open_change=lambda: None).open
+
+
+def board(question: str, answer: str, cards: list[dict]) -> str | None:
+    return _BOARD(data={"question": question, "answer": answer, "cards": cards}, key="board", on_open_change=lambda: None).open

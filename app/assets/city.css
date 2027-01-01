@@ -1,0 +1,33 @@
+.city { position: relative; font-family: Barlow, sans-serif; color: #eef1f8; border: 1px solid #33457a; border-radius: 4px; overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 55%, #22356b 0, #14214a 55%, #0c152f 100%); }
+canvas { display: block; width: 100%; height: clamp(420px, 64vh, 620px); touch-action: pan-y; cursor: grab; }
+.read { position: absolute; top: 18px; left: 20px; display: grid; gap: 4px; font-size: 17px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.when { font: 400 30px/1.1 "Special Elite", monospace; }
+.bulb { display: inline-block; width: 9px; height: 22px; margin-right: 8px; border-radius: 6px; vertical-align: -5px; border: 1.5px solid #eef1f8;
+  background: linear-gradient(#e2483d, #e2483d) bottom / 100% var(--level, 50%) no-repeat; }
+.key { position: absolute; right: 20px; top: 22px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: #c3cde4; pointer-events: none; }
+.key i { width: 84px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #4f94f5, #586691, #f06a46); }
+.bar { display: flex; gap: 14px; align-items: center; padding: 12px 16px; background: #0b1328; border-top: 1px solid #33457a; }
+.bar input { flex: 1; min-width: 80px; height: 44px; margin: 0; accent-color: #f6b91f; cursor: pointer; }
+button, select { font: 600 15px Barlow, sans-serif; min-height: 44px; border-radius: 4px; cursor: pointer; }
+.play, .open { background: #f6b91f; color: #1b2036; border: 0; padding: 0 18px; transition: background-color .15s, transform .15s; }
+.play { min-width: 82px; }
+.play:hover, .open:hover { background: #ffd05a; }
+.play:active, .open:active { transform: scale(.97); }
+select { background: #172448; color: #eef1f8; border: 1px solid #4a5f9c; padding: 0 10px; max-width: 190px; }
+.plate { position: absolute; right: 20px; bottom: 86px; width: 250px; padding: 16px 18px 18px; background: #ead9ae; color: #1b2036; border-radius: 2px; box-shadow: 0 10px 28px rgba(4, 8, 22, .5); }
+.plate h3 { margin: 0 30px 6px 0; font: 400 21px/1.15 "Special Elite", monospace; }
+.plate p { margin: 0 0 6px; font-size: 15px; line-height: 1.35; }
+.plate .open { width: 100%; margin-top: 8px; background: #1b2a66; color: #fff; }
+.plate .open:hover { background: #2b3f8f; }
+.close { position: absolute; top: 4px; right: 4px; width: 44px; background: none; border: 0; color: #1b2036; font-size: 24px; }
+:is(button, select, input):focus-visible { outline: 3px solid #9cc4ff; outline-offset: 2px; }
+.plate :focus-visible { outline-color: #1b2a66; }
+@media (max-width: 620px) {
+  canvas { height: 500px; }
+  .read { top: 14px; left: 14px; font-size: 15px; } .when { font-size: 23px; }
+  .key { top: auto; bottom: 142px; right: auto; left: 14px; font-size: 12px; } .key i { width: 56px; }
+  .bar { flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; } .bar select { flex: 1 1 100%; max-width: none; }
+  .plate { left: 12px; right: 12px; bottom: 132px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
